@@ -1,0 +1,67 @@
+# OpenAPI.Server
+
+OpenAPI Spec "Server Object"
+
+``` swift
+public struct Server: Equatable, CodableVendorExtendable
+```
+
+See [OpenAPI Server Object](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.3.md#server-object).
+
+## Inheritance
+
+[`CodableVendorExtendable`](/CodableVendorExtendable), `Decodable`, `Encodable`, `Equatable`
+
+## Initializers
+
+### `init(url:description:variables:vendorExtensions:)`
+
+``` swift
+public init(url: URL, description: String? = nil, variables: OrderedDictionary<String, Variable> = [:], vendorExtensions: [String: AnyCodable] = [:])
+```
+
+### `init(from:)`
+
+``` swift
+public init(from decoder: Decoder) throws
+```
+
+## Properties
+
+### `url`
+
+``` swift
+let url: URL
+```
+
+### `description`
+
+``` swift
+let description: String?
+```
+
+### `variables`
+
+``` swift
+let variables: OrderedDictionary<String, Variable>
+```
+
+### `vendorExtensions`
+
+Dictionary of vendor extensions.
+
+``` swift
+var vendorExtensions: [String: AnyCodable]
+```
+
+These should be of the form:
+`[ "x-extensionKey": <anything>]`
+where the values are anything codable.
+
+## Methods
+
+### `encode(to:)`
+
+``` swift
+public func encode(to encoder: Encoder) throws
+```

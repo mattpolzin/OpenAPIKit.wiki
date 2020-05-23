@@ -1,0 +1,64 @@
+# JSONReference.Path
+
+A JSON Reference path.
+
+``` swift
+public struct Path: ExpressibleByArrayLiteral, ExpressibleByStringLiteral, LosslessStringConvertible, RawRepresentable, Equatable, Hashable
+```
+
+As described by the [JSON pointer specification](https://tools.ietf.org/html/draft-ietf-appsawg-json-pointer-04)
+and following the URI specification for a "fragment" found in
+[RFC 3986](https://tools.ietf.org/html/rfc3986).
+
+## Inheritance
+
+`Equatable`, `ExpressibleByArrayLiteral`, `ExpressibleByStringLiteral`, `Hashable`, `LosslessStringConvertible`, `RawRepresentable`
+
+## Initializers
+
+### `init(arrayLiteral:)`
+
+``` swift
+public init(arrayLiteral elements: PathComponent)
+```
+
+### `init(stringLiteral:)`
+
+``` swift
+public init(stringLiteral value: String)
+```
+
+### `init(_:)`
+
+``` swift
+public init(_ description: String)
+```
+
+### `init(rawValue:)`
+
+``` swift
+public init(rawValue: String)
+```
+
+## Properties
+
+### `components`
+
+The Path's components. In the `rawValue`, these components are joined
+with forward slashes '/' per the JSON Reference specification.
+
+``` swift
+var components: [PathComponent]
+```
+
+### `description`
+
+``` swift
+var description: String
+```
+
+### `rawValue`
+
+``` swift
+var rawValue: String
+```
