@@ -19,7 +19,7 @@ for this type to conform to the logic in the
 
 ## Inheritance
 
-`Decodable`, `Encodable`, `Equatable`, `Hashable`, [`_OpenAPIReference`](/_OpenAPIReference)
+`Decodable`, `Encodable`, `Equatable`, `Hashable`, [`_OpenAPIReference`](./_OpenAPIReference)
 
 ## Initializers
 

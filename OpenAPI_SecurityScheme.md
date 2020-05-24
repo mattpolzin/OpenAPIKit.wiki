@@ -10,7 +10,7 @@ See [OpenAPI Security Scheme Object](https://github.com/OAI/OpenAPI-Specificatio
 
 ## Inheritance
 
-[`CodableVendorExtendable`](/CodableVendorExtendable), [`ComponentDictionaryLocatable`](/ComponentDictionaryLocatable), `Decodable`, `Encodable`, `Equatable`
+[`CodableVendorExtendable`](./CodableVendorExtendable), [`ComponentDictionaryLocatable`](./ComponentDictionaryLocatable), `Decodable`, `Encodable`, `Equatable`
 
 ## Initializers
 

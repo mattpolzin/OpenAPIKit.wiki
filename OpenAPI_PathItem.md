@@ -10,7 +10,7 @@ See [OpenAPI Path Item Object](https://github.com/OAI/OpenAPI-Specification/blob
 
 ## Inheritance
 
-[`CodableVendorExtendable`](/CodableVendorExtendable), `Decodable`, `Encodable`, `Equatable`
+[`CodableVendorExtendable`](./CodableVendorExtendable), `Decodable`, `Encodable`, `Equatable`
 
 ## Nested Type Aliases
 

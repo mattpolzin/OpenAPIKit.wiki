@@ -10,7 +10,7 @@ See [OpenAPI Schema Object](https://github.com/OAI/OpenAPI-Specification/blob/ma
 
 ## Inheritance
 
-[`ComponentDictionaryLocatable`](/ComponentDictionaryLocatable), `Decodable`, `Encodable`, `Equatable`, [`JSONSchemaContext`](/JSONSchemaContext)
+[`ComponentDictionaryLocatable`](./ComponentDictionaryLocatable), `Decodable`, `Encodable`, `Equatable`, [`JSONSchemaContext`](./JSONSchemaContext)
 
 ## Initializers
 

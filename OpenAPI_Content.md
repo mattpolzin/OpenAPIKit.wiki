@@ -10,7 +10,7 @@ See [OpenAPI Media Type Object](https://github.com/OAI/OpenAPI-Specification/blo
 
 ## Inheritance
 
-[`CodableVendorExtendable`](/CodableVendorExtendable), `Decodable`, `Encodable`, `Equatable`
+[`CodableVendorExtendable`](./CodableVendorExtendable), `Decodable`, `Encodable`, `Equatable`
 
 ## Nested Type Aliases
 

@@ -19,7 +19,7 @@ keys and values.
 
 ## Inheritance
 
-`Collection`, `Decodable`, `Encodable`, `ExpressibleByDictionaryLiteral`, [`StringRawKeyEncodable`](/StringRawKeyEncodable), [`LosslessStringKeyDecodable`](/LosslessStringKeyDecodable), [`StringRawKeyDecodable`](/StringRawKeyDecodable)
+`Collection`, `Decodable`, `Encodable`, `ExpressibleByDictionaryLiteral`, [`StringRawKeyEncodable`](./StringRawKeyEncodable), [`LosslessStringKeyDecodable`](./LosslessStringKeyDecodable), [`StringRawKeyDecodable`](./StringRawKeyDecodable)
 
 ## Initializers
 

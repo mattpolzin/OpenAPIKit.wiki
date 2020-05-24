@@ -13,7 +13,7 @@ be referenced from other parts of the spec.
 
 ## Inheritance
 
-[`CodableVendorExtendable`](/CodableVendorExtendable), `Decodable`, `Encodable`, `Equatable`
+[`CodableVendorExtendable`](./CodableVendorExtendable), `Decodable`, `Encodable`, `Equatable`
 
 ## Initializers
 

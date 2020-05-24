@@ -10,7 +10,7 @@ public struct InconsistencyError: Swift.Error, OpenAPIError
 
 ## Inheritance
 
-[`OpenAPIError`](/OpenAPIError), `Swift.Error`
+[`OpenAPIError`](./OpenAPIError), `Swift.Error`
 
 ## Properties
 

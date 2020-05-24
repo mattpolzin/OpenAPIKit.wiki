@@ -6,7 +6,7 @@ public struct Response: OpenAPIError
 
 ## Inheritance
 
-[`DiggingError`](/DiggingError), [`OpenAPIError`](/OpenAPIError)
+[`DiggingError`](./DiggingError), [`OpenAPIError`](./OpenAPIError)
 
 ## Properties
 

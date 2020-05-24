@@ -8,7 +8,7 @@ public struct Context<Format: OpenAPIFormat>: JSONSchemaContext, Equatable
 
 ## Inheritance
 
-`Decodable`, `Encodable`, `Equatable`, [`JSONSchemaContext`](/JSONSchemaContext)
+`Decodable`, `Encodable`, `Equatable`, [`JSONSchemaContext`](./JSONSchemaContext)
 
 ## Initializers
 

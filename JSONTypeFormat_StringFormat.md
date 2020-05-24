@@ -8,7 +8,7 @@ public enum StringFormat
 
 ## Inheritance
 
-`Equatable`, [`OpenAPIFormat`](/OpenAPIFormat), `RawRepresentable`
+`Equatable`, [`OpenAPIFormat`](./OpenAPIFormat), `RawRepresentable`
 
 ## Nested Type Aliases
 

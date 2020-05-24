@@ -6,7 +6,7 @@ public enum JSONSchemaFragment
 
 ## Inheritance
 
-`Decodable`, `Encodable`, `Equatable`, [`JSONSchemaFragmentContext`](/JSONSchemaFragmentContext)
+`Decodable`, `Encodable`, `Equatable`, [`JSONSchemaFragmentContext`](./JSONSchemaFragmentContext)
 
 ## Nested Type Aliases
 

@@ -10,7 +10,7 @@ See [OpenAPI Parameter Object](https://github.com/OAI/OpenAPI-Specification/blob
 
 ## Inheritance
 
-[`CodableVendorExtendable`](/CodableVendorExtendable), [`ComponentDictionaryLocatable`](/ComponentDictionaryLocatable), `Decodable`, `Encodable`, `Equatable`
+[`CodableVendorExtendable`](./CodableVendorExtendable), [`ComponentDictionaryLocatable`](./ComponentDictionaryLocatable), `Decodable`, `Encodable`, `Equatable`
 
 ## Nested Type Aliases
 

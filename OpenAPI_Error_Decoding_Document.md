@@ -6,7 +6,7 @@ public struct Document: OpenAPIError
 
 ## Inheritance
 
-[`OpenAPIError`](/OpenAPIError)
+[`OpenAPIError`](./OpenAPIError)
 
 ## Properties
 

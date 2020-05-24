@@ -10,7 +10,7 @@ See [OpenAPI Request Body Object](https://github.com/OAI/OpenAPI-Specification/b
 
 ## Inheritance
 
-[`CodableVendorExtendable`](/CodableVendorExtendable), [`ComponentDictionaryLocatable`](/ComponentDictionaryLocatable), `Decodable`, `Encodable`, `Equatable`
+[`CodableVendorExtendable`](./CodableVendorExtendable), [`ComponentDictionaryLocatable`](./ComponentDictionaryLocatable), `Decodable`, `Encodable`, `Equatable`
 
 ## Initializers
 

@@ -10,7 +10,7 @@ See [OpenAPI Tag Object](https://github.com/OAI/OpenAPI-Specification/blob/maste
 
 ## Inheritance
 
-[`CodableVendorExtendable`](/CodableVendorExtendable), `Decodable`, `Encodable`, `Equatable`, `ExpressibleByStringLiteral`
+[`CodableVendorExtendable`](./CodableVendorExtendable), `Decodable`, `Encodable`, `Equatable`, `ExpressibleByStringLiteral`
 
 ## Initializers
 

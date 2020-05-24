@@ -6,7 +6,7 @@ public protocol OpenAPIFormat: SwiftTyped, Codable, Equatable
 
 ## Inheritance
 
-`Codable`, `Equatable`, [`SwiftTyped`](/SwiftTyped)
+`Codable`, `Equatable`, [`SwiftTyped`](./SwiftTyped)
 
 ## Requirements
 

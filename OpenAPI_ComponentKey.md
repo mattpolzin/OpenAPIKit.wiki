@@ -6,7 +6,7 @@ public struct ComponentKey: RawRepresentable, ExpressibleByStringLiteral, Codabl
 
 ## Inheritance
 
-`Codable`, `Equatable`, `ExpressibleByStringLiteral`, `Hashable`, `RawRepresentable`, [`StringConvertibleHintProvider`](/StringConvertibleHintProvider)
+`Codable`, `Equatable`, `ExpressibleByStringLiteral`, `Hashable`, `RawRepresentable`, [`StringConvertibleHintProvider`](./StringConvertibleHintProvider)
 
 ## Initializers
 
