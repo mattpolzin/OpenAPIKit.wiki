@@ -42,6 +42,7 @@
   - [OpenAPI](./OpenAPI)
   - [OpenAPI.ComponentKey](./OpenAPI.ComponentKey)
   - [OpenAPI.Components](./OpenAPI.Components)
+  - [OpenAPI.Components.MissingReferenceError](./OpenAPI.Components.MissingReferenceError)
   - [OpenAPI.Components.ReferenceError](./OpenAPI.Components.ReferenceError)
   - [OpenAPI.Content](./OpenAPI.Content)
   - [OpenAPI.Content.Encoding](./OpenAPI.Content.Encoding)
@@ -99,6 +100,11 @@
   - [OpenAPI.XML](./OpenAPI.XML)
   - [OrderedDictionary](./OrderedDictionary)
   - [OrderedDictionary.Iterator](./OrderedDictionary.Iterator)
+  - [Validation](./Validation)
+  - [ValidationContext](./ValidationContext)
+  - [ValidationError](./ValidationError)
+  - [ValidationErrors](./ValidationErrors)
+  - [Validator](./Validator)
 
 </details>
 
@@ -114,5 +120,28 @@
   - [SwiftTyped](./SwiftTyped)
   - [VendorExtendable](./VendorExtendable)
   - [\_OpenAPIReference](./_OpenAPIReference)
+
+</details>
+
+<details>
+<summary>Global Functions</summary>
+
+  - [lift(\_:into:)](./lift\(_:into:\))
+  - [take(\_:check:)](./take\(_:check:\))
+  - [unwrap(\_:into:description:)](./unwrap\(_:into:description:\))
+
+</details>
+
+<details>
+<summary>Operators</summary>
+
+  - [\!=(lhs:rhs:)](./!=\(lhs:rhs:\))
+  - [&&(lhs:rhs:)](./&&\(lhs:rhs:\))
+  - [\<(lhs:rhs:)](./%3C\(lhs:rhs:\))
+  - [\<=(lhs:rhs:)](./%3C=\(lhs:rhs:\))
+  - [==(lhs:rhs:)](./==\(lhs:rhs:\))
+  - [\>(lhs:rhs:)](./%3E\(lhs:rhs:\))
+  - [\>=(lhs:rhs:)](./%3E=\(lhs:rhs:\))
+  - [||(lhs:rhs:)](./%7C%7C\(lhs:rhs:\))
 
 </details>

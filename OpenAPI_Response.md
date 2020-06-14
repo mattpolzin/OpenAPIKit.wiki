@@ -25,7 +25,7 @@ public typealias Map = OrderedDictionary<StatusCode, Either<JSONReference<OpenAP
 ### `init(description:headers:content:vendorExtensions:)`
 
 ``` swift
-public init(description: String, headers: Header.Map? = nil, content: Content.Map, vendorExtensions: [String: AnyCodable] = [:])
+public init(description: String, headers: Header.Map? = nil, content: Content.Map = [:], vendorExtensions: [String: AnyCodable] = [:])
 ```
 
 ### `init(from:)`

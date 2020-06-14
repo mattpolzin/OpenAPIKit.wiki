@@ -49,6 +49,24 @@ case external(: URL)
 
 ## Properties
 
+### `isInternal`
+
+`true` for internal references, `false` for
+external references (i.e. to another file).
+
+``` swift
+var isInternal: Bool
+```
+
+### `isExternal`
+
+`true` for external references, `false` for
+internal references.
+
+``` swift
+var isExternal: Bool
+```
+
 ### `name`
 
 Get the name of the referenced object. This method returns optional
@@ -60,6 +78,10 @@ var name: String?
 ```
 
 ### `absoluteString`
+
+The absolute value of an external reference's
+URL or the path fragment string for a local
+reference as defined in [RFC 3986](https://tools.ietf.org/html/rfc3986).
 
 ``` swift
 var absoluteString: String

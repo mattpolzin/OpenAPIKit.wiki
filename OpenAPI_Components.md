@@ -136,6 +136,18 @@ public func dereference<ReferenceType: ComponentDictionaryLocatable>(_ maybeRefe
 
 > Important: Dereferencing an external reference (i.e. one that points to another file) is not currently supported by OpenAPIKit and will therefore always result in \`nil\`.
 
+### `forceDereference(_:)`
+
+Pass a value that can be either a reference to a component or the component itself.
+`forceDereference()` will return the component value if it is found (in the Either wrapper
+or in the Components Object).
+
+``` swift
+public func forceDereference<ReferenceType: ComponentDictionaryLocatable>(_ maybeReference: Either<JSONReference<ReferenceType>, ReferenceType>) throws -> ReferenceType?
+```
+
+> Important: Dereferencing an external reference (i.e. one that points to another file) is not currently supported by OpenAPIKit and will therefore always throw an error.
+
 ### `dereference(_:)`
 
 Pass a reference to a component.
@@ -147,6 +159,18 @@ public func dereference<ReferenceType: ComponentDictionaryLocatable>(_ reference
 ```
 
 > Important: Dereferencing an external reference (i.e. one that points to another file) is not currently supported by OpenAPIKit and will therefore always result in \`nil\`.
+
+### `forceDereference(_:)`
+
+Pass a reference to a component.
+`forceDereference()` will return the component value if it is found
+in the Components Object.
+
+``` swift
+public func forceDereference<ReferenceType: ComponentDictionaryLocatable>(_ reference: JSONReference<ReferenceType>) throws -> ReferenceType
+```
+
+> Important: Dereferencing an external reference (i.e. one that points to another file) is not currently supported by OpenAPIKit and will therefore always throw an error.
 
 ### `reference(named:ofType:)`
 

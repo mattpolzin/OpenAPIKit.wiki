@@ -3,6 +3,7 @@
   - [AnyCodable](./AnyCodable):
     A type-erased `Codable` value.
   - [OpenAPI.Components.ReferenceError](./OpenAPI_Components_ReferenceError)
+  - [OpenAPI.Components.MissingReferenceError](./OpenAPI_Components_MissingReferenceError)
   - [OpenAPI.Components](./OpenAPI_Components):
     OpenAPI Spec "Components Object".
   - [OpenAPI.ComponentKey](./OpenAPI_ComponentKey)
@@ -160,6 +161,21 @@
     OpenAPI Spec "Server Variable Object"
   - [OpenAPI.Tag](./OpenAPI_Tag):
     OpenAPI Spec "Tag Object"
+  - [ValidationContext](./ValidationContext):
+    The context in which a validation can be applied.
+  - [Validation](./Validation):
+    Holds a function to determine if a validation
+    applies (`predicate`) and a function that applies
+    a validation (`validate`).
+  - [ValidationError](./ValidationError):
+    Validation errors are just a textual reason for validation failure and
+    a coding path where the validation error occurred.
+  - [ValidationErrors](./ValidationErrors):
+    Collects `ValidationErrors`.
+  - [Validator](./Validator):
+    A validator that works by traversing an `Encodable` object and validating
+    any values that match an included validation's type and pass that validation's
+    predicate.
   - [OpenAPI.XML](./OpenAPI_XML):
     OpenAPI Spec "XML Object"
 
@@ -187,3 +203,47 @@
   - [SwiftTyped](./SwiftTyped):
     A type with an associated value representing its Swift type.
   - [OpenAPIFormat](./OpenAPIFormat)
+
+# Operators
+
+  - [&&(lhs:rhs:)](./&&\(lhs:rhs:\))
+  - [||(lhs:rhs:)](./%7C%7C\(lhs:rhs:\))
+  - [&&(lhs:rhs:)](./&&\(lhs:rhs:\))
+  - [||(lhs:rhs:)](./%7C%7C\(lhs:rhs:\))
+  - [==(lhs:rhs:)](./==\(lhs:rhs:\))
+  - [\!=(lhs:rhs:)](./!=\(lhs:rhs:\))
+  - [\>(lhs:rhs:)](./%3E\(lhs:rhs:\))
+  - [\>=(lhs:rhs:)](./%3E=\(lhs:rhs:\))
+  - [\<(lhs:rhs:)](./%3C\(lhs:rhs:\))
+  - [\<=(lhs:rhs:)](./%3C=\(lhs:rhs:\))
+  - [==(lhs:rhs:)](./==\(lhs:rhs:\))
+  - [\!=(lhs:rhs:)](./!=\(lhs:rhs:\))
+  - [\>(lhs:rhs:)](./%3E\(lhs:rhs:\))
+  - [\>=(lhs:rhs:)](./%3E=\(lhs:rhs:\))
+  - [\<(lhs:rhs:)](./%3C\(lhs:rhs:\))
+  - [\<=(lhs:rhs:)](./%3C=\(lhs:rhs:\))
+
+# Global Functions
+
+  - [take(\_:check:)](./take\(_:check:\)):
+    Create a validation or predicate function from a KeyPath
+    and a function operating on that value.
+  - [take(\_:check:)](./take\(_:check:\)):
+    Create a validation or predicate function from a KeyPath
+    and a function operating on that value.
+  - [lift(\_:into:)](./lift\(_:into:\)):
+    Lift the value the KeyPath points to into any number of validations
+    on that value producing a new validation function that operates on the type of
+    the root of the KeyPath and results in all the given validations being run.
+  - [lift(\_:into:)](./lift\(_:into:\)):
+    Lift the value the KeyPath points to into any number of validations
+    on that value producing a new validation function that operates on the type of
+    the root of the KeyPath and results in all the given validations being run.
+  - [unwrap(\_:into:description:)](./unwrap\(_:into:description:\)):
+    Unwrap the value pointed to by the KeyPath. Fail
+    with a `ValidationError` if the value is `nil` or
+    pass onto each validation provided otherwise.
+  - [unwrap(\_:into:description:)](./unwrap\(_:into:description:\)):
+    Unwrap the value pointed to by the KeyPath. Fail
+    with a `ValidationError` if the value is `nil` or
+    pass onto each validation provided otherwise.

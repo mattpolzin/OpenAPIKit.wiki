@@ -76,6 +76,18 @@ var tags: [Tag]?
 var externalDocs: ExternalDocumentation?
 ```
 
+### `allOperationIds`
+
+Retrieve an array of all Operation Ids defined by
+this API. These Ids are guaranteed to be unique by
+the OpenAPI Specification.
+
+``` swift
+var allOperationIds: [String]
+```
+
+See [Operation Object](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.3.md#operation-object) in the specifcation.
+
 ### `vendorExtensions`
 
 Dictionary of vendor extensions.
@@ -107,3 +119,19 @@ An Array of `Routes` with the path and the definition of the route.
 ``` swift
 public func encode(to encoder: Encoder) throws
 ```
+
+### `validate(using:)`
+
+Validate this `OpenAPI.Document`.
+
+``` swift
+public func validate(using validator: Validator = .init()) throws
+```
+
+#### Parameters
+
+  - validator: - validator: Validator to use. By default, a validator that just asserts requirements of the OpenAPI Specification will be used.
+
+#### Throws
+
+`ValidationErrors` if any validations failed. `EncodingError` if encoding failed for a structural reason.

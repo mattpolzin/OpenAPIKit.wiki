@@ -48,24 +48,31 @@ case path(: Path)
 
 ### `name`
 
-Get the name of the referenced object. Note that if the
-last path component is an integer, its string representation
-will be returned. JSON References do not have a way to
-determine whether that is the name of a property or an index
-within an array without crawling the JSON path to determine if
-its parent is an array or an object.
+Get the name of the referenced object.
 
 ``` swift
 var name: String?
 ```
 
+> Note: If the last path component is an integer, its string representation will be returned. JSONReferences do not have a way to determine whether that is the name of a property or an index within an array without crawling the JSON path to determine if its parent is an array or an object.
+
+This value will be `nil` if there are no path components
+(which can happen if the reference just points to the whole
+document).
+
 ### `description`
+
+Synonymous with `rawValue`.
 
 ``` swift
 var description: String
 ```
 
 ### `rawValue`
+
+A String formatted per the
+path fragment specification found in
+[RFC 3986](https://tools.ietf.org/html/rfc3986).
 
 ``` swift
 var rawValue: String

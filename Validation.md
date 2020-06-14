@@ -1,0 +1,253 @@
+# Validation
+
+Holds a function to determine if a validation
+applies (`predicate`) and a function that applies
+a validation (`validate`).
+
+``` swift
+public struct Validation<Subject>
+```
+
+## Initializers
+
+### `init(check:when:)`
+
+Create a Validation that appllies to values of type `Subject`.
+
+``` swift
+public init(check validate: @escaping (ValidationContext<Subject>) -> [ValidationError], when predicate: @escaping (ValidationContext<Subject>) -> Bool = { _ in true })
+```
+
+You can return any number of errors from your `validate`
+function, each with its own description of a problem. Add an
+optional `predicate` to apply your validation to a subset of
+all values of the type your `validate` method operates on.
+
+#### Parameters
+
+  - validate: - validate: A function taking validation contexts containing subjects of type `Subject` and validating them. This function must return an array of errors. If validation succeeds, return an empty array.
+  - predicate: - predicate: A function returning `true` if this validator should run against the given value.
+
+### `init(description:check:when:)`
+
+Create a Validation with a single error that applies to values of type `Subject`.
+
+``` swift
+public init(description: String, check validate: @escaping (ValidationContext<Subject>) -> Bool, when predicate: @escaping (ValidationContext<Subject>) -> Bool = { _ in true })
+```
+
+This version of the initializer assumes only one error can occur for this
+validation and in exchange you can frontload the description of the validation
+and simplify the body of the `validate` method to just return `false`
+if the value is invalid.
+
+#### Parameters
+
+  - description: - description: A description of the correct state described by the `validate` function. Upon failure, the error will read "Failed to satisfy: <description>".
+  - validate: - validate: A function taking validation contexts containing subjects of type `Subject` and validating them. This function returns `true` if validation succeeds and `false` if it fails.
+  - predicate: - predicate: A function returning `true` if this validator should run against the given value.
+
+## Properties
+
+### `documentContainsPaths`
+
+Validate the OpenAPI Document has at least one path in its
+`PathItem.Map`.
+
+``` swift
+var documentContainsPaths: Validation<OpenAPI.PathItem.Map>
+```
+
+The OpenAPI Specifcation does not require that the document
+contain any paths for [security reasons](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.3.md#security-filtering)
+but documentation that is public in nature might only ever have
+an empty `PathItem.Map` in error.
+
+> Important: This is not an included validation by default.
+
+### `pathsContainOperations`
+
+Validate the OpenAPI Document's `PathItems` all have at least
+one operation.
+
+``` swift
+var pathsContainOperations: Validation<OpenAPI.PathItem>
+```
+
+The OpenAPI Specifcation does not require that path items
+contain any operations for [security reasons](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.3.md#security-filtering)
+but documentation that is public in nature might only ever have
+a `PathItem` with no operations in error.
+
+> Important: This is not an included validation by default.
+
+### `operationsContainResponses`
+
+Validate the OpenAPI Document's `Operations` all have at least
+one response.
+
+``` swift
+var operationsContainResponses: Validation<OpenAPI.Response.Map>
+```
+
+The OpenAPI Specifcation requires that Responses Objects
+contain [at least one response](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.3.md#responses-object).
+The specification recommends that if there is only one response then
+it be a successful response.
+
+> Important: This is included in validation by default.
+
+### `documentTagNamesAreUnique`
+
+Validate that the OpenAPI Document's `Tags` all have unique names.
+
+``` swift
+var documentTagNamesAreUnique: Validation<OpenAPI.Document>
+```
+
+The OpenAPI Specifcation requires that tag names on the Document
+[are unique](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.3.md#openapi-object).
+
+> Important: This is included in validation by default.
+
+### `pathItemParametersAreUnique`
+
+Validate that all OpenAPI Path Items have no duplicate parameters defined
+within them.
+
+``` swift
+var pathItemParametersAreUnique: Validation<OpenAPI.PathItem>
+```
+
+A Path Item Parameter's identity is defined as the pairing of its `name` and
+`location`.
+
+The OpenAPI Specification requires that these parameters [are unique](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.3.md#path-item-object).
+
+> Important: This is included in validation by default.
+
+### `operationParametersAreUnique`
+
+Validate that all OpenAPI Operations have no duplicate parameters defined
+within them.
+
+``` swift
+var operationParametersAreUnique: Validation<OpenAPI.Operation>
+```
+
+An Operation's Parameter's identity is defined as the pairing of its `name` and
+`location`.
+
+The OpenAPI Specification requires that these parameters [are unique](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.3.md#operation-object).
+
+> Important: This is included in validation by default.
+
+### `operationIdsAreUnique`
+
+Validate that all OpenAPI Operation Ids are unique across the whole Document.
+
+``` swift
+var operationIdsAreUnique: Validation<OpenAPI.Document>
+```
+
+The OpenAPI Specification requires that Operation Ids [are unique](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.3.md#operation-object).
+
+> Important: This is included in validation by default.
+
+### `schemaReferencesAreValid`
+
+Validate that all JSONSchema references are found in the document's
+components dictionary.
+
+``` swift
+var schemaReferencesAreValid: Validation<JSONReference<JSONSchema>>
+```
+
+> Important: This is included in validation by default.
+
+### `responseReferencesAreValid`
+
+Validate that all Response references are found in the document's
+components dictionary.
+
+``` swift
+var responseReferencesAreValid: Validation<JSONReference<OpenAPI.Response>>
+```
+
+> Important: This is included in validation by default.
+
+### `parameterReferencesAreValid`
+
+Validate that all Parameter references are found in the document's
+components dictionary.
+
+``` swift
+var parameterReferencesAreValid: Validation<JSONReference<OpenAPI.Parameter>>
+```
+
+> Important: This is included in validation by default.
+
+### `exampleReferencesAreValid`
+
+Validate that all Example references are found in the document's
+components dictionary.
+
+``` swift
+var exampleReferencesAreValid: Validation<JSONReference<OpenAPI.Example>>
+```
+
+> Important: This is included in validation by default.
+
+### `requestReferencesAreValid`
+
+Validate that all Request references are found in the document's
+components dictionary.
+
+``` swift
+var requestReferencesAreValid: Validation<JSONReference<OpenAPI.Request>>
+```
+
+> Important: This is included in validation by default.
+
+### `headerReferencesAreValid`
+
+Validate that all Header references are found in the document's
+components dictionary.
+
+``` swift
+var headerReferencesAreValid: Validation<JSONReference<OpenAPI.Header>>
+```
+
+> Important: This is included in validation by default.
+
+### `validate`
+
+Applies validation on type `Subject`. Throws if validation fails.
+
+``` swift
+let validate: (ValidationContext<Subject>) -> [ValidationError]
+```
+
+The context includes
+
+### `predicate`
+
+Returns `true` if this validator should apply to
+the given value of type `Subject`.
+
+``` swift
+let predicate: (ValidationContext<Subject>) -> Bool
+```
+
+The context includes
+
+## Methods
+
+### `apply(to:at:in:)`
+
+Apply the validation to the given value if the predicate
+returns `true`.
+
+``` swift
+public func apply(to subject: Subject, at codingPath: [CodingKey], in document: OpenAPI.Document) -> [ValidationError]
+```
