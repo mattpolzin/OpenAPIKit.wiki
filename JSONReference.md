@@ -1,10 +1,12 @@
 # JSONReference
 
-A JSON Reference which represents something like
+A reference following the JSON Reference specification.
 
 ``` swift
 public enum JSONReference<ReferenceType: ComponentDictionaryLocatable>
 ```
+
+These references are formatted like
 
 ``` 
 $ref: filename.yml#/path/to/something
@@ -16,6 +18,22 @@ is not required for external references.
 The intention, as prescribed by the OpenAPI specification, is
 for this type to conform to the logic in the
 [JSON Reference spec](https://tools.ietf.org/html/draft-pbryan-zyp-json-ref-03).
+
+A common reason to use `JSONReferences` is to refer to
+something in the OpenAPI Components Object. There are two
+easy ways to create this kind of reference.
+
+Which you use depends on your specifc needs. The `reference(named:ofType:)`
+method will guarantee that the thing you are referencing exists in the Components
+Object (or else the method will `throw` an error). The `component(named:)`
+constructor by contrast will not guarantee that the component you are referencing
+currently exists in the Components Object. The lack of safety might be beneficial
+or necessary depending on whether you have the Components Object built out and
+available at the time and location where you need to create a reference.
+
+Regardless of how you create your reference, internal references to things in the
+Components Object will be validated when you call `validate()` on an
+`OpenAPI.Document`.
 
 ## Inheritance
 

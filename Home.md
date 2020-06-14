@@ -19,7 +19,8 @@
   - [OpenAPI.Document.Route](./OpenAPI_Document_Route):
     A `Route` is the combination of a path (where the route lives)
     and a path item (the definition of the route).
-  - [OpenAPI.Document.Version](./OpenAPI_Document_Version)
+  - [OpenAPI.Document.Version](./OpenAPI_Document_Version):
+    The OpenAPI Specification version.
   - [OpenAPI.Document.Info](./OpenAPI_Document_Info):
     OpenAPI Spec "Info Object"
   - [OpenAPI.Document.Info.Contact](./OpenAPI_Document_Info_Contact):
@@ -60,8 +61,10 @@
     Represents the HTTP methods supported by the
     OpenAPI Specification.
   - [JSONReference](./JSONReference):
-    A JSON Reference which represents something like
-  - [JSONReference.InternalReference](./JSONReference_InternalReference)
+    A reference following the JSON Reference specification.
+  - [JSONReference.InternalReference](./JSONReference_InternalReference):
+    The context for a JSONReference that points to something within
+    the same document as the reference itself.
   - [JSONReference.Path](./JSONReference_Path):
     A JSON Reference path.
   - [JSONReference.PathComponent](./JSONReference_PathComponent):

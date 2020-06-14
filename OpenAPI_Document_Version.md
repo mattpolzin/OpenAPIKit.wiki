@@ -1,8 +1,14 @@
 # OpenAPI.Document.Version
 
+The OpenAPI Specification version.
+
 ``` swift
 public enum Version
 ```
+
+OpenAPIKit only explicitly supports versions that can be found in
+this enum. Other versions may or may not be decodable by
+OpenAPIKit to a certain extent.
 
 ## Inheritance
 

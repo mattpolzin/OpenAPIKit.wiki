@@ -1,8 +1,15 @@
 # JSONReference.InternalReference
 
+The context for a JSONReference that points to something within
+the same document as the reference itself.
+
 ``` swift
 public enum InternalReference
 ```
+
+By contrast, an "external" reference is represented by a `URL` that
+is expected to be resolved to a different file than one containing the
+`JSONReference`.
 
 ## Inheritance
 
