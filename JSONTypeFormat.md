@@ -1,8 +1,17 @@
 # JSONTypeFormat
 
+The combination of a JSON Schema type and format.
+
 ``` swift
 public enum JSONTypeFormat
 ```
+
+See the `JSONType` and `OpenAPIFormat`
+types for more information on each.
+
+You can also find information on types and
+formats in the OpenAPI Specification's
+section on [data types](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.3.md#data-types).
 
 ## Inheritance
 

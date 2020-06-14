@@ -1,8 +1,14 @@
 # JSONType
 
+The raw types supported by JSON Schema.
+
 ``` swift
 public enum JSONType
 ```
+
+These are the OpenAPI [data types](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.3.md#data-types)
+and additionally the `object` and `array`
+"compound" data types.
 
 ## Inheritance
 

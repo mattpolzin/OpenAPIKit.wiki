@@ -132,8 +132,10 @@
     The context that only applies to `.array` schemas.
   - [JSONSchema.ObjectContext](./JSONSchema_ObjectContext):
     The context that only applies to `.object` schemas.
-  - [JSONType](./JSONType)
-  - [JSONTypeFormat](./JSONTypeFormat)
+  - [JSONType](./JSONType):
+    The raw types supported by JSON Schema.
+  - [JSONTypeFormat](./JSONTypeFormat):
+    The combination of a JSON Schema type and format.
   - [JSONTypeFormat.BooleanFormat](./JSONTypeFormat_BooleanFormat):
     The allowed "format" properties for `.boolean` schemas.
   - [JSONTypeFormat.ObjectFormat](./JSONTypeFormat_ObjectFormat):
@@ -201,8 +203,11 @@
     All schemas can have the contextual information in
     this protocol.
   - [SwiftTyped](./SwiftTyped):
-    A type with an associated value representing its Swift type.
-  - [OpenAPIFormat](./OpenAPIFormat)
+    An OpenAPI type with an associated value representing its Swift type.
+  - [OpenAPIFormat](./OpenAPIFormat):
+    OpenAPI formats represent the valid formats a
+    raw type can take on to better specify its allowed
+    values and intended semantics.
 
 # Operators
 
