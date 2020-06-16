@@ -134,6 +134,22 @@ var required: Bool
 > omitted from request/response data.
 >   
 
+### `description`
+
+Get the description, if specified. If unspecified, returns `nil`.
+
+``` swift
+var description: String?
+```
+
+### `discriminator`
+
+Get the discriminator, if specified. If unspecified, returns `nil`.
+
+``` swift
+var discriminator: OpenAPI.Discriminator?
+```
+
 ### `nullable`
 
 `true` if values for this schema can be `null`.
@@ -182,22 +198,6 @@ Get the title, if specified. If unspecified, returns `nil`.
 var title: String?
 ```
 
-### `description`
-
-Get the description, if specified. If unspecified, returns `nil`.
-
-``` swift
-var description: String?
-```
-
-### `discriminator`
-
-Get the discriminator, if specified. If unspecified, returns `nil`.
-
-``` swift
-var discriminator: OpenAPI.Discriminator?
-```
-
 ### `externalDocs`
 
 Get the external docs, if specified. If unspecified, returns `nil`.
@@ -220,6 +220,71 @@ Get an example, if specified. If unspecified, returns `nil`.
 
 ``` swift
 var example: AnyCodable?
+```
+
+### `generalContext`
+
+Get the general context most JSONSchemas have.
+
+``` swift
+var generalContext: JSONSchemaContext?
+```
+
+This is the information shared by most schemas.
+
+Notably missing this general context are:
+
+### `objectContext`
+
+Get the context specific to an `object` schema. If not an
+object schema, returns `nil`.
+
+``` swift
+var objectContext: ObjectContext?
+```
+
+### `arrayContext`
+
+Get the context specific to an `array` schema. If not an
+array schema, returns `nil`.
+
+``` swift
+var arrayContext: ArrayContext?
+```
+
+### `numberContext`
+
+Get the context specific to a `number` schema. If not a
+number schema, returns `nil`.
+
+``` swift
+var numberContext: NumericContext?
+```
+
+Although integers are numbers, an `integer` schema will
+still return `nil` when asked for a `numberContext`.
+
+If you wish to get a `NumericContext` from an `integer`
+schema, take an `IntegerContext` and explicitly request
+a `NumericContext` from it via its `numericContext`
+accessor.
+
+### `integerContext`
+
+Get the context specific to an `integer` schema. If not an
+integer schema, returns `nil`.
+
+``` swift
+var integerContext: IntegerContext?
+```
+
+### `stringContext`
+
+Get the context specific to a `string` schema. If not a
+string schema, returns `nil`.
+
+``` swift
+var stringContext: StringContext?
 ```
 
 ### `boolean`

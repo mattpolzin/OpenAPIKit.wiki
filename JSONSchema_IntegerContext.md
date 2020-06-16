@@ -46,6 +46,15 @@ let maximum: Bound?
 let minimum: Bound?
 ```
 
+### `numericContext`
+
+Get the `NumericContext` that describes this
+`IntegerContext`.
+
+``` swift
+var numericContext: NumericContext
+```
+
 ## Methods
 
 ### `encode(to:)`

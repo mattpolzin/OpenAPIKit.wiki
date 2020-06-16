@@ -6,6 +6,8 @@ The context that only applies to `.number` schemas.
 public struct NumericContext: Equatable
 ```
 
+> Note: Although integers are numbers, \`integer\` schemas have their own context type. An \`IntegerContext\` \*can\* be asked for the \`NumericContext\` that would describe it via its \`numericContext\` property.
+
 ## Inheritance
 
 `Decodable`, `Encodable`, `Equatable`
