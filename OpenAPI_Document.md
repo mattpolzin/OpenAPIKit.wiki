@@ -72,6 +72,8 @@ If the servers property is not provided, or is an
 empty array, the default value is a Server Object with a url value of
 "/".
 
+> Important: If you want to get all servers mentioned anywhere in the whole document (including servers that appear in path items or operations but not at the root document level), use the \`allServers\` property instead.
+
 ### `paths`
 
 All routes supported by this API. This property maps the path of each
@@ -145,18 +147,6 @@ Additional external documentation.
 var externalDocs: ExternalDocumentation?
 ```
 
-### `allOperationIds`
-
-Retrieve an array of all Operation Ids defined by
-this API. These Ids are guaranteed to be unique by
-the OpenAPI Specification.
-
-``` swift
-var allOperationIds: [String]
-```
-
-See [Operation Object](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.3.md#operation-object) in the specifcation.
-
 ### `vendorExtensions`
 
 Dictionary of vendor extensions.
@@ -180,6 +170,46 @@ var routes: [Route]
 #### Returns
 
 An Array of `Routes` with the path and the definition of the route.
+
+### `allOperationIds`
+
+Retrieve an array of all Operation Ids defined by
+this API. These Ids are guaranteed to be unique by
+the OpenAPI Specification.
+
+``` swift
+var allOperationIds: [String]
+```
+
+The ordering is not necessarily significant, but it will
+be the order in which each operation is occurred within
+each path, traversed in the order the paths appear in
+the document.
+
+See [Operation Object](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.3.md#operation-object) in the specifcation.
+
+### `allServers`
+
+All servers referenced anywhere in the whole document.
+
+``` swift
+var allServers: [OpenAPI.Server]
+```
+
+This property contains all servers defined at any level the document
+and therefore may or may not contain servers not found in the
+root servers array.
+
+The `servers` property on `OpenAPI.Document`, by contrast, contains
+servers that are applicable to all paths and operations that
+do not define their own `serves` array to override the root array.
+
+> Important: The first \`Server\` encountered will be used, so if the only
+> difference between a server at the root document level and
+> one in an \`Operation\`'s override of the servers array is the
+> description, the description of the \`Server\` returned by this
+> property will be that of the root document definition.
+>   
 
 ## Methods
 
