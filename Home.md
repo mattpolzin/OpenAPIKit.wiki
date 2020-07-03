@@ -6,14 +6,32 @@
   - [OpenAPI.Components.MissingReferenceError](./OpenAPI_Components_MissingReferenceError)
   - [OpenAPI.Components](./OpenAPI_Components):
     OpenAPI Spec "Components Object".
-  - [OpenAPI.ComponentKey](./OpenAPI_ComponentKey)
+  - [OpenAPI.ComponentKey](./OpenAPI_ComponentKey):
+    A key for one of the component dictionaries.
   - [OpenAPI.Content](./OpenAPI_Content):
     OpenAPI Spec "Media Type Object"
   - [OpenAPI.Content.Encoding](./OpenAPI_Content_Encoding):
     OpenAPI Spec "Encoding Object"
   - [OpenAPI.ContentType](./OpenAPI_ContentType)
+  - [DereferencedContent](./DereferencedContent):
+    An `OpenAPI.Content` type that guarantees
+    its `schema`, `encoding`, and `examples` are
+    inlined instead of referenced.
+  - [DereferencedContentEncoding](./DereferencedContentEncoding):
+    An `OpenAPI.Content.Encoding` type that
+    guarantees its `headers` are inlined instead
+    of referenced
   - [OpenAPI.Discriminator](./OpenAPI_Discriminator):
     OpenAPI Spec "Disciminator Object"
+  - [DereferencedDocument](./DereferencedDocument):
+    An `OpenAPI.Document` type that guarantees
+    its `paths` and `security` are inlined instead of
+    referenced. You create a `DereferencedDocument`
+    by calling the `locallyDereferenced()` method
+    on an `OpenAPI.Document`.
+  - [DereferencedDocument.Route](./DereferencedDocument_Route):
+    The pairing of a path and the path item that describes the
+    route at that path.
   - [OpenAPI.Document](./OpenAPI_Document):
     The root of an OpenAPI 3.0 document.
   - [OpenAPI.Document.Route](./OpenAPI_Document_Route):
@@ -27,6 +45,12 @@
     OpenAPI Spec "Contact Object"
   - [OpenAPI.Document.Info.License](./OpenAPI_Document_Info_License):
     OpenAPI Spec "License Object"
+  - [ResolvedDocument](./ResolvedDocument):
+    A resolved document is a fully dereferenced
+    OpenAPI document that has been further distilled
+    to canonical representations of each component. You
+    create a `ResolvedDocument` by calling the `resolved()`
+    method on a `DereferencedDocument`.
   - [EitherDecodeNoTypesMatchedError](./EitherDecodeNoTypesMatchedError)
   - [EitherDecodeNoTypesMatchedError.IndividualFailure](./EitherDecodeNoTypesMatchedError_IndividualFailure)
   - [Either](./Either)
@@ -55,6 +79,10 @@
     OpenAPI Spec "Example Object"
   - [OpenAPI.ExternalDocumentation](./OpenAPI_ExternalDocumentation):
     OpenAPI Spec "External Documentation Object"
+  - [DereferencedHeader](./DereferencedHeader):
+    An `OpenAPI.Header` type that guarantees
+    its `schemaOrContent` is inlined instead of
+    referenced.
   - [OpenAPI.Header](./OpenAPI_Header):
     OpenAPI Spec "Header Object"
   - [OpenAPI.HttpMethod](./OpenAPI_HttpMethod):
@@ -69,26 +97,39 @@
     A JSON Reference path.
   - [JSONReference.PathComponent](./JSONReference_PathComponent):
     A JSON Reference path component, as described by the [JSON pointer specification](https://tools.ietf.org/html/draft-ietf-appsawg-json-pointer-04).
-  - [OpenAPI.OAuthFlows](./OpenAPI_OAuthFlows):
-    OpenAPI Spec "Oauth Flows Object"
-  - [OpenAPI.OAuthFlows.CommonFields](./OpenAPI_OAuthFlows_CommonFields)
-  - [OpenAPI.OAuthFlows.Implicit](./OpenAPI_OAuthFlows_Implicit)
-  - [OpenAPI.OAuthFlows.Password](./OpenAPI_OAuthFlows_Password)
-  - [OpenAPI.OAuthFlows.ClientCredentials](./OpenAPI_OAuthFlows_ClientCredentials)
-  - [OpenAPI.OAuthFlows.AuthorizationCode](./OpenAPI_OAuthFlows_AuthorizationCode)
   - [OpenAPI](./OpenAPI):
     The OpenAPI namespace
+  - [DereferencedOperation](./DereferencedOperation):
+    An `OpenAPI.Operation` type that guarantees
+    its `parameters`, `requestBody`, `responses`,
+    and `security` are inlined instead of referenced.
+  - [DereferencedOperation.ResponseOutcome](./DereferencedOperation_ResponseOutcome):
+    A `ResponseOutcome` is the combination of a
+    status code and a response.
   - [OpenAPI.Operation](./OpenAPI_Operation):
     OpenAPI Spec "Operation Object"
   - [OpenAPI.Operation.ResponseOutcome](./OpenAPI_Operation_ResponseOutcome):
     A `ResponseOutcome` is the combination of a
     status code and a response.
+  - [ResolvedEndpoint](./ResolvedEndpoint):
+    The canonical definition of an endpoint. All information
+    from throughout the OpenAPI document that is relevant
+    to a particular endpoint is collected and exposed in this
+    type.
   - [OrderedDictionary](./OrderedDictionary):
     A simple implementation of an Ordered Dictionary based
     on the existing Foundation `Dictionary` and `Array` types.
     Undoubtedly not the fastest performer, but should be sufficient
     for the purposes of this library.
   - [OrderedDictionary.Iterator](./OrderedDictionary_Iterator)
+  - [DereferencedParameter](./DereferencedParameter):
+    An `OpenAPI.Parameter` type that guarantees
+    its `schemaOrContent` is inlined instead of
+    referenced.
+  - [DereferencedSchemaContext](./DereferencedSchemaContext):
+    A `SchemaContext` type that guarantees its
+    `schema` and `examples` are inlined instead
+    of referenced.
   - [OpenAPI.Parameter](./OpenAPI_Parameter):
     OpenAPI Spec "Parameter Object"
   - [OpenAPI.Parameter.Context](./OpenAPI_Parameter_Context):
@@ -97,6 +138,13 @@
   - [OpenAPI.Parameter.SchemaContext](./OpenAPI_Parameter_SchemaContext):
     OpenAPI Spec "Parameter Object" schema and style configuration.
   - [OpenAPI.Parameter.SchemaContext.Style](./OpenAPI_Parameter_SchemaContext_Style)
+  - [DereferencedPathItem](./DereferencedPathItem):
+    An `OpenAPI.PathItem` type that guarantees
+    its `parameters` and operations are inlined instead of
+    referenced.
+  - [DereferencedPathItem.Endpoint](./DereferencedPathItem_Endpoint):
+    An `Endpoint` is the combination of an
+    HTTP method and an operation.
   - [OpenAPI.Path](./OpenAPI_Path):
     OpenAPI Spec "Paths Object" path field pattern support.
   - [OpenAPI.PathItem](./OpenAPI_PathItem):
@@ -104,13 +152,32 @@
   - [OpenAPI.PathItem.Endpoint](./OpenAPI_PathItem_Endpoint):
     An `Endpoint` is the combination of an
     HTTP method and an operation.
+  - [ResolvedRoute](./ResolvedRoute):
+    The canonical definition of a route. All information
+    from throughout the OpenAPI document that is relevant
+    to a particular route is collected and exposed in this
+    type.
+  - [DereferencedRequest](./DereferencedRequest):
+    An `OpenAPI.Request` type that guarantees
+    its `content` is inlined instead of referenced.
   - [OpenAPI.Request](./OpenAPI_Request):
     OpenAPI Spec "Request Body Object"
+  - [DereferencedResponse](./DereferencedResponse):
+    An `OpenAPI.Response` type that guarantees
+    its `headers` and `content` are inlined instead of
+    referenced.
   - [OpenAPI.Response](./OpenAPI_Response):
     OpenAPI Spec "Response Object"
   - [OpenAPI.Response.StatusCode](./OpenAPI_Response_StatusCode):
     An HTTP Status code or status code range.
   - [OpenAPI.Response.StatusCode.Range](./OpenAPI_Response_StatusCode_Range)
+  - [DereferencedJSONSchema](./DereferencedJSONSchema):
+    A `JSONSchema` type that guarantees none of its
+    nodes are references.
+  - [DereferencedJSONSchema.ArrayContext](./DereferencedJSONSchema_ArrayContext):
+    The context that only applies to `.array` schemas.
+  - [DereferencedJSONSchema.ObjectContext](./DereferencedJSONSchema_ObjectContext):
+    The context that only applies to `.object` schemas.
   - [JSONSchemaFragment](./JSONSchemaFragment)
   - [JSONSchemaFragment.GeneralContext](./JSONSchemaFragment_GeneralContext)
   - [JSONSchemaFragment.IntegerContext](./JSONSchemaFragment_IntegerContext)
@@ -155,6 +222,21 @@
     Popular non-standard "format" properties for `.string` schemas.
   - [JSONTypeFormat.IntegerFormat.Extended](./JSONTypeFormat_IntegerFormat_Extended):
     Popular non-standard "format" properties for `.integer` schemas.
+  - [DereferencedSecurityRequirement](./DereferencedSecurityRequirement):
+    An `OpenAPI.SecurityRequirement` type that
+    contains the actual security schemas it would otherwise
+    just be referencing with the keys of the Security Requirement
+    dictionary.
+  - [DereferencedSecurityRequirement.ScopedScheme](./DereferencedSecurityRequirement_ScopedScheme):
+    A combination of a `SecurityScheme` and the scopes
+    on that scheme that are required.
+  - [OpenAPI.OAuthFlows](./OpenAPI_OAuthFlows):
+    OpenAPI Spec "Oauth Flows Object"
+  - [OpenAPI.OAuthFlows.CommonFields](./OpenAPI_OAuthFlows_CommonFields)
+  - [OpenAPI.OAuthFlows.Implicit](./OpenAPI_OAuthFlows_Implicit)
+  - [OpenAPI.OAuthFlows.Password](./OpenAPI_OAuthFlows_Password)
+  - [OpenAPI.OAuthFlows.ClientCredentials](./OpenAPI_OAuthFlows_ClientCredentials)
+  - [OpenAPI.OAuthFlows.AuthorizationCode](./OpenAPI_OAuthFlows_AuthorizationCode)
   - [OpenAPI.SecurityScheme](./OpenAPI_SecurityScheme):
     OpenAPI Spec "Security Scheme Object"
   - [OpenAPI.SecurityScheme.SecurityType](./OpenAPI_SecurityScheme_SecurityType)

@@ -82,41 +82,15 @@ let externalDocs: OpenAPI.ExternalDocumentation?
 
 ### `discriminator`
 
-An object used to discriminate upon the options for a child object's
-schema in a polymorphic context.
-
 ``` swift
 let discriminator: OpenAPI.Discriminator?
 ```
 
-Discriminators are only applicable when used in conjunction with
-`allOf`, `anyOf`, or `oneOf`.
-
-Still, they need to be supported on the
-`JSONSchema.Context` (which is not used with those three special
-schema types) because the specification states that a discriminator can
-be placed on a parent object (one level up from an `allOf`, `anyOf`,
-or `oneOf`) as a way to reduce redundancy.
-
-See [OpenAPI Discriminator Object](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.3.md#discriminator-object).
-
 ### `allowedValues`
-
-The OpenAPI spec calls this "enum"
 
 ``` swift
 let allowedValues: [AnyCodable]?
 ```
-
-If not specified, it is assumed that any
-value of the given format is allowed.
-NOTE: I would like the array of allowed
-values to have the type `Format.SwiftType`
-but this is not tractable because I also
-want to be able to automatically turn any
-Swift type that will get *encoded as
-something compatible with* `Format.SwiftType`
-into an allowed value.
 
 ### `example`
 

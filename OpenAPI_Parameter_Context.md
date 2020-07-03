@@ -8,6 +8,11 @@ public enum Context
 
 See [OpenAPI Parameter Locations](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.3.md#parameter-locations).
 
+Query, Header, and Cookie parameters are
+all optional by default unless you pass
+`required: true` to the context construction.
+Path parameters are always required.
+
 ## Inheritance
 
 `Equatable`
@@ -42,17 +47,24 @@ case cookie(required: Bool)
 
 ### `query`
 
+An optional query parameter that does not allow
+empty values.
+
 ``` swift
 var query: Context
 ```
 
 ### `header`
 
+An optional header parameter.
+
 ``` swift
 var header: Context
 ```
 
 ### `cookie`
+
+An optional cookie parameter.
 
 ``` swift
 var cookie: Context

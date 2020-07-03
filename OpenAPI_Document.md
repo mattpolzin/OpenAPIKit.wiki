@@ -76,7 +76,7 @@ empty array, the default value is a Server Object with a url value of
 
 ### `paths`
 
-All routes supported by this API. This property maps the path of each
+All paths defined by this API. This property maps the path of each
 route (`OpenAPI.Path`) to the documentation for that route
 (`OpenAPI.PathItem`).
 
@@ -211,7 +211,43 @@ do not define their own `serves` array to override the root array.
 > property will be that of the root document definition.
 >   
 
+### `allTags`
+
+All Tags used anywhere in the document.
+
+``` swift
+var allTags: Set<String>
+```
+
+The tags stored in the `OpenAPI.Document.tags`
+property need not contain all tags used anywhere in
+the document. This property is comprehensive.
+
 ## Methods
+
+### `locallyDereferenced()`
+
+Create a locally-dereferenced OpenAPI
+Document.
+
+``` swift
+public func locallyDereferenced() throws -> DereferencedDocument
+```
+
+A dereferenced document contains no
+`JSONReferences`. All components have been
+inlined.
+
+Dereferencing the document is a necessary
+step toward **resolving** the document, which
+exposes canonical representations of routes and
+endpoints.
+
+> Important: Local dereferencing will \`throw\` if any \`JSONReferences\` point to other files or to locations within the same file other than the Components Object. It will also fail if any components are missing from the Components Object.
+
+#### Throws
+
+`ReferenceError.cannotLookupRemoteReference` or `MissingReferenceError.referenceMissingOnLookup(name:)` depending on whether an unresolvable reference points to another file or just points to a component in the same file that cannot be found in the Components Object.
 
 ### `encode(to:)`
 

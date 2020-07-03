@@ -90,21 +90,43 @@ var responses: OpenAPI.Response.Map
 
 ### `deprecated`
 
+Indicates that the operation is deprecated or not.
+
 ``` swift
 var deprecated: Bool
 ```
 
+By default, `deprecated` is `false`.
+
 ### `security`
+
+If defined, overrides the security requirements in the
+root `OpenAPI.Document` `security` array.
 
 ``` swift
 var security: [OpenAPI.SecurityRequirement]?
 ```
 
+Each secutity requirement in this array is an alternative, only
+one of which must be met for the request to be authorized.
+
+By contrast, all entries in an individual `SecurityRequirement`
+(which is itself a dictionary) must be met.
+
+`nil` indicates this operation uses the security requirements
+defined at the root of the `OpenAPI.Document`.
+
 ### `servers`
+
+If defined, overrides the servers in the root of the
+`OpenAPI.Document`.
 
 ``` swift
 var servers: [OpenAPI.Server]?
 ```
+
+`nil` indicates the operation uses the servers defined at the
+root of the `OpenAPI.Document`.
 
 ### `vendorExtensions`
 

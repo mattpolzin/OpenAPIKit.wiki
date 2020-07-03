@@ -23,7 +23,7 @@ public typealias SchemaContext = Parameter.SchemaContext
 ### `Map`
 
 ``` swift
-public typealias Map = OrderedDictionary<String, Either<JSONReference<Header>, Header>>
+public typealias Map = OrderedDictionary<String, Either<JSONReference<OpenAPI.Header>, OpenAPI.Header>>
 ```
 
 ## Initializers

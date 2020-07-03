@@ -106,8 +106,23 @@ where the values are anything codable.
 
 ### `firstExample(from:)`
 
+Pulls the first (inlined, not referenced) example found
+in the example dictionary given.
+
 ``` swift
 internal static func firstExample(from exampleDict: OpenAPI.Example.Map) -> AnyCodable?
+```
+
+Operates on a dictionary with values that may be either
+an Example or a reference to and example.
+
+### `firstExample(from:)`
+
+Pulls the first example found in the example dictionary
+given.
+
+``` swift
+internal static func firstExample(from exampleDict: OrderedDictionary<String, OpenAPI.Example>) -> AnyCodable?
 ```
 
 ### `encode(to:)`

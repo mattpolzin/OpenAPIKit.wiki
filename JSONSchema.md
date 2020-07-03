@@ -115,28 +115,29 @@ var openAPIComponentsKeyPath: KeyPath<OpenAPI.Components, OpenAPI.ComponentDicti
 
 ### `jsonTypeFormat`
 
+The type and format of the schema.
+
 ``` swift
 var jsonTypeFormat: JSONTypeFormat?
 ```
 
-### `required`
+### `jsonType`
 
-`true` if values for this schema are required, `false` if they
-are optional (and can therefore be omitted from request/response data).
+The fundamental type of the schema.
+
+``` swift
+var jsonType: JSONType?
+```
+
+> Important: "object," "array," "allOf,", "oneOf," "anyOf," "not," "reference," and "undefined" are not considered types and such schemas will return \`nil\` for this property.
+
+### `required`
 
 ``` swift
 var required: Bool
 ```
 
-> Important: \*\*Nullability:\*\* Whether or not a value can be  \`null\`.
->   
-> \*\*Optionality:\*\* Whether or not a key/value can be entirely
-> omitted from request/response data.
->   
-
 ### `description`
-
-Get the description, if specified. If unspecified, returns `nil`.
 
 ``` swift
 var description: String?
@@ -144,30 +145,17 @@ var description: String?
 
 ### `discriminator`
 
-Get the discriminator, if specified. If unspecified, returns `nil`.
-
 ``` swift
 var discriminator: OpenAPI.Discriminator?
 ```
 
 ### `nullable`
 
-`true` if values for this schema can be `null`.
-
 ``` swift
 var nullable: Bool
 ```
 
-> Important: \*\*Nullability:\*\* Whether or not a value can be  \`null\`.
->   
-> \*\*Optionality:\*\* Whether or not a key/value can be entirely
-> omitted from request/response data.
->   
-
 ### `readOnly`
-
-`true` if this schema can only be read from and is therefore
-unsupported for request data.
 
 ``` swift
 var readOnly: Bool
@@ -175,16 +163,11 @@ var readOnly: Bool
 
 ### `writeOnly`
 
-`true` if this schema can only be written to and is therefore
-unavailable in response data.
-
 ``` swift
 var writeOnly: Bool
 ```
 
 ### `deprecated`
-
-`true` if this schema is deprecated, `false` otherwise.
 
 ``` swift
 var deprecated: Bool
@@ -192,15 +175,11 @@ var deprecated: Bool
 
 ### `title`
 
-Get the title, if specified. If unspecified, returns `nil`.
-
 ``` swift
 var title: String?
 ```
 
 ### `externalDocs`
-
-Get the external docs, if specified. If unspecified, returns `nil`.
 
 ``` swift
 var externalDocs: OpenAPI.ExternalDocumentation?
@@ -208,15 +187,11 @@ var externalDocs: OpenAPI.ExternalDocumentation?
 
 ### `allowedValues`
 
-Get the allowed values, if specified. If unspecified, returns `nil`.
-
 ``` swift
 var allowedValues: [AnyCodable]?
 ```
 
 ### `example`
-
-Get an example, if specified. If unspecified, returns `nil`.
 
 ``` swift
 var example: AnyCodable?
@@ -289,11 +264,15 @@ var stringContext: StringContext?
 
 ### `boolean`
 
+A required, non-nullable boolean schema.
+
 ``` swift
 var boolean: JSONSchema
 ```
 
 ### `string`
+
+A required, non-nullable string schema.
 
 ``` swift
 var string: JSONSchema
@@ -301,11 +280,15 @@ var string: JSONSchema
 
 ### `number`
 
+A required, non-nullable number schema.
+
 ``` swift
 var number: JSONSchema
 ```
 
 ### `integer`
+
+A required, non-nullable integer schema.
 
 ``` swift
 var integer: JSONSchema
@@ -313,8 +296,18 @@ var integer: JSONSchema
 
 ### `object`
 
+A required, non-nullable object schema.
+
 ``` swift
 var object: JSONSchema
+```
+
+### `array`
+
+A required, non-nullable array schema.
+
+``` swift
+var array: JSONSchema
 ```
 
 ## Methods
@@ -361,6 +354,33 @@ attached.
 public func with(example: AnyCodable) throws -> JSONSchema
 ```
 
+### `dereferencedSchemaObject()`
+
+Returns a dereferenced schema object if this schema object
+already does not contain any references.
+
+``` swift
+public func dereferencedSchemaObject() -> DereferencedJSONSchema?
+```
+
+To create a dereferenced schema object from a schema object
+that does have references, use `dereferencedSchemaObject(resolvingIn:)`.
+
+### `dereferencedSchemaObject(resolvingIn:)`
+
+Returns a dereferenced schema object if all references in
+this schema object can be found in the Components Object.
+
+``` swift
+public func dereferencedSchemaObject(resolvingIn components: OpenAPI.Components) throws -> DereferencedJSONSchema
+```
+
+> Important: Local dereferencing will \`throw\` if any \`JSONReferences\` point to other files or to locations within the same file other than the Components Object. It will also fail if any components are missing from the Components Object.
+
+#### Throws
+
+`ReferenceError.cannotLookupRemoteReference` or `MissingReferenceError.referenceMissingOnLookup(name:)` depending on whether an unresolvable reference points to another file or just points to a component in the same file that cannot be found in the Components Object.
+
 ### `fragmentString(from:)`
 
 Attempts to create a String from a JSON fragment (e.g. Bool, Double, String, etc.)
@@ -371,11 +391,15 @@ internal static func fragmentString(from value: Any) -> String?
 
 ### `boolean(format:required:nullable:permissions:deprecated:title:description:discriminator:externalDocs:allowedValues:example:)`
 
+Construct a boolean schema.
+
 ``` swift
 public static func boolean(format: JSONTypeFormat.BooleanFormat = .unspecified, required: Bool = true, nullable: Bool = false, permissions: JSONSchema.Context<JSONTypeFormat.BooleanFormat>.Permissions = .readWrite, deprecated: Bool = false, title: String? = nil, description: String? = nil, discriminator: OpenAPI.Discriminator? = nil, externalDocs: OpenAPI.ExternalDocumentation? = nil, allowedValues: [AnyCodable]? = nil, example: AnyCodable? = nil) -> JSONSchema
 ```
 
 ### `boolean(format:required:nullable:permissions:deprecated:title:description:discriminator:externalDocs:allowedValues:example:)`
+
+Construct a boolean schema passing a variadic list of allowed values.
 
 ``` swift
 public static func boolean(format: JSONTypeFormat.BooleanFormat = .unspecified, required: Bool = true, nullable: Bool = false, permissions: JSONSchema.Context<JSONTypeFormat.BooleanFormat>.Permissions = .readWrite, deprecated: Bool = false, title: String? = nil, description: String? = nil, discriminator: OpenAPI.Discriminator? = nil, externalDocs: OpenAPI.ExternalDocumentation? = nil, allowedValues: AnyCodable, example: AnyCodable? = nil) -> JSONSchema
@@ -383,11 +407,15 @@ public static func boolean(format: JSONTypeFormat.BooleanFormat = .unspecified, 
 
 ### `string(format:required:nullable:permissions:deprecated:title:description:discriminator:externalDocs:minLength:maxLength:pattern:allowedValues:example:)`
 
+Construct a string schema.
+
 ``` swift
 public static func string(format: JSONTypeFormat.StringFormat = .unspecified, required: Bool = true, nullable: Bool = false, permissions: JSONSchema.Context<JSONTypeFormat.StringFormat>.Permissions = .readWrite, deprecated: Bool = false, title: String? = nil, description: String? = nil, discriminator: OpenAPI.Discriminator? = nil, externalDocs: OpenAPI.ExternalDocumentation? = nil, minLength: Int = 0, maxLength: Int? = nil, pattern: String? = nil, allowedValues: [AnyCodable]? = nil, example: AnyCodable? = nil) -> JSONSchema
 ```
 
 ### `string(format:required:nullable:permissions:deprecated:title:description:discriminator:externalDocs:minLength:maxLength:pattern:allowedValues:example:)`
+
+Construct a string schema passing a variadic list of allowed values.
 
 ``` swift
 public static func string(format: JSONTypeFormat.StringFormat = .unspecified, required: Bool = true, nullable: Bool = false, permissions: JSONSchema.Context<JSONTypeFormat.StringFormat>.Permissions = .readWrite, deprecated: Bool = false, title: String? = nil, description: String? = nil, discriminator: OpenAPI.Discriminator? = nil, externalDocs: OpenAPI.ExternalDocumentation? = nil, minLength: Int = 0, maxLength: Int? = nil, pattern: String? = nil, allowedValues: AnyCodable, example: AnyCodable? = nil) -> JSONSchema
@@ -395,11 +423,15 @@ public static func string(format: JSONTypeFormat.StringFormat = .unspecified, re
 
 ### `number(format:required:nullable:permissions:deprecated:title:description:discriminator:externalDocs:multipleOf:maximum:minimum:allowedValues:example:)`
 
+Construct a number schema.
+
 ``` swift
 public static func number(format: JSONTypeFormat.NumberFormat = .unspecified, required: Bool = true, nullable: Bool = false, permissions: JSONSchema.Context<JSONTypeFormat.NumberFormat>.Permissions = .readWrite, deprecated: Bool = false, title: String? = nil, description: String? = nil, discriminator: OpenAPI.Discriminator? = nil, externalDocs: OpenAPI.ExternalDocumentation? = nil, multipleOf: Double? = nil, maximum: (Double, exclusive: Bool)? = nil, minimum: (Double, exclusive: Bool)? = nil, allowedValues: [AnyCodable]? = nil, example: AnyCodable? = nil) -> JSONSchema
 ```
 
 ### `number(format:required:nullable:permissions:deprecated:title:description:discriminator:externalDocs:multipleOf:maximum:minimum:allowedValues:example:)`
+
+Construct a number schema passing a variadic list of allowed values.
 
 ``` swift
 public static func number(format: JSONTypeFormat.NumberFormat = .unspecified, required: Bool = true, nullable: Bool = false, permissions: JSONSchema.Context<JSONTypeFormat.NumberFormat>.Permissions = .readWrite, deprecated: Bool = false, title: String? = nil, description: String? = nil, discriminator: OpenAPI.Discriminator? = nil, externalDocs: OpenAPI.ExternalDocumentation? = nil, multipleOf: Double? = nil, maximum: (Double, exclusive: Bool)? = nil, minimum: (Double, exclusive: Bool)? = nil, allowedValues: AnyCodable, example: AnyCodable? = nil) -> JSONSchema
@@ -407,11 +439,15 @@ public static func number(format: JSONTypeFormat.NumberFormat = .unspecified, re
 
 ### `integer(format:required:nullable:permissions:deprecated:title:description:discriminator:externalDocs:multipleOf:maximum:minimum:allowedValues:example:)`
 
+Construct an integer schema.
+
 ``` swift
 public static func integer(format: JSONTypeFormat.IntegerFormat = .unspecified, required: Bool = true, nullable: Bool = false, permissions: JSONSchema.Context<JSONTypeFormat.IntegerFormat>.Permissions = .readWrite, deprecated: Bool = false, title: String? = nil, description: String? = nil, discriminator: OpenAPI.Discriminator? = nil, externalDocs: OpenAPI.ExternalDocumentation? = nil, multipleOf: Int? = nil, maximum: (Int, exclusive: Bool)? = nil, minimum: (Int, exclusive: Bool)? = nil, allowedValues: [AnyCodable]? = nil, example: AnyCodable? = nil) -> JSONSchema
 ```
 
 ### `integer(format:required:nullable:permissions:deprecated:title:description:discriminator:externalDocs:multipleOf:maximum:minimum:allowedValues:example:)`
+
+Construct an integer schema passing a variadic list of allowed values.
 
 ``` swift
 public static func integer(format: JSONTypeFormat.IntegerFormat = .unspecified, required: Bool = true, nullable: Bool = false, permissions: JSONSchema.Context<JSONTypeFormat.IntegerFormat>.Permissions = .readWrite, deprecated: Bool = false, title: String? = nil, description: String? = nil, discriminator: OpenAPI.Discriminator? = nil, externalDocs: OpenAPI.ExternalDocumentation? = nil, multipleOf: Int? = nil, maximum: (Int, exclusive: Bool)? = nil, minimum: (Int, exclusive: Bool)? = nil, allowedValues: AnyCodable, example: AnyCodable? = nil) -> JSONSchema
@@ -419,11 +455,15 @@ public static func integer(format: JSONTypeFormat.IntegerFormat = .unspecified, 
 
 ### `object(format:required:nullable:permissions:deprecated:title:description:discriminator:externalDocs:minProperties:maxProperties:properties:additionalProperties:allowedValues:example:)`
 
+Construct an objecy schema.
+
 ``` swift
 public static func object(format: JSONTypeFormat.ObjectFormat = .unspecified, required: Bool = true, nullable: Bool = false, permissions: JSONSchema.Context<JSONTypeFormat.ObjectFormat>.Permissions = .readWrite, deprecated: Bool = false, title: String? = nil, description: String? = nil, discriminator: OpenAPI.Discriminator? = nil, externalDocs: OpenAPI.ExternalDocumentation? = nil, minProperties: Int = 0, maxProperties: Int? = nil, properties: [String: JSONSchema] = [:], additionalProperties: Either<Bool, JSONSchema>? = nil, allowedValues: [AnyCodable]? = nil, example: AnyCodable? = nil) -> JSONSchema
 ```
 
 ### `array(format:required:nullable:permissions:deprecated:title:description:discriminator:externalDocs:minItems:maxItems:uniqueItems:items:allowedValues:example:)`
+
+Construct an array schema.
 
 ``` swift
 public static func array(format: JSONTypeFormat.ArrayFormat = .unspecified, required: Bool = true, nullable: Bool = false, permissions: JSONSchema.Context<JSONTypeFormat.ArrayFormat>.Permissions = .readWrite, deprecated: Bool = false, title: String? = nil, description: String? = nil, discriminator: OpenAPI.Discriminator? = nil, externalDocs: OpenAPI.ExternalDocumentation? = nil, minItems: Int = 0, maxItems: Int? = nil, uniqueItems: Bool = false, items: JSONSchema? = nil, allowedValues: [AnyCodable]? = nil, example: AnyCodable? = nil) -> JSONSchema
@@ -431,11 +471,17 @@ public static func array(format: JSONTypeFormat.ArrayFormat = .unspecified, requ
 
 ### `all(of:)`
 
+Construct a schema stating all of the given fragment
+requirements are met.
+
 ``` swift
 public static func all(of schemas: [JSONSchemaFragment]) -> JSONSchema
 ```
 
 ### `all(of:discriminator:)`
+
+Construct a schema stating all of the given fragment
+requirements are met given a discriminator.
 
 ``` swift
 public static func all(of schemas: JSONSchemaFragment, discriminator: OpenAPI.Discriminator? = nil) -> JSONSchema
@@ -443,11 +489,17 @@ public static func all(of schemas: JSONSchemaFragment, discriminator: OpenAPI.Di
 
 ### `one(of:)`
 
+Construct a schema stating one of the given schema's
+requirements are met.
+
 ``` swift
 public static func one(of schemas: [JSONSchema]) -> JSONSchema
 ```
 
 ### `one(of:discriminator:)`
+
+Construct a schema stating one of the given schema's
+requirements are met given a discriminator.
 
 ``` swift
 public static func one(of schemas: JSONSchema, discriminator: OpenAPI.Discriminator? = nil) -> JSONSchema
@@ -455,11 +507,17 @@ public static func one(of schemas: JSONSchema, discriminator: OpenAPI.Discrimina
 
 ### `any(of:)`
 
+Construct a schema stating any of the given schema's
+requirements are met.
+
 ``` swift
 public static func any(of schemas: [JSONSchema]) -> JSONSchema
 ```
 
 ### `any(of:discriminator:)`
+
+Construct a schema stating any of the given schema's
+requirements are met given a discriminator.
 
 ``` swift
 public static func any(of schemas: JSONSchema, discriminator: OpenAPI.Discriminator? = nil) -> JSONSchema

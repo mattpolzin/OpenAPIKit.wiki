@@ -17,7 +17,7 @@ See [OpenAPI Path Item Object](https://github.com/OAI/OpenAPI-Specification/blob
 ### `Map`
 
 ``` swift
-public typealias Map = OrderedDictionary<Path, PathItem>
+public typealias Map = OrderedDictionary<OpenAPI.Path, OpenAPI.PathItem>
 ```
 
 ## Initializers

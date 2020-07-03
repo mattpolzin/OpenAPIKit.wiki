@@ -1,8 +1,13 @@
 # OpenAPI.ComponentKey
 
+A key for one of the component dictionaries.
+
 ``` swift
 public struct ComponentKey: RawRepresentable, ExpressibleByStringLiteral, Codable, Equatable, Hashable, StringConvertibleHintProvider
 ```
+
+These keys must match the regex
+`^[a-zA-Z0-9\.\-_]+$`.
 
 ## Inheritance
 

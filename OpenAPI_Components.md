@@ -148,6 +148,10 @@ public func forceDereference<ReferenceType: ComponentDictionaryLocatable>(_ mayb
 
 > Important: Dereferencing an external reference (i.e. one that points to another file) is not currently supported by OpenAPIKit and will therefore always throw an error.
 
+#### Throws
+
+`ReferenceError.cannotLookupRemoteReference` or `MissingReferenceError.referenceMissingOnLookup(name:)` depending on whether the reference points to another file or just points to a component in the same file that cannot be found in the Components Object.
+
 ### `dereference(_:)`
 
 Pass a reference to a component.
@@ -171,6 +175,10 @@ public func forceDereference<ReferenceType: ComponentDictionaryLocatable>(_ refe
 ```
 
 > Important: Dereferencing an external reference (i.e. one that points to another file) is not currently supported by OpenAPIKit and will therefore always throw an error.
+
+#### Throws
+
+`ReferenceError.cannotLookupRemoteReference` or `MissingReferenceError.referenceMissingOnLookup(name:)` depending on whether the reference points to another file or just points to a component in the same file that cannot be found in the Components Object.
 
 ### `reference(named:ofType:)`
 
