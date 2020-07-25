@@ -98,6 +98,12 @@ case array(: GeneralContext, : ArrayContext)
 case object(: GeneralContext, : ObjectContext)
 ```
 
+### `reference`
+
+``` swift
+case reference(: JSONReference<JSONSchema>)
+```
+
 ## Properties
 
 ### `format`
