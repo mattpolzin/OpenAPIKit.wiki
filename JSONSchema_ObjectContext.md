@@ -15,7 +15,7 @@ public struct ObjectContext: Equatable
 ### `init(properties:additionalProperties:maxProperties:minProperties:)`
 
 ``` swift
-public init(properties: [String: JSONSchema], additionalProperties: Either<Bool, JSONSchema>? = nil, maxProperties: Int? = nil, minProperties: Int = 0)
+public init(properties: [String: JSONSchema], additionalProperties: Either<Bool, JSONSchema>? = nil, maxProperties: Int? = nil, minProperties: Int? = nil)
 ```
 
 ### `init(from:)`
@@ -38,7 +38,7 @@ let maxProperties: Int?
 ### `_minProperties`
 
 ``` swift
-let _minProperties: Int
+let _minProperties: Int?
 ```
 
 ### `properties`
@@ -105,8 +105,41 @@ than the explicitly set minimum.
 
 ## Methods
 
+### `combined(with:resolvingIn:)`
+
+``` swift
+internal func combined(with other: JSONSchema.ObjectContext, resolvingIn components: OpenAPI.Components) throws -> JSONSchema.ObjectContext
+```
+
+### `validatedContext()`
+
+``` swift
+internal func validatedContext() throws -> JSONSchema.ObjectContext
+```
+
 ### `encode(to:)`
 
 ``` swift
 public func encode(to encoder: Encoder) throws
 ```
+
+### `properties(_:takingRequirementsFrom:)`
+
+Make any property not in the given "required" array optional.
+
+``` swift
+internal static func properties(_ properties: [String: JSONSchema], takingRequirementsFrom required: [String]) -> [String: JSONSchema]
+```
+
+All schemas are assumed required until a parent object schema
+omits the property containing the schema from its required array.
+
+This allows OpenAPIKit to store the concept of "requried" on each
+schema instead of on the parenting object and to consider root
+schemas (those not living in another object's properties dictionary)
+to be required.
+
+#### Parameters
+
+  - properties: - properties: The properties before resolving optionality.
+  - required: - required: The array of names of properties that should be required.

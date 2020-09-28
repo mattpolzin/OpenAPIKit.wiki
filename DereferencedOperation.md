@@ -20,12 +20,12 @@ Create a `DereferencedOperation` if all references in the
 operation can be found in the given Components Object.
 
 ``` swift
-public init(_ operation: OpenAPI.Operation, resolvingIn components: OpenAPI.Components) throws
+internal init(_ operation: OpenAPI.Operation, resolvingIn components: OpenAPI.Components) throws
 ```
 
 #### Throws
 
-`ReferenceError.cannotLookupRemoteReference` or `MissingReferenceError.referenceMissingOnLookup(name:)` depending on whether an unresolvable reference points to another file or just points to a component in the same file that cannot be found in the Components Object.
+`ReferenceError.cannotLookupRemoteReference` or `ReferenceError.missingOnLookup(name:key:)` depending on whether an unresolvable reference points to another file or just points to a component in the same file that cannot be found in the Components Object.
 
 ## Properties
 

@@ -24,6 +24,12 @@ public init?(_ arrayContext: JSONSchema.ArrayContext)
 internal init(_ arrayContext: JSONSchema.ArrayContext, resolvingIn components: OpenAPI.Components) throws
 ```
 
+### `init(items:maxItems:minItems:uniqueItems:)`
+
+``` swift
+internal init(items: DereferencedJSONSchema? = nil, maxItems: Int? = nil, minItems: Int? = nil, uniqueItems: Bool? = nil)
+```
+
 ## Properties
 
 ### `items`
@@ -43,13 +49,25 @@ Maximum number of items in array.
 let maxItems: Int?
 ```
 
+### `_minItems`
+
+``` swift
+let _minItems: Int?
+```
+
 ### `minItems`
 
 Minimum number of items in array.
 Defaults to 0.
 
 ``` swift
-let minItems: Int
+var minItems: Int
+```
+
+### `_uniqueItems`
+
+``` swift
+let _uniqueItems: Bool?
 ```
 
 ### `uniqueItems`
@@ -59,7 +77,7 @@ elements of the array are expected
 to be unique. Defaults to false.
 
 ``` swift
-let uniqueItems: Bool
+var uniqueItems: Bool
 ```
 
 ### `jsonSchemaArrayContext`

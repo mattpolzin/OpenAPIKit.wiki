@@ -11,7 +11,7 @@ and [OpenAPI Style Values](https://github.com/OAI/OpenAPI-Specification/blob/mas
 
 ## Inheritance
 
-`Equatable`
+`Equatable`, [`LocallyDereferenceable`](./LocallyDereferenceable)
 
 ## Initializers
 

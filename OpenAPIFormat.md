@@ -5,7 +5,7 @@ raw type can take on to better specify its allowed
 values and intended semantics.
 
 ``` swift
-public protocol OpenAPIFormat: SwiftTyped, Codable, Equatable
+public protocol OpenAPIFormat: SwiftTyped, Codable, Equatable, RawRepresentable, Validatable
 ```
 
 For example, a `string` might have the `date-time` format, indicating
@@ -18,7 +18,7 @@ documentation.
 
 ## Inheritance
 
-`Codable`, `Equatable`, [`SwiftTyped`](./SwiftTyped)
+`Codable`, `Equatable`, `RawRepresentable`, [`SwiftTyped`](./SwiftTyped), [`Validatable`](./Validatable)
 
 ## Requirements
 

@@ -13,10 +13,10 @@ nodes are references.
 
 ## Nested Type Aliases
 
-### `Context`
+### `CoreContext`
 
 ``` swift
-public typealias Context<Format: OpenAPIFormat> = JSONSchema.Context<Format>
+public typealias CoreContext<Format: OpenAPIFormat> = JSONSchema.CoreContext<Format>
 ```
 
 ### `NumericContext`
@@ -37,123 +37,101 @@ public typealias IntegerContext = JSONSchema.IntegerContext
 public typealias StringContext = JSONSchema.StringContext
 ```
 
-## Initializers
-
-### `init?(_:)`
-
-Create a `DereferencedJSONSchema` if possible.
-
-``` swift
-internal init?(_ jsonSchema: JSONSchema)
-```
-
-If the `JSONSchema` passed to this initializer has any `references`
-this initializer will return `nil`.
-
-Use the `init(jsonSchema:resolvingIn:)` initializer to resolve
-references to schemas in the Components Object when possible.
-
-### `init(_:resolvingIn:)`
-
-Create a `DereferencedJSONSchema` if all references in the
-schema can be found in the given Components Object.
-
-``` swift
-internal init(_ jsonSchema: JSONSchema, resolvingIn components: OpenAPI.Components) throws
-```
-
-#### Throws
-
-`ReferenceError.cannotLookupRemoteReference` or `MissingReferenceError.referenceMissingOnLookup(name:)` depending on whether an unresolvable reference points to another file or just points to a component in the same file that cannot be found in the Components Object.
-
 ## Enumeration Cases
 
 ### `boolean`
 
 ``` swift
-case boolean(: Context<JSONTypeFormat.BooleanFormat>)
-```
-
-### `object`
-
-``` swift
-case object(: Context<JSONTypeFormat.ObjectFormat>, : ObjectContext)
-```
-
-### `array`
-
-``` swift
-case array(: Context<JSONTypeFormat.ArrayFormat>, : ArrayContext)
+case boolean(: CoreContext<JSONTypeFormat.BooleanFormat>)
 ```
 
 ### `number`
 
 ``` swift
-case number(: Context<JSONTypeFormat.NumberFormat>, : NumericContext)
+case number(: CoreContext<JSONTypeFormat.NumberFormat>, : NumericContext)
 ```
 
 ### `integer`
 
 ``` swift
-case integer(: Context<JSONTypeFormat.IntegerFormat>, : IntegerContext)
+case integer(: CoreContext<JSONTypeFormat.IntegerFormat>, : IntegerContext)
 ```
 
 ### `string`
 
 ``` swift
-case string(: Context<JSONTypeFormat.StringFormat>, : StringContext)
+case string(: CoreContext<JSONTypeFormat.StringFormat>, : StringContext)
+```
+
+### `object`
+
+``` swift
+case object(: CoreContext<JSONTypeFormat.ObjectFormat>, : ObjectContext)
+```
+
+### `array`
+
+``` swift
+case array(: CoreContext<JSONTypeFormat.ArrayFormat>, : ArrayContext)
 ```
 
 ### `all`
 
 ``` swift
-case all(of: [JSONSchemaFragment], discriminator: OpenAPI.Discriminator?)
+case all(of: [DereferencedJSONSchema], core: CoreContext<JSONTypeFormat.AnyFormat>)
 ```
 
 ### `one`
 
 ``` swift
-case one(of: [DereferencedJSONSchema], discriminator: OpenAPI.Discriminator?)
+case one(of: [DereferencedJSONSchema], core: CoreContext<JSONTypeFormat.AnyFormat>)
 ```
 
 ### `any`
 
 ``` swift
-case any(of: [DereferencedJSONSchema], discriminator: OpenAPI.Discriminator?)
+case any(of: [DereferencedJSONSchema], core: CoreContext<JSONTypeFormat.AnyFormat>)
 ```
 
 ### `not`
 
 ``` swift
-case not(: DereferencedJSONSchema)
+case not(: DereferencedJSONSchema, core: CoreContext<JSONTypeFormat.AnyFormat>)
 ```
 
-### `undefined`
+### `fragment`
 
-This schema does not have a `type` specified. This is allowed
-but does not offer much in the way of documenting the schema
-so it is represented here as "undefined" with an optional
-description.
+Schemas without a `type`.
 
 ``` swift
-case undefined(description: String?)
+case fragment(: CoreContext<JSONTypeFormat.AnyFormat>)
 ```
 
 ## Properties
 
-### `underlyingJSONSchema`
+### `jsonSchema`
 
 Get the JSONSchema representation of this
 dereferenced schema.
 
 ``` swift
-var underlyingJSONSchema: JSONSchema
+var jsonSchema: JSONSchema
 ```
+
+This will not necessarily be the same schema that
+was used to create this dereferenced schema if
+there was one.
 
 It is always possible to represent a
 `DereferencedJSONSchema` as a
 `JSONSchema`, although the reverse is
 not true.
+
+### `formatString`
+
+``` swift
+var formatString: String?
+```
 
 ### `required`
 
@@ -238,3 +216,47 @@ array schema, returns `nil`.
 ``` swift
 var arrayContext: ArrayContext?
 ```
+
+## Methods
+
+### `simplified()`
+
+Get a  simplified `DereferencedJSONSchema`.
+
+``` swift
+public func simplified() throws -> DereferencedJSONSchema
+```
+
+A fully simplified JSON Schema is both dereferenced and also
+reduced to a more normal form where possible.
+
+As an example, many compound schemas can be simplified.
+
+``` 
+{
+    "allOf": [
+        { "type": "object", "description": "Hello World" },
+        {
+            "properties": [
+                "name": { "type": "string" }
+            ]
+        }
+    ]
+}
+
+simplifies to ->
+
+{
+    "type": "object",
+    "description": "Hello World",
+    "properties": [
+        "name": { "type": "string" }
+    ]
+}
+```
+
+You can create simplified schemas from the `DereferencedJSONSchema`
+type with the `simplified()` method or you can create simplified schemas from
+the `JSONSchema` type with the `simplified(given:)` method (which
+combines dereferencing and resolving by taking the `OpenAPI.Components` as
+input).

@@ -5,7 +5,7 @@ applies (`predicate`) and a function that applies
 a validation (`validate`).
 
 ``` swift
-public struct Validation<Subject>
+public struct Validation<Subject: Validatable>
 ```
 
 ## Initializers
@@ -78,6 +78,30 @@ The OpenAPI Specifcation does not require that path items
 contain any operations for [security reasons](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.3.md#security-filtering)
 but documentation that is public in nature might only ever have
 a `PathItem` with no operations in error.
+
+> Important: This is not an included validation by default.
+
+### `schemaComponentsAreDefined`
+
+Validate the OpenAPI Document's `JSONSchemas` all have at least
+one defining characteristic.
+
+``` swift
+var schemaComponentsAreDefined: Validation<JSONSchema>
+```
+
+The JSON Schema Specifcation does not require that components
+have any defining characteristics. An "empty" schema component can
+be written as follows:
+
+``` 
+{
+}
+```
+
+It is reasonable, however, to want to validate that all schema components
+are non-empty and therefore offer some value to the consumer/reader of
+the OpenAPI documentation beyond just "this property exists."
 
 > Important: This is not an included validation by default.
 

@@ -10,7 +10,7 @@ See [OpenAPI Path Item Object](https://github.com/OAI/OpenAPI-Specification/blob
 
 ## Inheritance
 
-[`CodableVendorExtendable`](./CodableVendorExtendable), `Decodable`, `Encodable`, `Equatable`
+[`CodableVendorExtendable`](./CodableVendorExtendable), `Decodable`, `Encodable`, `Equatable`, [`LocallyDereferenceable`](./LocallyDereferenceable)
 
 ## Nested Type Aliases
 
@@ -133,6 +133,19 @@ var endpoints: [Endpoint]
 An array of `Endpoints` with the method (i.e. `.get`) and the operation for the method.
 
 ## Methods
+
+### `dereferenced(in:)`
+
+Create a `DereferencedPathItem` if all references in the
+path item can be found in the given Components Object.
+
+``` swift
+public func dereferenced(in components: OpenAPI.Components) throws -> DereferencedPathItem
+```
+
+#### Throws
+
+`ReferenceError.cannotLookupRemoteReference` or `ReferenceError.missingOnLookup(name:key:)` depending on whether an unresolvable reference points to another file or just points to a component in the same file that cannot be found in the Components Object.
 
 ### `get(_:)`
 

@@ -10,6 +10,19 @@ public protocol JSONSchemaContext
 
 ## Requirements
 
+## formatString
+
+The format of the schema as a string value.
+
+``` swift
+var formatString: String?
+```
+
+This can be set even when a schema type has
+not be specified. If a type has been specified,
+a type-safe format can be used and retrieved
+via the `jsonTypeFormat` property.
+
 ## required
 
 `true` if values for this schema are required, `false` if they

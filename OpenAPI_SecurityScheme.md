@@ -10,7 +10,7 @@ See [OpenAPI Security Scheme Object](https://github.com/OAI/OpenAPI-Specificatio
 
 ## Inheritance
 
-[`CodableVendorExtendable`](./CodableVendorExtendable), [`ComponentDictionaryLocatable`](./ComponentDictionaryLocatable), `Decodable`, `Encodable`, `Equatable`
+[`CodableVendorExtendable`](./CodableVendorExtendable), [`ComponentDictionaryLocatable`](./ComponentDictionaryLocatable), `Decodable`, `Encodable`, `Equatable`, [`LocallyDereferenceable`](./LocallyDereferenceable)
 
 ## Initializers
 
@@ -106,4 +106,13 @@ internal static func decodeAPIKey(from container: KeyedDecodingContainer<OpenAPI
 
 ``` swift
 internal static func decodeHTTP(from container: KeyedDecodingContainer<OpenAPI.SecurityScheme.CodingKeys>) throws -> (scheme: String, bearerFormat: String?)
+```
+
+### `dereferenced(in:)`
+
+Security Schemes do not contain any references but for convenience
+they can be "dereferenced" to themselves.
+
+``` swift
+public func dereferenced(in components: OpenAPI.Components) throws -> OpenAPI.SecurityScheme
 ```

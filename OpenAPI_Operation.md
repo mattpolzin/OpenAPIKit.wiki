@@ -10,7 +10,7 @@ See [OpenAPI Operation Object](https://github.com/OAI/OpenAPI-Specification/blob
 
 ## Inheritance
 
-[`CodableVendorExtendable`](./CodableVendorExtendable), `Decodable`, `Encodable`, `Equatable`
+[`CodableVendorExtendable`](./CodableVendorExtendable), `Decodable`, `Encodable`, `Equatable`, [`LocallyDereferenceable`](./LocallyDereferenceable)
 
 ## Initializers
 
@@ -131,7 +131,7 @@ regardless of whether the `Response` was inlined or found in the `Components`.
 
 ``` 
 let foundResponse: OpenAPI.Response
-foundResponse = document.components.dereference(successResponse)!
+foundResponse = document.components.lookup(successResponse)!
 ```
 
 ### `deprecated`
@@ -199,6 +199,19 @@ var responseOutcomes: [ResponseOutcome]
 An array of `ResponseOutcomes` with the status and the response for the status.
 
 ## Methods
+
+### `dereferenced(in:)`
+
+Create a `DereferencedOperation` if all references in the
+operation can be found in the given Components Object.
+
+``` swift
+public func dereferenced(in components: OpenAPI.Components) throws -> DereferencedOperation
+```
+
+#### Throws
+
+`ReferenceError.cannotLookupRemoteReference` or `ReferenceError.missingOnLookup(name:key:)` depending on whether an unresolvable reference points to another file or just points to a component in the same file that cannot be found in the Components Object.
 
 ### `encode(to:)`
 

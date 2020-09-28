@@ -20,6 +20,12 @@ public struct NumericContext: Equatable
 public init(multipleOf: Double? = nil, maximum: (Double, exclusive: Bool)? = nil, minimum: (Double, exclusive: Bool)? = nil)
 ```
 
+### `init(multipleOf:maximum:minimum:)`
+
+``` swift
+internal init(multipleOf: Double?, maximum: Bound?, minimum: Bound?)
+```
+
 ### `init(from:)`
 
 ``` swift
@@ -49,6 +55,18 @@ let minimum: Bound?
 ```
 
 ## Methods
+
+### `combined(with:)`
+
+``` swift
+internal func combined(with other: JSONSchema.NumericContext) throws -> JSONSchema.NumericContext
+```
+
+### `validatedContext()`
+
+``` swift
+internal func validatedContext() throws -> JSONSchema.NumericContext
+```
 
 ### `encode(to:)`
 

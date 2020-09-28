@@ -5,12 +5,12 @@ problem is not inherent to the types or structures but rather specific
 to the OpenAPI specification rules.
 
 ``` swift
-public struct InconsistencyError: Swift.Error, OpenAPIError
+public struct InconsistencyError: Swift.Error, CustomStringConvertible, OpenAPIError
 ```
 
 ## Inheritance
 
-[`OpenAPIError`](./OpenAPIError), `Swift.Error`
+`CustomStringConvertible`, [`OpenAPIError`](./OpenAPIError), `Swift.Error`
 
 ## Properties
 
@@ -48,4 +48,10 @@ var errorCategory: ErrorCategory
 
 ``` swift
 var localizedDescription: String
+```
+
+### `description`
+
+``` swift
+var description: String
 ```

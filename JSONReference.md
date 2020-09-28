@@ -37,7 +37,7 @@ Components Object will be validated when you call `validate()` on an
 
 ## Inheritance
 
-`Decodable`, `Encodable`, `Equatable`, `Hashable`, [`_OpenAPIReference`](./_OpenAPIReference)
+`Decodable`, `Encodable`, `Equatable`, `Hashable`, [`LocallyDereferenceable`](./LocallyDereferenceable), [`_OpenAPIReference`](./_OpenAPIReference)
 
 ## Initializers
 

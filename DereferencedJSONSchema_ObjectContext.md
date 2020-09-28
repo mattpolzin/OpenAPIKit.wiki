@@ -24,6 +24,12 @@ public init?(_ objectContext: JSONSchema.ObjectContext)
 internal init(_ objectContext: JSONSchema.ObjectContext, resolvingIn components: OpenAPI.Components) throws
 ```
 
+### `init(properties:additionalProperties:maxProperties:minProperties:)`
+
+``` swift
+internal init(properties: [String: DereferencedJSONSchema], additionalProperties: Either<Bool, DereferencedJSONSchema>? = nil, maxProperties: Int? = nil, minProperties: Int? = nil)
+```
+
 ## Properties
 
 ### `maxProperties`
@@ -35,7 +41,7 @@ let maxProperties: Int?
 ### `_minProperties`
 
 ``` swift
-let _minProperties: Int
+let _minProperties: Int?
 ```
 
 ### `properties`

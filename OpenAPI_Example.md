@@ -10,7 +10,7 @@ See [OpenAPI Example Object](https://github.com/OAI/OpenAPI-Specification/blob/m
 
 ## Inheritance
 
-[`CodableVendorExtendable`](./CodableVendorExtendable), [`ComponentDictionaryLocatable`](./ComponentDictionaryLocatable), `Decodable`, `Encodable`, `Equatable`
+[`CodableVendorExtendable`](./CodableVendorExtendable), [`ComponentDictionaryLocatable`](./ComponentDictionaryLocatable), `Decodable`, `Encodable`, `Equatable`, [`LocallyDereferenceable`](./LocallyDereferenceable)
 
 ## Nested Type Aliases
 
@@ -87,4 +87,13 @@ where the values are anything codable.
 
 ``` swift
 public func encode(to encoder: Encoder) throws
+```
+
+### `dereferenced(in:)`
+
+Examples do not contain any references but for convenience
+they can be "dereferenced" to themselves.
+
+``` swift
+public func dereferenced(in components: OpenAPI.Components) throws -> OpenAPI.Example
 ```

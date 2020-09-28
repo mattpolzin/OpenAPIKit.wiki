@@ -16,10 +16,16 @@ public enum ReferenceError
 case cannotLookupRemoteReference
 ```
 
-### `missingComponentOnReferenceCreation`
+### `missingOnCreation`
 
 ``` swift
-case missingComponentOnReferenceCreation(name: String, key: String)
+case missingOnCreation(name: String, key: String)
+```
+
+### `missingOnLookup`
+
+``` swift
+case missingOnLookup(name: String, key: String)
 ```
 
 ## Properties

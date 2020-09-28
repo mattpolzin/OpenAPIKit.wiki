@@ -28,10 +28,10 @@ public init(from decoder: Decoder) throws
 
 ## Properties
 
-### `url`
+### `urlTemplate`
 
 ``` swift
-let url: URL
+let urlTemplate: URLTemplate
 ```
 
 ### `description`

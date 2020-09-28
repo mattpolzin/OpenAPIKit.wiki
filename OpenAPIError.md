@@ -1,12 +1,12 @@
 # OpenAPIError
 
 ``` swift
-public protocol OpenAPIError: Swift.Error
+public protocol OpenAPIError: Swift.Error, CustomStringConvertible
 ```
 
 ## Inheritance
 
-`Swift.Error`
+`CustomStringConvertible`, `Swift.Error`
 
 ## Requirements
 

@@ -3,7 +3,6 @@
   - [AnyCodable](./AnyCodable):
     A type-erased `Codable` value.
   - [OpenAPI.Components.ReferenceError](./OpenAPI_Components_ReferenceError)
-  - [OpenAPI.Components.MissingReferenceError](./OpenAPI_Components_MissingReferenceError)
   - [OpenAPI.Components](./OpenAPI_Components):
     OpenAPI Spec "Components Object".
   - [OpenAPI.ComponentKey](./OpenAPI_ComponentKey):
@@ -53,7 +52,8 @@
     method on a `DereferencedDocument`.
   - [EitherDecodeNoTypesMatchedError](./EitherDecodeNoTypesMatchedError)
   - [EitherDecodeNoTypesMatchedError.IndividualFailure](./EitherDecodeNoTypesMatchedError_IndividualFailure)
-  - [Either](./Either)
+  - [Either](./Either):
+    Can contain a value of either type `A` or type `B`.
   - [OpenAPI.Error.Decoding.Document](./OpenAPI_Error_Decoding_Document)
   - [OpenAPI.Error.Decoding.Document.Context](./OpenAPI_Error_Decoding_Document_Context)
   - [InconsistencyError](./InconsistencyError):
@@ -178,18 +178,12 @@
     The context that only applies to `.array` schemas.
   - [DereferencedJSONSchema.ObjectContext](./DereferencedJSONSchema_ObjectContext):
     The context that only applies to `.object` schemas.
-  - [JSONSchemaFragment](./JSONSchemaFragment)
-  - [JSONSchemaFragment.GeneralContext](./JSONSchemaFragment_GeneralContext)
-  - [JSONSchemaFragment.IntegerContext](./JSONSchemaFragment_IntegerContext)
-  - [JSONSchemaFragment.NumericContext](./JSONSchemaFragment_NumericContext)
-  - [JSONSchemaFragment.StringContext](./JSONSchemaFragment_StringContext)
-  - [JSONSchemaFragment.ArrayContext](./JSONSchemaFragment_ArrayContext)
-  - [JSONSchemaFragment.ObjectContext](./JSONSchemaFragment_ObjectContext)
+  - [JSONSchemaResolutionError](./JSONSchemaResolutionError)
   - [JSONSchema](./JSONSchema):
     OpenAPI "Schema Object"
-  - [JSONSchema.Context](./JSONSchema_Context):
+  - [JSONSchema.CoreContext](./JSONSchema_CoreContext):
     The context that applies to all schemas.
-  - [JSONSchema.Context.Permissions](./JSONSchema_Context_Permissions)
+  - [JSONSchema.CoreContext.Permissions](./JSONSchema_CoreContext_Permissions)
   - [JSONSchema.NumericContext](./JSONSchema_NumericContext):
     The context that only applies to `.number` schemas.
   - [JSONSchema.NumericContext.Bound](./JSONSchema_NumericContext_Bound)
@@ -206,6 +200,8 @@
     The raw types supported by JSON Schema.
   - [JSONTypeFormat](./JSONTypeFormat):
     The combination of a JSON Schema type and format.
+  - [JSONTypeFormat.AnyFormat](./JSONTypeFormat_AnyFormat):
+    A format used when no type is known or any type is allowed.
   - [JSONTypeFormat.BooleanFormat](./JSONTypeFormat_BooleanFormat):
     The allowed "format" properties for `.boolean` schemas.
   - [JSONTypeFormat.ObjectFormat](./JSONTypeFormat_ObjectFormat):
@@ -248,6 +244,8 @@
     OpenAPI Spec "Server Variable Object"
   - [OpenAPI.Tag](./OpenAPI_Tag):
     OpenAPI Spec "Tag Object"
+  - [URLTemplate](./URLTemplate):
+    A URL that may contain variable placeholders.
   - [ValidationContext](./ValidationContext):
     The context in which a validation can be applied.
   - [Validation](./Validation):
@@ -257,7 +255,7 @@
   - [ValidationError](./ValidationError):
     Validation errors are just a textual reason for validation failure and
     a coding path where the validation error occurred.
-  - [ValidationErrors](./ValidationErrors):
+  - [ValidationErrorCollection](./ValidationErrorCollection):
     Collects `ValidationErrors`.
   - [Validator](./Validator):
     A validator that works by traversing an `Encodable` object and validating
@@ -275,6 +273,10 @@
   - [ComponentDictionaryLocatable](./ComponentDictionaryLocatable):
     Anything conforming to ComponentDictionaryLocatable knows
     where to find resources of its type in the Components Dictionary.
+  - [LocallyDereferenceable](./LocallyDereferenceable):
+    A dereferenceable type can be recursively looked up in
+    the `OpenAPI.Components` until there are no `JSONReferences`
+    left in it or any of its properties.
   - [OpenAPIError](./OpenAPIError)
   - [\_OpenAPIReference](./_OpenAPIReference):
     Used as a quick check internally in this library to determine if a type is
@@ -282,7 +284,6 @@
   - [OpenAPISchemaType](./OpenAPISchemaType):
     Anything conforming to `OpenAPISchemaType` can provide an
     OpenAPI schema representing itself.
-  - [JSONSchemaFragmentContext](./JSONSchemaFragmentContext)
   - [JSONSchemaContext](./JSONSchemaContext):
     A schema context stores information about a schema.
     All schemas can have the contextual information in
@@ -293,9 +294,13 @@
     OpenAPI formats represent the valid formats a
     raw type can take on to better specify its allowed
     values and intended semantics.
+  - [Validatable](./Validatable):
+    A Marker protocol that indicates a type can be used
+    as the **subject** of a `Validation`.
 
 # Operators
 
+  - [~=(lhs:rhs:)](./~=\(lhs:rhs:\))
   - [&&(lhs:rhs:)](./&&\(lhs:rhs:\))
   - [||(lhs:rhs:)](./%7C%7C\(lhs:rhs:\))
   - [&&(lhs:rhs:)](./&&\(lhs:rhs:\))

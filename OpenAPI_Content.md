@@ -10,7 +10,7 @@ See [OpenAPI Media Type Object](https://github.com/OAI/OpenAPI-Specification/blo
 
 ## Inheritance
 
-[`CodableVendorExtendable`](./CodableVendorExtendable), `Decodable`, `Encodable`, `Equatable`
+[`CodableVendorExtendable`](./CodableVendorExtendable), `Decodable`, `Encodable`, `Equatable`, [`LocallyDereferenceable`](./LocallyDereferenceable)
 
 ## Nested Type Aliases
 
@@ -24,11 +24,17 @@ public typealias Map = OrderedDictionary<OpenAPI.ContentType, OpenAPI.Content>
 
 ### `init(schema:example:encoding:vendorExtensions:)`
 
+Create `Content` with a schema, a reference to a schema, or no
+schema at all and optionally provide a single example.
+
 ``` swift
-public init(schema: Either<JSONReference<JSONSchema>, JSONSchema>, example: AnyCodable? = nil, encoding: OrderedDictionary<String, Encoding>? = nil, vendorExtensions: [String: AnyCodable] = [:])
+public init(schema: Either<JSONReference<JSONSchema>, JSONSchema>?, example: AnyCodable? = nil, encoding: OrderedDictionary<String, Encoding>? = nil, vendorExtensions: [String: AnyCodable] = [:])
 ```
 
 ### `init(schemaReference:example:encoding:vendorExtensions:)`
+
+Create `Content` with a reference to a schema and optionally
+provide a single example.
 
 ``` swift
 public init(schemaReference: JSONReference<JSONSchema>, example: AnyCodable? = nil, encoding: OrderedDictionary<String, Encoding>? = nil, vendorExtensions: [String: AnyCodable] = [:])
@@ -36,23 +42,35 @@ public init(schemaReference: JSONReference<JSONSchema>, example: AnyCodable? = n
 
 ### `init(schema:example:encoding:vendorExtensions:)`
 
+Create `Content` with a schema and optionally provide a single
+example.
+
 ``` swift
 public init(schema: JSONSchema, example: AnyCodable? = nil, encoding: OrderedDictionary<String, Encoding>? = nil, vendorExtensions: [String: AnyCodable] = [:])
 ```
 
 ### `init(schema:examples:encoding:vendorExtensions:)`
 
+Create `Content` with a schema, a reference to a schema, or no
+schema at all and optionally provide a map of examples.
+
 ``` swift
-public init(schema: Either<JSONReference<JSONSchema>, JSONSchema>, examples: Example.Map?, encoding: OrderedDictionary<String, Encoding>? = nil, vendorExtensions: [String: AnyCodable] = [:])
+public init(schema: Either<JSONReference<JSONSchema>, JSONSchema>?, examples: Example.Map?, encoding: OrderedDictionary<String, Encoding>? = nil, vendorExtensions: [String: AnyCodable] = [:])
 ```
 
 ### `init(schemaReference:examples:encoding:vendorExtensions:)`
+
+Create `Content` with a reference to a schema and optionally
+provide a map of examples.
 
 ``` swift
 public init(schemaReference: JSONReference<JSONSchema>, examples: Example.Map?, encoding: OrderedDictionary<String, Encoding>? = nil, vendorExtensions: [String: AnyCodable] = [:])
 ```
 
 ### `init(schema:examples:encoding:vendorExtensions:)`
+
+Create `Content` with a schema and optionally provide a map
+of examples.
 
 ``` swift
 public init(schema: JSONSchema, examples: Example.Map?, encoding: OrderedDictionary<String, Encoding>? = nil, vendorExtensions: [String: AnyCodable] = [:])
@@ -69,7 +87,7 @@ public init(from decoder: Decoder) throws
 ### `schema`
 
 ``` swift
-var schema: Either<JSONReference<JSONSchema>, JSONSchema>
+var schema: Either<JSONReference<JSONSchema>, JSONSchema>?
 ```
 
 ### `example`
@@ -130,3 +148,16 @@ internal static func firstExample(from exampleDict: OrderedDictionary<String, Op
 ``` swift
 public func encode(to encoder: Encoder) throws
 ```
+
+### `dereferenced(in:)`
+
+Create a `DereferencedContent` if all references in the
+content can be found in the given Components Object.
+
+``` swift
+public func dereferenced(in components: OpenAPI.Components) throws -> DereferencedContent
+```
+
+#### Throws
+
+`ReferenceError.cannotLookupRemoteReference` or `ReferenceError.missingOnLookup(name:key:)` depending on whether an unresolvable reference points to another file or just points to a component in the same file that cannot be found in the Components Object.

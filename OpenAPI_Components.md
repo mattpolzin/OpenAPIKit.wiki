@@ -87,6 +87,8 @@ where the values are anything codable.
 
 ### `noComponents`
 
+An empty OpenAPI Components Object.
+
 ``` swift
 let noComponents: Components
 ```
@@ -124,57 +126,47 @@ Check if the `Components` contains the given internal reference or not.
 public func contains<ReferenceType: Equatable & ComponentDictionaryLocatable>(_ reference: JSONReference<ReferenceType>.InternalReference) -> Bool
 ```
 
-### `dereference(_:)`
+### `lookup(_:)`
 
-Pass a value that can be either a reference to a component or the component itself.
-`dereference()` will return the component value if it is found (in the Either wrapper
-or in the Components Object).
-
-``` swift
-public func dereference<ReferenceType: ComponentDictionaryLocatable>(_ maybeReference: Either<JSONReference<ReferenceType>, ReferenceType>) -> ReferenceType?
-```
-
-> Important: Dereferencing an external reference (i.e. one that points to another file) is not currently supported by OpenAPIKit and will therefore always result in \`nil\`.
-
-### `forceDereference(_:)`
-
-Pass a value that can be either a reference to a component or the component itself.
-`forceDereference()` will return the component value if it is found (in the Either wrapper
-or in the Components Object).
+Pass a reference to a component.
+`lookup()` will return the component value if it is found
+in the Components Object.
 
 ``` swift
-public func forceDereference<ReferenceType: ComponentDictionaryLocatable>(_ maybeReference: Either<JSONReference<ReferenceType>, ReferenceType>) throws -> ReferenceType
+public func lookup<ReferenceType: ComponentDictionaryLocatable>(_ reference: JSONReference<ReferenceType>) throws -> ReferenceType
 ```
 
-> Important: Dereferencing an external reference (i.e. one that points to another file) is not currently supported by OpenAPIKit and will therefore always throw an error.
+If you want to look something up without throwing, you might want to use the subscript
+operator on the `Components`.
+
+If you also want to fully dereference the value in question instead
+of just looking it up see the various `dereference` functions
+on this type for more information.
+
+> Important: Looking up an external reference (i.e. one that points to another file) is not currently supported by OpenAPIKit and will therefore always throw an error.
 
 #### Throws
 
 `ReferenceError.cannotLookupRemoteReference` or `MissingReferenceError.referenceMissingOnLookup(name:)` depending on whether the reference points to another file or just points to a component in the same file that cannot be found in the Components Object.
 
-### `dereference(_:)`
+### `lookup(_:)`
 
-Pass a reference to a component.
-`dereference()` will return the component value if it is found
+Pass an `Either` with a reference or a component.
+`lookup()` will return the component value if it is found
 in the Components Object.
 
 ``` swift
-public func dereference<ReferenceType: ComponentDictionaryLocatable>(_ reference: JSONReference<ReferenceType>) -> ReferenceType?
+public func lookup<ReferenceType: ComponentDictionaryLocatable>(_ maybeReference: Either<JSONReference<ReferenceType>, ReferenceType>) throws -> ReferenceType
 ```
 
-> Important: Dereferencing an external reference (i.e. one that points to another file) is not currently supported by OpenAPIKit and will therefore always result in \`nil\`.
+If you want to look something up without throwing, you might want to use the subscript
+operator on the `Components`.
 
-### `forceDereference(_:)`
+If you also want to fully dereference the value in question instead
+of just looking it up see the various `dereference` functions
+on this type for more information.
 
-Pass a reference to a component.
-`forceDereference()` will return the component value if it is found
-in the Components Object.
-
-``` swift
-public func forceDereference<ReferenceType: ComponentDictionaryLocatable>(_ reference: JSONReference<ReferenceType>) throws -> ReferenceType
-```
-
-> Important: Dereferencing an external reference (i.e. one that points to another file) is not currently supported by OpenAPIKit and will therefore always throw an error.
+> Important: Looking up an external reference (i.e. one that points to another file) is not currently supported by OpenAPIKit and will therefore always throw an error.
 
 #### Throws
 

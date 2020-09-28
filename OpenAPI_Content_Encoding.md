@@ -10,7 +10,7 @@ See [OpenAPI Encoding Object](https://github.com/OAI/OpenAPI-Specification/blob/
 
 ## Inheritance
 
-`Decodable`, `Encodable`, `Equatable`
+`Decodable`, `Encodable`, `Equatable`, [`LocallyDereferenceable`](./LocallyDereferenceable)
 
 ## Nested Type Aliases
 

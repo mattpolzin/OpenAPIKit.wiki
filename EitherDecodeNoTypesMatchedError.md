@@ -1,12 +1,12 @@
 # EitherDecodeNoTypesMatchedError
 
 ``` swift
-public struct EitherDecodeNoTypesMatchedError: Swift.Error, CustomDebugStringConvertible
+public struct EitherDecodeNoTypesMatchedError: Swift.Error, CustomStringConvertible
 ```
 
 ## Inheritance
 
-`CustomDebugStringConvertible`, `Swift.Error`
+`CustomStringConvertible`, `Swift.Error`
 
 ## Properties
 
@@ -22,10 +22,10 @@ let codingPath: [CodingKey]
 let individualTypeFailures: [IndividualFailure]
 ```
 
-### `debugDescription`
+### `description`
 
 ``` swift
-var debugDescription: String
+var description: String
 ```
 
 ### `subjectName`

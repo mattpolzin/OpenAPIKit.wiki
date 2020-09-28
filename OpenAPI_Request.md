@@ -10,7 +10,7 @@ See [OpenAPI Request Body Object](https://github.com/OAI/OpenAPI-Specification/b
 
 ## Inheritance
 
-[`CodableVendorExtendable`](./CodableVendorExtendable), [`ComponentDictionaryLocatable`](./ComponentDictionaryLocatable), `Decodable`, `Encodable`, `Equatable`
+[`CodableVendorExtendable`](./CodableVendorExtendable), [`ComponentDictionaryLocatable`](./ComponentDictionaryLocatable), `Decodable`, `Encodable`, `Equatable`, [`LocallyDereferenceable`](./LocallyDereferenceable)
 
 ## Initializers
 
@@ -71,6 +71,19 @@ These should be of the form:
 where the values are anything codable.
 
 ## Methods
+
+### `dereferenced(in:)`
+
+Create a `DereferencedRequest` if all references in the
+request can be found in the given Components Object.
+
+``` swift
+public func dereferenced(in components: OpenAPI.Components) throws -> DereferencedRequest
+```
+
+#### Throws
+
+`ReferenceError.cannotLookupRemoteReference` or `ReferenceError.missingOnLookup(name:key:)` depending on whether an unresolvable reference points to another file or just points to a component in the same file that cannot be found in the Components Object.
 
 ### `encode(to:)`
 

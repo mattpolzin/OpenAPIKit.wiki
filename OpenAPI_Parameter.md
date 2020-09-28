@@ -10,7 +10,7 @@ See [OpenAPI Parameter Object](https://github.com/OAI/OpenAPI-Specification/blob
 
 ## Inheritance
 
-[`CodableVendorExtendable`](./CodableVendorExtendable), [`ComponentDictionaryLocatable`](./ComponentDictionaryLocatable), `Decodable`, `Encodable`, `Equatable`
+[`CodableVendorExtendable`](./CodableVendorExtendable), [`ComponentDictionaryLocatable`](./ComponentDictionaryLocatable), `Decodable`, `Encodable`, `Equatable`, [`LocallyDereferenceable`](./LocallyDereferenceable)
 
 ## Nested Type Aliases
 
@@ -19,7 +19,7 @@ See [OpenAPI Parameter Object](https://github.com/OAI/OpenAPI-Specification/blob
 An array of parameters that are `Either` `Parameters` or references to parameters.
 
 ``` swift
-public typealias Array = [Either<JSONReference<Parameter>, Parameter>]
+public typealias Array = [Either<JSONReference<OpenAPI.Parameter>, OpenAPI.Parameter>]
 ```
 
 ## Initializers
@@ -133,6 +133,19 @@ var location: Context.Location
 ```
 
 ## Methods
+
+### `dereferenced(in:)`
+
+Create a `DereferencedParameter` if all references in the
+parameter can be found in the given Components Object.
+
+``` swift
+public func dereferenced(in components: OpenAPI.Components) throws -> DereferencedParameter
+```
+
+#### Throws
+
+`ReferenceError.cannotLookupRemoteReference` or `ReferenceError.missingOnLookup(name:key:)` depending on whether an unresolvable reference points to another file or just points to a component in the same file that cannot be found in the Components Object.
 
 ### `encode(to:)`
 

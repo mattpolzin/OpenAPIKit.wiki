@@ -15,7 +15,7 @@ public struct StringContext: Equatable
 ### `init(maxLength:minLength:pattern:)`
 
 ``` swift
-public init(maxLength: Int? = nil, minLength: Int = 0, pattern: String? = nil)
+public init(maxLength: Int? = nil, minLength: Int? = nil, pattern: String? = nil)
 ```
 
 ### `init(from:)`
@@ -32,10 +32,16 @@ public init(from decoder: Decoder) throws
 let maxLength: Int?
 ```
 
+### `_minLength`
+
+``` swift
+let _minLength: Int?
+```
+
 ### `minLength`
 
 ``` swift
-let minLength: Int
+var minLength: Int
 ```
 
 ### `pattern`
@@ -47,6 +53,18 @@ let pattern: String?
 ```
 
 ## Methods
+
+### `combined(with:)`
+
+``` swift
+internal func combined(with other: JSONSchema.StringContext) throws -> JSONSchema.StringContext
+```
+
+### `validatedContext()`
+
+``` swift
+internal func validatedContext() throws -> JSONSchema.StringContext
+```
 
 ### `encode(to:)`
 
