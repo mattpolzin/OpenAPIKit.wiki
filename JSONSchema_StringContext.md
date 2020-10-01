@@ -32,12 +32,6 @@ public init(from decoder: Decoder) throws
 let maxLength: Int?
 ```
 
-### `_minLength`
-
-``` swift
-let _minLength: Int?
-```
-
 ### `minLength`
 
 ``` swift
@@ -53,18 +47,6 @@ let pattern: String?
 ```
 
 ## Methods
-
-### `combined(with:)`
-
-``` swift
-internal func combined(with other: JSONSchema.StringContext) throws -> JSONSchema.StringContext
-```
-
-### `validatedContext()`
-
-``` swift
-internal func validatedContext() throws -> JSONSchema.StringContext
-```
 
 ### `encode(to:)`
 

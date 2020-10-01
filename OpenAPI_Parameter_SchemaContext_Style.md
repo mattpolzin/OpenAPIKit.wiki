@@ -52,14 +52,6 @@ case pipeDelimited
 case deepObject
 ```
 
-## Properties
-
-### `defaultExplode`
-
-``` swift
-var defaultExplode: Bool
-```
-
 ## Methods
 
 ### `` `default`(for:) ``

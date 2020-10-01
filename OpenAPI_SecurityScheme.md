@@ -10,7 +10,7 @@ See [OpenAPI Security Scheme Object](https://github.com/OAI/OpenAPI-Specificatio
 
 ## Inheritance
 
-[`CodableVendorExtendable`](./CodableVendorExtendable), [`ComponentDictionaryLocatable`](./ComponentDictionaryLocatable), `Decodable`, `Encodable`, `Equatable`, [`LocallyDereferenceable`](./LocallyDereferenceable)
+`CodableVendorExtendable`, [`ComponentDictionaryLocatable`](./ComponentDictionaryLocatable), `Decodable`, `Encodable`, `Equatable`, [`LocallyDereferenceable`](./LocallyDereferenceable)
 
 ## Initializers
 
@@ -94,18 +94,6 @@ public static func openIdConnect(url: URL, description: String? = nil) -> Securi
 
 ``` swift
 public func encode(to encoder: Encoder) throws
-```
-
-### `decodeAPIKey(from:)`
-
-``` swift
-internal static func decodeAPIKey(from container: KeyedDecodingContainer<OpenAPI.SecurityScheme.CodingKeys>) throws -> (name: String, location: Location)
-```
-
-### `decodeHTTP(from:)`
-
-``` swift
-internal static func decodeHTTP(from container: KeyedDecodingContainer<OpenAPI.SecurityScheme.CodingKeys>) throws -> (scheme: String, bearerFormat: String?)
 ```
 
 ### `dereferenced(in:)`

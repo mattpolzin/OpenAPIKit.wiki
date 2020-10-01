@@ -10,13 +10,7 @@ public protocol VendorExtendable
 
 ## Requirements
 
-## VendorExtensions
-
-``` swift
-typealias VendorExtensions = [String: AnyCodable]
-```
-
-## vendorExtensions
+### vendorExtensions
 
 Dictionary of vendor extensions.
 

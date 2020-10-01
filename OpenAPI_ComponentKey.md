@@ -11,7 +11,7 @@ These keys must match the regex
 
 ## Inheritance
 
-`Codable`, `Equatable`, `ExpressibleByStringLiteral`, `Hashable`, `RawRepresentable`, [`StringConvertibleHintProvider`](./StringConvertibleHintProvider)
+`Codable`, `Equatable`, `ExpressibleByStringLiteral`, `Hashable`, `RawRepresentable`, `StringConvertibleHintProvider`
 
 ## Initializers
 

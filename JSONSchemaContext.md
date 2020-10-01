@@ -10,7 +10,7 @@ public protocol JSONSchemaContext
 
 ## Requirements
 
-## formatString
+### formatString
 
 The format of the schema as a string value.
 
@@ -23,7 +23,7 @@ not be specified. If a type has been specified,
 a type-safe format can be used and retrieved
 via the `jsonTypeFormat` property.
 
-## required
+### required
 
 `true` if values for this schema are required, `false` if they
 are optional (and can therefore be omitted from request/response data).
@@ -32,13 +32,9 @@ are optional (and can therefore be omitted from request/response data).
 var required: Bool
 ```
 
-> Important: \*\*Nullability:\*\* Whether or not a value can be  \`null\`.
->   
-> \*\*Optionality:\*\* Whether or not a key/value can be entirely
-> omitted from request/response data.
->   
+> 
 
-## nullable
+### nullable
 
 `true` if values for this schema can be `null`.
 
@@ -46,13 +42,9 @@ var required: Bool
 var nullable: Bool
 ```
 
-> Important: \*\*Nullability:\*\* Whether or not a value can be  \`null\`.
->   
-> \*\*Optionality:\*\* Whether or not a key/value can be entirely
-> omitted from request/response data.
->   
+> 
 
-## title
+### title
 
 Get the title, if specified. If unspecified, returns `nil`.
 
@@ -60,7 +52,7 @@ Get the title, if specified. If unspecified, returns `nil`.
 var title: String?
 ```
 
-## description
+### description
 
 Get the description, if specified. If unspecified, returns `nil`.
 
@@ -68,7 +60,7 @@ Get the description, if specified. If unspecified, returns `nil`.
 var description: String?
 ```
 
-## discriminator
+### discriminator
 
 An object used to discriminate upon the options for a child object's
 schema in a polymorphic context.
@@ -88,7 +80,7 @@ or `oneOf`) as a way to reduce redundancy.
 
 See [OpenAPI Discriminator Object](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.3.md#discriminator-object).
 
-## externalDocs
+### externalDocs
 
 Get the external docs, if specified. If unspecified, returns `nil`.
 
@@ -96,7 +88,7 @@ Get the external docs, if specified. If unspecified, returns `nil`.
 var externalDocs: OpenAPI.ExternalDocumentation?
 ```
 
-## allowedValues
+### allowedValues
 
 The OpenAPI spec calls this "enum"
 
@@ -114,7 +106,7 @@ Swift type that will get *encoded as
 something compatible with* `Format.SwiftType`
 into an allowed value.
 
-## example
+### example
 
 Get an example, if specified. If unspecified, returns `nil`.
 
@@ -122,7 +114,7 @@ Get an example, if specified. If unspecified, returns `nil`.
 var example: AnyCodable?
 ```
 
-## readOnly
+### readOnly
 
 `true` if this schema can only be read from and is therefore
 unsupported for request data.
@@ -131,7 +123,7 @@ unsupported for request data.
 var readOnly: Bool
 ```
 
-## writeOnly
+### writeOnly
 
 `true` if this schema can only be written to and is therefore
 unavailable in response data.
@@ -140,7 +132,7 @@ unavailable in response data.
 var writeOnly: Bool
 ```
 
-## deprecated
+### deprecated
 
 `true` if this schema is deprecated, `false` otherwise.
 

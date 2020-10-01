@@ -69,17 +69,6 @@ let parameters = endpoint.parameters
 
 `Equatable`
 
-## Initializers
-
-### `init(dereferencedDocument:)`
-
-Create a resolved document from a dereferenced document. Externally,
-this is exposed via the `DereferencedDocument` `resolved()` method.
-
-``` swift
-internal init(dereferencedDocument: DereferencedDocument)
-```
-
 ## Properties
 
 ### `underlyingDocument`

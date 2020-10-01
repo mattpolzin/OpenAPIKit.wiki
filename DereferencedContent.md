@@ -20,21 +20,6 @@ inlined instead of referenced.
 public typealias Map = OrderedDictionary<OpenAPI.ContentType, DereferencedContent>
 ```
 
-## Initializers
-
-### `init(_:resolvingIn:)`
-
-Create a `DereferencedContent` if all references in the
-content can be found in the given Components Object.
-
-``` swift
-internal init(_ content: OpenAPI.Content, resolvingIn components: OpenAPI.Components) throws
-```
-
-#### Throws
-
-`ReferenceError.cannotLookupRemoteReference` or `ReferenceError.missingOnLookup(name:key:)` depending on whether an unresolvable reference points to another file or just points to a component in the same file that cannot be found in the Components Object.
-
 ## Properties
 
 ### `underlyingContent`

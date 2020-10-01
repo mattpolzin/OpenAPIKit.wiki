@@ -22,13 +22,13 @@ documentation.
 
 ## Requirements
 
-## unspecified
+### unspecified
 
 ``` swift
 var unspecified: Self
 ```
 
-## jsonType
+### jsonType
 
 ``` swift
 var jsonType: JSONType

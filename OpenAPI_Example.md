@@ -10,7 +10,7 @@ See [OpenAPI Example Object](https://github.com/OAI/OpenAPI-Specification/blob/m
 
 ## Inheritance
 
-[`CodableVendorExtendable`](./CodableVendorExtendable), [`ComponentDictionaryLocatable`](./ComponentDictionaryLocatable), `Decodable`, `Encodable`, `Equatable`, [`LocallyDereferenceable`](./LocallyDereferenceable)
+`CodableVendorExtendable`, [`ComponentDictionaryLocatable`](./ComponentDictionaryLocatable), `Decodable`, `Encodable`, `Equatable`, [`LocallyDereferenceable`](./LocallyDereferenceable)
 
 ## Nested Type Aliases
 

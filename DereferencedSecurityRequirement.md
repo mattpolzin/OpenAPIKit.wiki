@@ -13,21 +13,6 @@ public struct DereferencedSecurityRequirement: Equatable
 
 `Equatable`
 
-## Initializers
-
-### `init(_:resolvingIn:)`
-
-Create a `DereferencedSecurityRequirement` if all references in the
-security requirement can be found in the given Components Object.
-
-``` swift
-internal init(_ securityRequirement: OpenAPI.SecurityRequirement, resolvingIn components: OpenAPI.Components) throws
-```
-
-#### Throws
-
-`ReferenceError.cannotLookupRemoteReference` or `ReferenceError.missingOnLookup(name:key:)` depending on whether an unresolvable reference points to another file or just points to a component in the same file that cannot be found in the Components Object.
-
 ## Properties
 
 ### `underlyingSecurityRequirement`

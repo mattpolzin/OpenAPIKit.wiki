@@ -17,7 +17,7 @@ exactly.
 
 ## Inheritance
 
-[`CodableVendorExtendable`](./CodableVendorExtendable), `Decodable`, `Encodable`, `Equatable`
+`CodableVendorExtendable`, `Decodable`, `Encodable`, `Equatable`
 
 ## Initializers
 
@@ -72,7 +72,7 @@ If the servers property is not provided, or is an
 empty array, the default value is a Server Object with a url value of
 "/".
 
-> Important: If you want to get all servers mentioned anywhere in the whole document (including servers that appear in path items or operations but not at the root document level), use the \`allServers\` property instead.
+> 
 
 ### `paths`
 
@@ -119,11 +119,7 @@ to authorize a request. Individual operations can override this definition.
 To make security optional, an empty security requirement can be included
 in the array.
 
-> Important: OpenAPIKit has a type capable of representing that: The \`JSONReference\`.
-> For that reason, OpenAPIKit defines keys in security requirement objects as
-> explicit references to entries in the Components Object instead of \`String\`
-> values.
->   
+> 
 
 ### `tags`
 
@@ -137,7 +133,7 @@ The order of the tags can be used to reflect on their order by the parsing tools
 Not all tags that are used by Operation Objects must be declared at the document
 level.
 
-> Important: Each tag name in the list MUST be unique.
+> 
 
 ### `externalDocs`
 
@@ -204,12 +200,7 @@ The `servers` property on `OpenAPI.Document`, by contrast, contains
 servers that are applicable to all paths and operations that
 do not define their own `serves` array to override the root array.
 
-> Important: The first \`Server\` encountered will be used, so if the only
-> difference between a server at the root document level and
-> one in an \`Operation\`'s override of the servers array is the
-> description, the description of the \`Server\` returned by this
-> property will be that of the root document definition.
->   
+> 
 
 ### `allTags`
 
@@ -243,11 +234,11 @@ step toward **resolving** the document, which
 exposes canonical representations of routes and
 endpoints.
 
-> Important: Local dereferencing will \`throw\` if any \`JSONReferences\` point to other files or to locations within the same file other than the Components Object. It will also fail if any components are missing from the Components Object.
+> 
 
 #### Throws
 
-`ReferenceError.cannotLookupRemoteReference` or `ReferenceError.missingOnLookup(name:key:)` depending on whether an unresolvable reference points to another file or just points to a component in the same file that cannot be found in the Components Object.
+`ReferenceError.cannotLookupRemoteReference` or `ReferenceError.missingOnLookup(name:​key:​)` depending on whether an unresolvable reference points to another file or just points to a component in the same file that cannot be found in the Components Object.
 
 ### `encode(to:)`
 
@@ -272,7 +263,7 @@ criteria.
 
 #### Parameters
 
-  - validator: - validator: Validator to use. By default, a validator that just asserts requirements of the OpenAPI Specification will be used.
+  - validator: Validator to use. By default, a validator that just asserts requirements of the OpenAPI Specification will be used.
 
 #### Throws
 

@@ -8,28 +8,6 @@ public struct Iterator: Sequence, IteratorProtocol
 
 `IteratorProtocol`, `Sequence`
 
-## Initializers
-
-### `init(_:)`
-
-``` swift
-fileprivate init(_ dictionary: OrderedDictionary)
-```
-
-## Properties
-
-### `idxReciprocal`
-
-``` swift
-var idxReciprocal: Int
-```
-
-### `dictionary`
-
-``` swift
-let dictionary: OrderedDictionary
-```
-
 ## Methods
 
 ### `next()`

@@ -56,7 +56,7 @@ case date
 
 A string instance is valid against this attribute if it is a valid
 date representation as defined by
-https://tools.ietf.org/html/rfc3339\#section-5.6
+https:​//tools.ietf.org/html/rfc3339\#section-5.6
 
 ``` swift
 case dateTime

@@ -10,6 +10,18 @@ These are the OpenAPI [data types](https://github.com/OAI/OpenAPI-Specification/
 and additionally the `object` and `array`
 "compound" data types.
 
+  - boolean
+
+  - object
+
+  - array
+
+  - number
+
+  - integer
+
+  - string
+
 ## Inheritance
 
 `Codable`, `String`

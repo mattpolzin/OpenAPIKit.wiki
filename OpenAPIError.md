@@ -10,7 +10,7 @@ public protocol OpenAPIError: Swift.Error, CustomStringConvertible
 
 ## Requirements
 
-## subjectName
+### subjectName
 
 The subject of the error (i.e. the thing being worked with
 when the error occurred).
@@ -23,7 +23,7 @@ In the error description "Expected to find `title`
 key in Document.info but it is missing." the **subject** is
 "title".
 
-## contextString
+### contextString
 
 The context of the error (i.e. where in the document the error
 occurred).
@@ -36,7 +36,7 @@ In the error description "Expected to find `title`
 key in Document.info but it is missing." the **context** is
 "Document.info".
 
-## errorCategory
+### errorCategory
 
 The category of error that occurred.
 
@@ -51,7 +51,7 @@ In the error description "Expected to find `title`
 key in Document.info but it is missing." the **category** is
 `.missing(.key)`.
 
-## codingPath
+### codingPath
 
 The complete coding path for where the error occurred.
 

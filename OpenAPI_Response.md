@@ -10,7 +10,7 @@ See [OpenAPI Response Object](https://github.com/OAI/OpenAPI-Specification/blob/
 
 ## Inheritance
 
-[`CodableVendorExtendable`](./CodableVendorExtendable), [`ComponentDictionaryLocatable`](./ComponentDictionaryLocatable), `Decodable`, `Encodable`, `Equatable`, [`LocallyDereferenceable`](./LocallyDereferenceable)
+`CodableVendorExtendable`, [`ComponentDictionaryLocatable`](./ComponentDictionaryLocatable), `Decodable`, `Encodable`, `Equatable`, [`LocallyDereferenceable`](./LocallyDereferenceable)
 
 ## Nested Type Aliases
 
@@ -91,7 +91,7 @@ public func dereferenced(in components: OpenAPI.Components) throws -> Dereferenc
 
 #### Throws
 
-`ReferenceError.cannotLookupRemoteReference` or `ReferenceError.missingOnLookup(name:key:)` depending on whether an unresolvable reference points to another file or just points to a component in the same file that cannot be found in the Components Object.
+`ReferenceError.cannotLookupRemoteReference` or `ReferenceError.missingOnLookup(name:​key:​)` depending on whether an unresolvable reference points to another file or just points to a component in the same file that cannot be found in the Components Object.
 
 ### `encode(to:)`
 

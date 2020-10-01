@@ -101,19 +101,6 @@ var debugDescription: String
 public func encode(to encoder: Encoder) throws
 ```
 
-### `encode(nsnumber:into:)`
-
-<dl>
-<dt><code>os(macOS) || os(iOS) || os(watchOS) || os(tvOS)</code></dt>
-<dd>
-
-``` swift
-private func encode(nsnumber: NSNumber, into container: inout SingleValueEncodingContainer) throws
-```
-
-</dd>
-</dl>
-
 ### `==(lhs:rhs:)`
 
 ``` swift

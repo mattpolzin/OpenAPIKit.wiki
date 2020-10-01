@@ -29,12 +29,6 @@ public init?(from numericContext: NumericContext)
 This will only succeed if all properties of the `NumericContext` are
 integers.
 
-### `init(multipleOf:maximum:minimum:)`
-
-``` swift
-internal init(multipleOf: Int?, maximum: Bound?, minimum: Bound?)
-```
-
 ### `init(from:)`
 
 ``` swift
@@ -73,18 +67,6 @@ var numericContext: NumericContext
 ```
 
 ## Methods
-
-### `combined(with:)`
-
-``` swift
-internal func combined(with other: JSONSchema.IntegerContext) throws -> JSONSchema.IntegerContext
-```
-
-### `validatedContext()`
-
-``` swift
-internal func validatedContext() throws -> JSONSchema.IntegerContext
-```
 
 ### `encode(to:)`
 

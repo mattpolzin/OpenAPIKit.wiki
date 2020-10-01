@@ -6,7 +6,7 @@ The context that only applies to `.number` schemas.
 public struct NumericContext: Equatable
 ```
 
-> Note: Although integers are numbers, \`integer\` schemas have their own context type. An \`IntegerContext\` \*can\* be asked for the \`NumericContext\` that would describe it via its \`numericContext\` property.
+> 
 
 ## Inheritance
 
@@ -18,12 +18,6 @@ public struct NumericContext: Equatable
 
 ``` swift
 public init(multipleOf: Double? = nil, maximum: (Double, exclusive: Bool)? = nil, minimum: (Double, exclusive: Bool)? = nil)
-```
-
-### `init(multipleOf:maximum:minimum:)`
-
-``` swift
-internal init(multipleOf: Double?, maximum: Bound?, minimum: Bound?)
 ```
 
 ### `init(from:)`
@@ -55,18 +49,6 @@ let minimum: Bound?
 ```
 
 ## Methods
-
-### `combined(with:)`
-
-``` swift
-internal func combined(with other: JSONSchema.NumericContext) throws -> JSONSchema.NumericContext
-```
-
-### `validatedContext()`
-
-``` swift
-internal func validatedContext() throws -> JSONSchema.NumericContext
-```
 
 ### `encode(to:)`
 

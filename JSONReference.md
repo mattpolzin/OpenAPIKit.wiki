@@ -23,6 +23,10 @@ A common reason to use `JSONReferences` is to refer to
 something in the OpenAPI Components Object. There are two
 easy ways to create this kind of reference.
 
+  - The `JSONReference.component(named:)` static constructor.
+
+  - The `OpenAPI.Components` `reference(named:ofType:)` method.
+
 Which you use depends on your specifc needs. The `reference(named:ofType:)`
 method will guarantee that the thing you are referencing exists in the Components
 Object (or else the method will `throw` an error). The `component(named:)`
@@ -99,7 +103,7 @@ var name: String?
 
 The absolute value of an external reference's
 URL or the path fragment string for a local
-reference as defined in [RFC 3986](https://tools.ietf.org/html/rfc3986).
+reference as defined in [RFC 3986](https:​//tools.ietf.org/html/rfc3986).
 
 ``` swift
 var absoluteString: String
@@ -134,7 +138,7 @@ in the Components Object.
 public static func `internal`(path: Path) -> Self
 ```
 
-> Important: The path does not contain a leading '\\\#'. Start with the root '/'.
+> 
 
 ### `encode(to:)`
 

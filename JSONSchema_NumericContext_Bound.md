@@ -21,9 +21,3 @@ let value: Double
 ``` swift
 let exclusive: Bool
 ```
-
-### `defaultExclusion`
-
-``` swift
-let defaultExclusion: Bool
-```

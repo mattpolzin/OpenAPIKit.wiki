@@ -10,7 +10,7 @@ See [OpenAPI Media Type Object](https://github.com/OAI/OpenAPI-Specification/blo
 
 ## Inheritance
 
-[`CodableVendorExtendable`](./CodableVendorExtendable), `Decodable`, `Encodable`, `Equatable`, [`LocallyDereferenceable`](./LocallyDereferenceable)
+`CodableVendorExtendable`, `Decodable`, `Encodable`, `Equatable`, [`LocallyDereferenceable`](./LocallyDereferenceable)
 
 ## Nested Type Aliases
 
@@ -122,27 +122,6 @@ where the values are anything codable.
 
 ## Methods
 
-### `firstExample(from:)`
-
-Pulls the first (inlined, not referenced) example found
-in the example dictionary given.
-
-``` swift
-internal static func firstExample(from exampleDict: OpenAPI.Example.Map) -> AnyCodable?
-```
-
-Operates on a dictionary with values that may be either
-an Example or a reference to and example.
-
-### `firstExample(from:)`
-
-Pulls the first example found in the example dictionary
-given.
-
-``` swift
-internal static func firstExample(from exampleDict: OrderedDictionary<String, OpenAPI.Example>) -> AnyCodable?
-```
-
 ### `encode(to:)`
 
 ``` swift
@@ -160,4 +139,4 @@ public func dereferenced(in components: OpenAPI.Components) throws -> Dereferenc
 
 #### Throws
 
-`ReferenceError.cannotLookupRemoteReference` or `ReferenceError.missingOnLookup(name:key:)` depending on whether an unresolvable reference points to another file or just points to a component in the same file that cannot be found in the Components Object.
+`ReferenceError.cannotLookupRemoteReference` or `ReferenceError.missingOnLookup(name:​key:​)` depending on whether an unresolvable reference points to another file or just points to a component in the same file that cannot be found in the Components Object.

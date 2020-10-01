@@ -14,23 +14,6 @@ on an `OpenAPI.Document`.
 
 `Equatable`
 
-## Initializers
-
-### `init(_:)`
-
-Create a `DereferencedDocument` if all references in the
-document can be found in its Components Object.
-
-``` swift
-internal init(_ document: OpenAPI.Document) throws
-```
-
-> Important: This only attempts to dereference components in the Components Object. Any references pointing to other files or other locations in the same file will \`throw\`.
-
-#### Throws
-
-`ReferenceError.cannotLookupRemoteReference` or `ReferenceError.missingOnLookup(name:key:)` depending on whether an unresolvable reference points to another file or just points to a component in the same file that cannot be found in the Components Object.
-
 ## Properties
 
 ### `underlyingDocument`
@@ -104,15 +87,6 @@ The `ResolvedEndpoint` exposed by the `ResolvedDocument`
 will have the inherited security in its `security` array and it will have
 both the path and query parameters in its `parameters` array.
 
-### `resolvedEndpoints(at:)`
-
-Return an array of all resolved endpoints under
-the given path.
-
-``` swift
-internal func resolvedEndpoints(at path: OpenAPI.Path) -> [ResolvedEndpoint]
-```
-
 ### `resolvedEndpoints()`
 
 Return all resolved endpoints for the whole document.
@@ -137,14 +111,6 @@ public func resolvedEndpointsByPath() -> OrderedDictionary<OpenAPI.Path, [Resolv
 If you are working with resolved endpoints and routes
 the `ResolvedDocument` type might offer the best
 interface.
-
-### `resolvedRoute(at:)`
-
-Return the resolved route for a given path.
-
-``` swift
-internal func resolvedRoute(at path: OpenAPI.Path) -> ResolvedRoute?
-```
 
 ### `resolvedRoutes()`
 

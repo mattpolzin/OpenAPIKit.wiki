@@ -10,7 +10,7 @@ See [OpenAPI Operation Object](https://github.com/OAI/OpenAPI-Specification/blob
 
 ## Inheritance
 
-[`CodableVendorExtendable`](./CodableVendorExtendable), `Decodable`, `Encodable`, `Equatable`, [`LocallyDereferenceable`](./LocallyDereferenceable)
+`CodableVendorExtendable`, `Decodable`, `Encodable`, `Equatable`, [`LocallyDereferenceable`](./LocallyDereferenceable)
 
 ## Initializers
 
@@ -211,7 +211,7 @@ public func dereferenced(in components: OpenAPI.Components) throws -> Dereferenc
 
 #### Throws
 
-`ReferenceError.cannotLookupRemoteReference` or `ReferenceError.missingOnLookup(name:key:)` depending on whether an unresolvable reference points to another file or just points to a component in the same file that cannot be found in the Components Object.
+`ReferenceError.cannotLookupRemoteReference` or `ReferenceError.missingOnLookup(name:​key:​)` depending on whether an unresolvable reference points to another file or just points to a component in the same file that cannot be found in the Components Object.
 
 ### `encode(to:)`
 

@@ -8,11 +8,3 @@ public protocol SwiftTyped
 
 For example, `JSONTypeFormat.BooleanFormat` is associated with
 the `Bool` Swift type.
-
-## Requirements
-
-## SwiftType
-
-``` swift
-associatedtype SwiftType
-```

@@ -43,12 +43,6 @@ Maximum number of items in array.
 let maxItems: Int?
 ```
 
-### `_minItems`
-
-``` swift
-let _minItems: Int?
-```
-
 ### `minItems`
 
 Minimum number of items in array.
@@ -56,12 +50,6 @@ Defaults to 0.
 
 ``` swift
 var minItems: Int
-```
-
-### `_uniqueItems`
-
-``` swift
-let _uniqueItems: Bool?
 ```
 
 ### `uniqueItems`
@@ -75,18 +63,6 @@ var uniqueItems: Bool
 ```
 
 ## Methods
-
-### `combined(with:)`
-
-``` swift
-internal func combined(with other: JSONSchema.ArrayContext) throws -> JSONSchema.ArrayContext
-```
-
-### `validatedContext()`
-
-``` swift
-internal func validatedContext() throws -> JSONSchema.ArrayContext
-```
 
 ### `encode(to:)`
 

@@ -19,7 +19,7 @@ keys and values.
 
 ## Inheritance
 
-`Collection`, `Decodable`, `Encodable`, `ExpressibleByDictionaryLiteral`, [`StringRawKeyEncodable`](./StringRawKeyEncodable), [`LosslessStringKeyDecodable`](./LosslessStringKeyDecodable), [`StringRawKeyDecodable`](./StringRawKeyDecodable)
+`Collection`, `Decodable`, `Encodable`, `ExpressibleByDictionaryLiteral`
 
 ## Initializers
 
@@ -48,18 +48,6 @@ public init(dictionaryLiteral elements: (Key, Value))
 ```
 
 ## Properties
-
-### `orderedKeys`
-
-``` swift
-var orderedKeys: [Key]
-```
-
-### `unorderedHash`
-
-``` swift
-var unorderedHash: [Key: Value]
-```
 
 ### `keys`
 
@@ -118,7 +106,7 @@ public func mapValues<T>(_ transform: (Value) throws -> T) rethrows -> OrderedDi
 
 #### Parameters
 
-  - transform: - transform: A closure that transforms a value. `transform` accepts each value of the dictionary as its parameter and returns a transformed value of the same or of a different type.
+  - transform: A closure that transforms a value. `transform` accepts each value of the dictionary as its parameter and returns a transformed value of the same or of a different type.
 
 #### Returns
 
@@ -152,7 +140,7 @@ let c: [String: Int] = data.compactMapValues { str in Int(str) }
 
 #### Parameters
 
-  - transform: - transform: A closure that transforms a value. `transform` accepts each value of the dictionary as its parameter and returns an optional transformed value of the same or of a different type.
+  - transform: A closure that transforms a value. `transform` accepts each value of the dictionary as its parameter and returns an optional transformed value of the same or of a different type.
 
 #### Returns
 

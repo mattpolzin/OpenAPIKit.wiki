@@ -21,9 +21,3 @@ let value: Int
 ``` swift
 let exclusive: Bool
 ```
-
-### `defaultExclusion`
-
-``` swift
-let defaultExclusion: Bool
-```

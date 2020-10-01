@@ -8,21 +8,7 @@ public struct JSONSchemaResolutionError: Swift.Error, CustomStringConvertible
 
 `CustomStringConvertible`, `Swift.Error`
 
-## Initializers
-
-### `init(_:)`
-
-``` swift
-internal init(_ underlyingError: _JSONSchemaResolutionError)
-```
-
 ## Properties
-
-### `underlyingError`
-
-``` swift
-let underlyingError: _JSONSchemaResolutionError
-```
 
 ### `description`
 

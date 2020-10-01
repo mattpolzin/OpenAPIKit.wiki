@@ -6,7 +6,7 @@ public struct Path: OpenAPIError
 
 ## Inheritance
 
-[`DiggingError`](./DiggingError), [`OpenAPIError`](./OpenAPIError)
+[`OpenAPIError`](./OpenAPIError)
 
 ## Properties
 
@@ -20,10 +20,4 @@ let path: OpenAPI.Path
 
 ``` swift
 let context: Context
-```
-
-### `relativeCodingPath`
-
-``` swift
-let relativeCodingPath: [CodingKey]
 ```

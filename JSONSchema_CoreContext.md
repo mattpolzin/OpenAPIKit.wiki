@@ -44,24 +44,6 @@ let format: Format
 let required: Bool
 ```
 
-### `_nullable`
-
-``` swift
-let _nullable: Bool?
-```
-
-### `_permissions`
-
-``` swift
-let _permissions: Permissions?
-```
-
-### `_deprecated`
-
-``` swift
-let _deprecated: Bool?
-```
-
 ### `title`
 
 ``` swift
@@ -141,18 +123,6 @@ var isEmpty: Bool
 ```
 
 ## Methods
-
-### `combined(with:)`
-
-``` swift
-internal func combined(with other: Self) throws -> Self
-```
-
-### `validatedContext()`
-
-``` swift
-internal func validatedContext<NewFormat: OpenAPIFormat>() throws -> JSONSchema.CoreContext<NewFormat>
-```
 
 ### `optionalContext()`
 

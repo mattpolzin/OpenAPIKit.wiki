@@ -25,13 +25,13 @@ public init?(_ description: String)
 
 ### `init?(rawValue:)`
 
-Create a Reference from a path fragment as defined in [RFC 3986](https://tools.ietf.org/html/rfc3986).
+Create a Reference from a path fragment as defined in [RFC 3986](https:​//tools.ietf.org/html/rfc3986).
 
 ``` swift
 public init?(rawValue: String)
 ```
 
-> Important: The string must begin with the '\\\#' that denotes a URI "fragment" is to follow.
+> 
 
 ## Enumeration Cases
 
@@ -61,7 +61,7 @@ Get the name of the referenced object.
 var name: String?
 ```
 
-> Note: If the last path component is an integer, its string representation will be returned. JSONReferences do not have a way to determine whether that is the name of a property or an index within an array without crawling the JSON path to determine if its parent is an array or an object.
+> 
 
 This value will be `nil` if there are no path components
 (which can happen if the reference just points to the whole
@@ -79,7 +79,7 @@ var description: String
 
 A String formatted per the
 path fragment specification found in
-[RFC 3986](https://tools.ietf.org/html/rfc3986).
+[RFC 3986](https:​//tools.ietf.org/html/rfc3986).
 
 ``` swift
 var rawValue: String

@@ -18,12 +18,6 @@ public init(tokenUrl: URL, refreshUrl: URL? = nil, scopes: OrderedDictionary<Sco
 
 ## Properties
 
-### `common`
-
-``` swift
-let common: CommonFields
-```
-
 ### `tokenUrl`
 
 ``` swift

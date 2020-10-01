@@ -18,12 +18,6 @@ public init(authorizationUrl: URL, tokenUrl: URL, refreshUrl: URL? = nil, scopes
 
 ## Properties
 
-### `common`
-
-``` swift
-let common: CommonFields
-```
-
 ### `authorizationUrl`
 
 ``` swift

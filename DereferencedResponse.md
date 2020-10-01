@@ -20,21 +20,6 @@ referenced.
 public typealias Map = OrderedDictionary<OpenAPI.Response.StatusCode, DereferencedResponse>
 ```
 
-## Initializers
-
-### `init(_:resolvingIn:)`
-
-Create a `DereferencedResponse` if all references in the
-response can be found in the given Components Object.
-
-``` swift
-internal init(_ response: OpenAPI.Response, resolvingIn components: OpenAPI.Components) throws
-```
-
-#### Throws
-
-`ReferenceError.cannotLookupRemoteReference` or `ReferenceError.missingOnLookup(name:key:)` depending on whether an unresolvable reference points to another file or just points to a component in the same file that cannot be found in the Components Object.
-
 ## Properties
 
 ### `underlyingResponse`

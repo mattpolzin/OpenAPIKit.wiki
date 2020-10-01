@@ -25,6 +25,19 @@ try document.validate()
 
 The default validations are
 
+  - Operations must contain at least one response.
+
+  - Document-level tag names are unique.
+
+  - Parameters are unique within each Path Item.
+
+  - Parameters are unique within each Operation.
+
+  - Operation Ids are unique across the whole Document.
+
+  - All JSONReferences that refer to components in this
+    document can be found in the components dictionary.
+
 If you want a Validator that won't perform any
 validations except the ones you add, use
 `Validator.blank`.
@@ -102,14 +115,6 @@ so the type system knows what you are validating.
 
 ## Initializers
 
-### `init(validations:)`
-
-Creates a `Validator`.
-
-``` swift
-internal init(validations: [AnyValidation])
-```
-
 ### `init()`
 
 Creates the default `Validator`. Note that
@@ -124,13 +129,20 @@ public convenience init()
 
 The default validations are
 
+  - Operations must contain at least one response.
+
+  - Document-level tag names are unique.
+
+  - Parameters are unique within each Path Item.
+
+  - Parameters are unique within each Operation.
+
+  - Operation Ids are unique across the whole Document.
+
+  - All JSONReferences that refer to components in this
+    document can be found in the components dictionary.
+
 ## Properties
-
-### `validations`
-
-``` swift
-var validations: [AnyValidation]
-```
 
 ### `blank`
 
@@ -161,7 +173,7 @@ public func validating<T: Encodable>(_ validate: @escaping (ValidationContext<T>
 
 #### Parameters
 
-  - validate: - validate: A function taking values of type `T` and validating them. This function should return an array of all validation failures. `ValidationError` is a good general purpose error for this use-case.
+  - validate: A function taking values of type `T` and validating them. This function should return an array of all validation failures. `ValidationError` is a good general purpose error for this use-case.
 
 ### `validating(_:when:)`
 
@@ -173,8 +185,8 @@ public func validating<T: Encodable>(_ validate: @escaping (ValidationContext<T>
 
 #### Parameters
 
-  - validate: - validate: A function taking values of type `T` and validating them. This function should return an array of all validation failures. `ValidationError` is a good general purpose error for this use-case.
-  - predicate: - predicate: A function returning `true` if this validator should run against the given value.
+  - validate: A function taking values of type `T` and validating them. This function should return an array of all validation failures. `ValidationError` is a good general purpose error for this use-case.
+  - predicate: A function returning `true` if this validator should run against the given value.
 
 ### `validating(_:check:)`
 
@@ -187,8 +199,8 @@ public func validating<T: Encodable>(_ description: String, check validate: @esc
 
 #### Parameters
 
-  - description: - description: The description of the correct state described by the assertion.
-  - validate: - validate: The function called to assert a condition. The function should return `false` if the validity check has failed or `true` if everything is valid.
+  - description: The description of the correct state described by the assertion.
+  - validate: The function called to assert a condition. The function should return `false` if the validity check has failed or `true` if everything is valid.
 
 ### `validating(_:check:when:)`
 
@@ -201,6 +213,6 @@ public func validating<T: Encodable>(_ description: String, check validate: @esc
 
 #### Parameters
 
-  - description: - description: The description of the correct state described by the assertion.
-  - validate: - validate: The function called to assert a condition. The function should return `false` if the validity check has failed or `true` if everything is valid.
-  - predicate: - predicate: A condition that must be met for this validation to be applied.
+  - description: The description of the correct state described by the assertion.
+  - validate: The function called to assert a condition. The function should return `false` if the validity check has failed or `true` if everything is valid.
+  - predicate: A condition that must be met for this validation to be applied.

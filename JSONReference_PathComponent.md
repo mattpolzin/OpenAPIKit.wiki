@@ -1,12 +1,12 @@
 # JSONReference.PathComponent
 
-A JSON Reference path component, as described by the [JSON pointer specification](https://tools.ietf.org/html/draft-ietf-appsawg-json-pointer-04).
+A JSON Reference path component, as described by the [JSON pointer specification](https:​//tools.ietf.org/html/draft-ietf-appsawg-json-pointer-04).
 
 ``` swift
 public struct PathComponent: CodingKey, LosslessStringConvertible, RawRepresentable, ExpressibleByStringLiteral, Equatable, Hashable
 ```
 
-> Important: The special characters \`'~'\` and \`'/'\` are handled as \`"~0"\` and \`"~1"\`, respectively.
+> 
 
 ## Inheritance
 
@@ -48,12 +48,6 @@ public init(intValue: Int)
 ```
 
 ## Properties
-
-### `decodedStringValue`
-
-``` swift
-let decodedStringValue: String
-```
 
 ### `rawValue`
 

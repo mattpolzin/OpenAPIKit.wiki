@@ -9,7 +9,7 @@ public protocol OpenAPISchemaType
 
 ## Requirements
 
-## openAPISchema
+### openAPISchema
 
 The best `JSONSchema` representation for this type.
 

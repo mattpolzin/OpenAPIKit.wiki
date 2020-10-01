@@ -10,7 +10,7 @@ See [OpenAPI Server Object](https://github.com/OAI/OpenAPI-Specification/blob/ma
 
 ## Inheritance
 
-[`CodableVendorExtendable`](./CodableVendorExtendable), `Decodable`, `Encodable`, `Equatable`
+`CodableVendorExtendable`, `Decodable`, `Encodable`, `Equatable`
 
 ## Initializers
 

@@ -8,6 +8,12 @@ public enum StatusCode
 
 OpenAPI supports one of the following as a key in the [Responses Object](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.3.md#responses-object):
 
+  - A `default` entry.
+
+  - A specific status code.
+
+  - A status code range.
+
 The `.default` case is used for a default entry.
 
 You can use integer literals to specify an exact status code.

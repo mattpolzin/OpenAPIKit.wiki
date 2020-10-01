@@ -48,7 +48,7 @@ case ipv6
 
 A string instance is valid against this attribute if it is a valid
 URI, according to
-https://tools.ietf.org/html/rfc3986
+https:​//tools.ietf.org/html/rfc3986
 
 ``` swift
 case uri
@@ -58,7 +58,7 @@ case uri
 
 A string instance is valid against this attribute if it is a valid
 URI, according to
-https://tools.ietf.org/html/rfc3986
+https:​//tools.ietf.org/html/rfc3986
 
 ``` swift
 case uriReference

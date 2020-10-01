@@ -27,27 +27,3 @@ let individualTypeFailures: [IndividualFailure]
 ``` swift
 var description: String
 ```
-
-### `subjectName`
-
-``` swift
-var subjectName: String
-```
-
-### `codingPathWithoutSubject`
-
-``` swift
-var codingPathWithoutSubject: [CodingKey]
-```
-
-### `relativeCodingPathString`
-
-``` swift
-var relativeCodingPathString: String
-```
-
-### `errorCategory`
-
-``` swift
-var errorCategory: ErrorCategory
-```

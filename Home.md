@@ -300,45 +300,45 @@
 
 # Operators
 
-  - [~=(lhs:rhs:)](./~=\(lhs:rhs:\))
-  - [&&(lhs:rhs:)](./&&\(lhs:rhs:\))
-  - [||(lhs:rhs:)](./%7C%7C\(lhs:rhs:\))
-  - [&&(lhs:rhs:)](./&&\(lhs:rhs:\))
-  - [||(lhs:rhs:)](./%7C%7C\(lhs:rhs:\))
-  - [==(lhs:rhs:)](./==\(lhs:rhs:\))
-  - [\!=(lhs:rhs:)](./!=\(lhs:rhs:\))
-  - [\>(lhs:rhs:)](./%3E\(lhs:rhs:\))
-  - [\>=(lhs:rhs:)](./%3E=\(lhs:rhs:\))
-  - [\<(lhs:rhs:)](./%3C\(lhs:rhs:\))
-  - [\<=(lhs:rhs:)](./%3C=\(lhs:rhs:\))
-  - [==(lhs:rhs:)](./==\(lhs:rhs:\))
-  - [\!=(lhs:rhs:)](./!=\(lhs:rhs:\))
-  - [\>(lhs:rhs:)](./%3E\(lhs:rhs:\))
-  - [\>=(lhs:rhs:)](./%3E=\(lhs:rhs:\))
-  - [\<(lhs:rhs:)](./%3C\(lhs:rhs:\))
-  - [\<=(lhs:rhs:)](./%3C=\(lhs:rhs:\))
+  - [~=(lhs:​rhs:​)](./~=\(lhs:rhs:\))
+  - [&&(lhs:​rhs:​)](./&&\(lhs:rhs:\))
+  - [||(lhs:​rhs:​)](./%7C%7C\(lhs:rhs:\))
+  - [&&(lhs:​rhs:​)](./&&\(lhs:rhs:\))
+  - [||(lhs:​rhs:​)](./%7C%7C\(lhs:rhs:\))
+  - [==(lhs:​rhs:​)](./==\(lhs:rhs:\))
+  - [\!=(lhs:​rhs:​)](./!=\(lhs:rhs:\))
+  - [\>(lhs:​rhs:​)](./%3E\(lhs:rhs:\))
+  - [\>=(lhs:​rhs:​)](./%3E=\(lhs:rhs:\))
+  - [\<(lhs:​rhs:​)](./%3C\(lhs:rhs:\))
+  - [\<=(lhs:​rhs:​)](./%3C=\(lhs:rhs:\))
+  - [==(lhs:​rhs:​)](./==\(lhs:rhs:\))
+  - [\!=(lhs:​rhs:​)](./!=\(lhs:rhs:\))
+  - [\>(lhs:​rhs:​)](./%3E\(lhs:rhs:\))
+  - [\>=(lhs:​rhs:​)](./%3E=\(lhs:rhs:\))
+  - [\<(lhs:​rhs:​)](./%3C\(lhs:rhs:\))
+  - [\<=(lhs:​rhs:​)](./%3C=\(lhs:rhs:\))
 
 # Global Functions
 
-  - [take(\_:check:)](./take\(_:check:\)):
+  - [take(\_:​check:​)](./take\(_:check:\)):
     Create a validation or predicate function from a KeyPath
     and a function operating on that value.
-  - [take(\_:check:)](./take\(_:check:\)):
+  - [take(\_:​check:​)](./take\(_:check:\)):
     Create a validation or predicate function from a KeyPath
     and a function operating on that value.
-  - [lift(\_:into:)](./lift\(_:into:\)):
+  - [lift(\_:​into:​)](./lift\(_:into:\)):
     Lift the value the KeyPath points to into any number of validations
     on that value producing a new validation function that operates on the type of
     the root of the KeyPath and results in all the given validations being run.
-  - [lift(\_:into:)](./lift\(_:into:\)):
+  - [lift(\_:​into:​)](./lift\(_:into:\)):
     Lift the value the KeyPath points to into any number of validations
     on that value producing a new validation function that operates on the type of
     the root of the KeyPath and results in all the given validations being run.
-  - [unwrap(\_:into:description:)](./unwrap\(_:into:description:\)):
+  - [unwrap(\_:​into:​description:​)](./unwrap\(_:into:description:\)):
     Unwrap the value pointed to by the KeyPath. Fail
     with a `ValidationError` if the value is `nil` or
     pass onto each validation provided otherwise.
-  - [unwrap(\_:into:description:)](./unwrap\(_:into:description:\)):
+  - [unwrap(\_:​into:​description:​)](./unwrap\(_:into:description:\)):
     Unwrap the value pointed to by the KeyPath. Fail
     with a `ValidationError` if the value is `nil` or
     pass onto each validation provided otherwise.

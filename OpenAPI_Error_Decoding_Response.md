@@ -6,7 +6,7 @@ public struct Response: OpenAPIError
 
 ## Inheritance
 
-[`DiggingError`](./DiggingError), [`OpenAPIError`](./OpenAPIError)
+[`OpenAPIError`](./OpenAPIError)
 
 ## Properties
 
@@ -20,10 +20,4 @@ let statusCode: OpenAPI.Response.StatusCode
 
 ``` swift
 let context: Context
-```
-
-### `relativeCodingPath`
-
-``` swift
-let relativeCodingPath: [CodingKey]
 ```

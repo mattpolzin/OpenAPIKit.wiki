@@ -25,8 +25,8 @@ all values of the type your `validate` method operates on.
 
 #### Parameters
 
-  - validate: - validate: A function taking validation contexts containing subjects of type `Subject` and validating them. This function must return an array of errors. If validation succeeds, return an empty array.
-  - predicate: - predicate: A function returning `true` if this validator should run against the given value.
+  - validate: A function taking validation contexts containing subjects of type `Subject` and validating them. This function must return an array of errors. If validation succeeds, return an empty array.
+  - predicate: A function returning `true` if this validator should run against the given value.
 
 ### `init(description:check:when:)`
 
@@ -43,9 +43,9 @@ if the value is invalid.
 
 #### Parameters
 
-  - description: - description: A description of the correct state described by the `validate` function. Upon failure, the error will read "Failed to satisfy: <description>".
-  - validate: - validate: A function taking validation contexts containing subjects of type `Subject` and validating them. This function returns `true` if validation succeeds and `false` if it fails.
-  - predicate: - predicate: A function returning `true` if this validator should run against the given value.
+  - description: A description of the correct state described by the `validate` function. Upon failure, the error will read "Failed to satisfy: <description>".
+  - validate: A function taking validation contexts containing subjects of type `Subject` and validating them. This function returns `true` if validation succeeds and `false` if it fails.
+  - predicate: A function returning `true` if this validator should run against the given value.
 
 ## Properties
 
@@ -63,7 +63,7 @@ contain any paths for [security reasons](https://github.com/OAI/OpenAPI-Specific
 but documentation that is public in nature might only ever have
 an empty `PathItem.Map` in error.
 
-> Important: This is not an included validation by default.
+> 
 
 ### `pathsContainOperations`
 
@@ -79,7 +79,7 @@ contain any operations for [security reasons](https://github.com/OAI/OpenAPI-Spe
 but documentation that is public in nature might only ever have
 a `PathItem` with no operations in error.
 
-> Important: This is not an included validation by default.
+> 
 
 ### `schemaComponentsAreDefined`
 
@@ -103,7 +103,9 @@ It is reasonable, however, to want to validate that all schema components
 are non-empty and therefore offer some value to the consumer/reader of
 the OpenAPI documentation beyond just "this property exists."
 
-> Important: This is not an included validation by default.
+> 
+
+> 
 
 ### `operationsContainResponses`
 
@@ -119,7 +121,7 @@ contain [at least one response](https://github.com/OAI/OpenAPI-Specification/blo
 The specification recommends that if there is only one response then
 it be a successful response.
 
-> Important: This is included in validation by default.
+> 
 
 ### `documentTagNamesAreUnique`
 
@@ -132,7 +134,7 @@ var documentTagNamesAreUnique: Validation<OpenAPI.Document>
 The OpenAPI Specifcation requires that tag names on the Document
 [are unique](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.3.md#openapi-object).
 
-> Important: This is included in validation by default.
+> 
 
 ### `pathItemParametersAreUnique`
 
@@ -148,7 +150,7 @@ A Path Item Parameter's identity is defined as the pairing of its `name` and
 
 The OpenAPI Specification requires that these parameters [are unique](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.3.md#path-item-object).
 
-> Important: This is included in validation by default.
+> 
 
 ### `operationParametersAreUnique`
 
@@ -164,7 +166,7 @@ An Operation's Parameter's identity is defined as the pairing of its `name` and
 
 The OpenAPI Specification requires that these parameters [are unique](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.3.md#operation-object).
 
-> Important: This is included in validation by default.
+> 
 
 ### `operationIdsAreUnique`
 
@@ -176,7 +178,7 @@ var operationIdsAreUnique: Validation<OpenAPI.Document>
 
 The OpenAPI Specification requires that Operation Ids [are unique](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.3.md#operation-object).
 
-> Important: This is included in validation by default.
+> 
 
 ### `schemaReferencesAreValid`
 
@@ -187,7 +189,7 @@ components dictionary.
 var schemaReferencesAreValid: Validation<JSONReference<JSONSchema>>
 ```
 
-> Important: This is included in validation by default.
+> 
 
 ### `responseReferencesAreValid`
 
@@ -198,7 +200,7 @@ components dictionary.
 var responseReferencesAreValid: Validation<JSONReference<OpenAPI.Response>>
 ```
 
-> Important: This is included in validation by default.
+> 
 
 ### `parameterReferencesAreValid`
 
@@ -209,7 +211,7 @@ components dictionary.
 var parameterReferencesAreValid: Validation<JSONReference<OpenAPI.Parameter>>
 ```
 
-> Important: This is included in validation by default.
+> 
 
 ### `exampleReferencesAreValid`
 
@@ -220,7 +222,7 @@ components dictionary.
 var exampleReferencesAreValid: Validation<JSONReference<OpenAPI.Example>>
 ```
 
-> Important: This is included in validation by default.
+> 
 
 ### `requestReferencesAreValid`
 
@@ -231,7 +233,7 @@ components dictionary.
 var requestReferencesAreValid: Validation<JSONReference<OpenAPI.Request>>
 ```
 
-> Important: This is included in validation by default.
+> 
 
 ### `headerReferencesAreValid`
 
@@ -242,7 +244,7 @@ components dictionary.
 var headerReferencesAreValid: Validation<JSONReference<OpenAPI.Header>>
 ```
 
-> Important: This is included in validation by default.
+> 
 
 ### `validate`
 
@@ -254,6 +256,12 @@ let validate: (ValidationContext<Subject>) -> [ValidationError]
 
 The context includes
 
+  - The entire `OpenAPI.Document`
+
+  - A value of the type in which this validator specializes.
+
+  - The coding path where the validation is occurring.
+
 ### `predicate`
 
 Returns `true` if this validator should apply to
@@ -264,6 +272,12 @@ let predicate: (ValidationContext<Subject>) -> Bool
 ```
 
 The context includes
+
+  - The entire `OpenAPI.Document`
+
+  - A value of the type in which this validator specializes.
+
+  - The coding path where the validation is occurring.
 
 ## Methods
 

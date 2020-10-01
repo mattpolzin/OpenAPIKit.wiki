@@ -11,21 +11,6 @@ its `content` is inlined instead of referenced.
 
 `Equatable`
 
-## Initializers
-
-### `init(_:resolvingIn:)`
-
-Create a `DereferencedRequest` if all references in the
-request can be found in the given Components Object.
-
-``` swift
-internal init(_ request: OpenAPI.Request, resolvingIn components: OpenAPI.Components) throws
-```
-
-#### Throws
-
-`ReferenceError.cannotLookupRemoteReference` or `ReferenceError.missingOnLookup(name:key:)` depending on whether an unresolvable reference points to another file or just points to a component in the same file that cannot be found in the Components Object.
-
 ## Properties
 
 ### `underlyingRequest`

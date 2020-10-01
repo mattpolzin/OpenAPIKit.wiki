@@ -13,7 +13,7 @@ be referenced from other parts of the spec.
 
 ## Inheritance
 
-[`CodableVendorExtendable`](./CodableVendorExtendable), `Decodable`, `Encodable`, `Equatable`
+`CodableVendorExtendable`, `Decodable`, `Encodable`, `Equatable`
 
 ## Initializers
 
@@ -143,11 +143,11 @@ If you also want to fully dereference the value in question instead
 of just looking it up see the various `dereference` functions
 on this type for more information.
 
-> Important: Looking up an external reference (i.e. one that points to another file) is not currently supported by OpenAPIKit and will therefore always throw an error.
+> 
 
 #### Throws
 
-`ReferenceError.cannotLookupRemoteReference` or `MissingReferenceError.referenceMissingOnLookup(name:)` depending on whether the reference points to another file or just points to a component in the same file that cannot be found in the Components Object.
+`ReferenceError.cannotLookupRemoteReference` or `MissingReferenceError.referenceMissingOnLookup(name:​)` depending on whether the reference points to another file or just points to a component in the same file that cannot be found in the Components Object.
 
 ### `lookup(_:)`
 
@@ -166,11 +166,11 @@ If you also want to fully dereference the value in question instead
 of just looking it up see the various `dereference` functions
 on this type for more information.
 
-> Important: Looking up an external reference (i.e. one that points to another file) is not currently supported by OpenAPIKit and will therefore always throw an error.
+> 
 
 #### Throws
 
-`ReferenceError.cannotLookupRemoteReference` or `MissingReferenceError.referenceMissingOnLookup(name:)` depending on whether the reference points to another file or just points to a component in the same file that cannot be found in the Components Object.
+`ReferenceError.cannotLookupRemoteReference` or `MissingReferenceError.referenceMissingOnLookup(name:​)` depending on whether the reference points to another file or just points to a component in the same file that cannot be found in the Components Object.
 
 ### `reference(named:ofType:)`
 

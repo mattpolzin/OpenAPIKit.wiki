@@ -9,7 +9,7 @@ public protocol ComponentDictionaryLocatable
 
 ## Requirements
 
-## openAPIComponentsKey
+### openAPIComponentsKey
 
 The JSON Reference path of this type.
 
@@ -20,7 +20,7 @@ var openAPIComponentsKey: String
 This can be used to create a JSON path
 like `#/name1/name2/name3`
 
-## openAPIComponentsKeyPath
+### openAPIComponentsKeyPath
 
 ``` swift
 var openAPIComponentsKeyPath: KeyPath<OpenAPI.Components, OpenAPI.ComponentDictionary<Self>>

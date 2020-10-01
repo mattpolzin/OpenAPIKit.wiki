@@ -25,22 +25,6 @@ See `ResolvedDocument` for more information.
 
 `Equatable`
 
-## Initializers
-
-### `init(summary:description:vendorExtensions:path:parameters:servers:endpoints:)`
-
-Create a ResolvedRoute.
-
-``` swift
-internal init(summary: String?, description: String?, vendorExtensions: [String: AnyCodable], path: OpenAPI.Path, parameters: [DereferencedParameter], servers: [OpenAPI.Server], endpoints: [ResolvedEndpoint])
-```
-
-`ResolvedRoute` creation is only publicly
-exposed by methods on `ResolvedDocument`
-and `DereferencedDocument`.
-
-> Important: The endpoints passed in must each be associated with a different HTTP method. Naturally a route can only define one operation for each method.
-
 ## Properties
 
 ### `summary`

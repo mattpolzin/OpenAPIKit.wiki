@@ -126,7 +126,7 @@ The fundamental type of the schema.
 var jsonType: JSONType?
 ```
 
-> Important: "object," "array," "allOf,", "oneOf," "anyOf," "not," "reference," and "undefined" are not considered types and such schemas will return \`nil\` for this property.
+> 
 
 ### `formatString`
 
@@ -369,11 +369,11 @@ this schema object can be found in the Components Object.
 public func dereferenced(in components: OpenAPI.Components) throws -> DereferencedJSONSchema
 ```
 
-> Important: Local dereferencing will \`throw\` if any \`JSONReferences\` point to other files or to locations within the same file other than the Components Object. It will also fail if any components are missing from the Components Object.
+> 
 
 #### Throws
 
-`ReferenceError.cannotLookupRemoteReference` or `ReferenceError.missingOnLookup(name:key:)` depending on whether an unresolvable reference points to another file or just points to a component in the same file that cannot be found in the Components Object.
+`ReferenceError.cannotLookupRemoteReference` or `ReferenceError.missingOnLookup(name:​key:​)` depending on whether an unresolvable reference points to another file or just points to a component in the same file that cannot be found in the Components Object.
 
 ### `dereferenced()`
 
@@ -435,14 +435,6 @@ Returns a version of this `JSONSchema` that has the given discriminator.
 
 ``` swift
 public func with(discriminator: OpenAPI.Discriminator) -> JSONSchema
-```
-
-### `fragmentString(from:)`
-
-Attempts to create a String from a JSON fragment (e.g. Bool, Double, String, etc.)
-
-``` swift
-internal static func fragmentString(from value: Any) -> String?
 ```
 
 ### `boolean(format:required:nullable:permissions:deprecated:title:description:discriminator:externalDocs:allowedValues:example:)`

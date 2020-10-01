@@ -40,7 +40,7 @@ case csv
 
 ### `form`
 
-URL-encoded form data. See also: `multipartForm`.
+URL-encoded form data. See also:​ `multipartForm`.
 
 ``` swift
 case form
@@ -74,7 +74,7 @@ case json
 
 ### `jsonapi`
 
-JSON:API Document
+JSON:​API Document
 
 ``` swift
 case jsonapi
@@ -114,7 +114,7 @@ case mpg
 
 ### `multipartForm`
 
-Multipart form data. See also: `form`.
+Multipart form data. See also:​ `form`.
 
 ``` swift
 case multipartForm
