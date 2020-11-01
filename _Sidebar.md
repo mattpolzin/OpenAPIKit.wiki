@@ -121,6 +121,7 @@
   - [ValidationError](./ValidationError)
   - [ValidationErrorCollection](./ValidationErrorCollection)
   - [Validator](./Validator)
+  - [Validator.CodingKey](./Validator.CodingKey)
 
 </details>
 

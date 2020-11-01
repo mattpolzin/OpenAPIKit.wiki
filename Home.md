@@ -261,6 +261,7 @@
     A validator that works by traversing an `Encodable` object and validating
     any values that match an included validation's type and pass that validation's
     predicate.
+  - [Validator.CodingKey](./Validator_CodingKey)
   - [OpenAPI.XML](./OpenAPI_XML):
     OpenAPI Spec "XML Object"
 

@@ -107,6 +107,23 @@ the OpenAPI documentation beyond just "this property exists."
 
 > 
 
+### `pathParametersAreDefined`
+
+Validate that any `Parameters` in the path of any endpoint are documented.
+In other words, if a path contains variables (i.e. `"{variable}"`) then there are
+corresponding `parameters` entries in the `PathItem` or `Operation` for
+each endpoint.
+
+``` swift
+var pathParametersAreDefined: Validation<OpenAPI.PathItem.Map>
+```
+
+In order to gain easy access to both the path (where the variable placeholders live)
+and the parameter definitions, this validation runs once per document and performs a
+loop over each endpoint in the document.
+
+> 
+
 ### `operationsContainResponses`
 
 Validate the OpenAPI Document's `Operations` all have at least
