@@ -10,6 +10,9 @@ As described by the [JSON pointer specification](https://tools.ietf.org/html/dra
 and following the URI specification for a "fragment" found in
 [RFC 3986](https://tools.ietf.org/html/rfc3986).
 
+This path does *not* start with "\#". It starts with a forward slash. By contrast, an
+`InternalReference` starts with "\#" and is followed by the start of a `Path`.
+
 ## Inheritance
 
 `Equatable`, `ExpressibleByArrayLiteral`, `ExpressibleByStringLiteral`, `Hashable`, `LosslessStringConvertible`, `RawRepresentable`

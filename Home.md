@@ -171,6 +171,9 @@
   - [OpenAPI.Response.StatusCode](./OpenAPI_Response_StatusCode):
     An HTTP Status code or status code range.
   - [OpenAPI.Response.StatusCode.Range](./OpenAPI_Response_StatusCode_Range)
+  - [OpenAPI.RuntimeExpression](./OpenAPI_RuntimeExpression):
+    OpenAPI Spec "Runtime Expression"
+  - [OpenAPI.RuntimeExpression.Source](./OpenAPI_RuntimeExpression_Source)
   - [DereferencedJSONSchema](./DereferencedJSONSchema):
     A `JSONSchema` type that guarantees none of its
     nodes are references.

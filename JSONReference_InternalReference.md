@@ -11,6 +11,8 @@ By contrast, an "external" reference is represented by a `URL` that
 is expected to be resolved to a different file than one containing the
 `JSONReference`.
 
+This reference must start with "\#".
+
 ## Inheritance
 
 `Equatable`, `Hashable`, `LosslessStringConvertible`, `RawRepresentable`

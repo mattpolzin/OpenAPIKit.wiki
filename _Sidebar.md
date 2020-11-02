@@ -102,6 +102,8 @@
   - [OpenAPI.Response](./OpenAPI.Response)
   - [OpenAPI.Response.StatusCode](./OpenAPI.Response.StatusCode)
   - [OpenAPI.Response.StatusCode.Range](./OpenAPI.Response.StatusCode.Range)
+  - [OpenAPI.RuntimeExpression](./OpenAPI.RuntimeExpression)
+  - [OpenAPI.RuntimeExpression.Source](./OpenAPI.RuntimeExpression.Source)
   - [OpenAPI.SecurityScheme](./OpenAPI.SecurityScheme)
   - [OpenAPI.SecurityScheme.Location](./OpenAPI.SecurityScheme.Location)
   - [OpenAPI.SecurityScheme.SecurityType](./OpenAPI.SecurityScheme.SecurityType)
