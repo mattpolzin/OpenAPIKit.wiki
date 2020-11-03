@@ -8,6 +8,25 @@ public enum OpenAPI
 
 ## Nested Type Aliases
 
+### `Callbacks`
+
+A map from runtime expressions to path items to be used as
+callbacks for the API.
+
+``` swift
+public typealias Callbacks = OrderedDictionary<CallbackURL, PathItem>
+```
+
+See [OpenAPI Callback Object](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.3.md#callback-object).
+
+### `CallbacksMap`
+
+A map of named collections of Callback Objects (`OpenAPI.Callbacks`).
+
+``` swift
+public typealias CallbacksMap = OrderedDictionary<String, Either<JSONReference<Callbacks>, Callbacks>>
+```
+
 ### `ComponentDictionary`
 
 ``` swift

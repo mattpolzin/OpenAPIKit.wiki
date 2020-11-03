@@ -17,10 +17,10 @@ be referenced from other parts of the spec.
 
 ## Initializers
 
-### `init(schemas:responses:parameters:examples:requestBodies:headers:securitySchemes:vendorExtensions:)`
+### `init(schemas:responses:parameters:examples:requestBodies:headers:securitySchemes:callbacks:vendorExtensions:)`
 
 ``` swift
-public init(schemas: ComponentDictionary<JSONSchema> = [:], responses: ComponentDictionary<Response> = [:], parameters: ComponentDictionary<Parameter> = [:], examples: ComponentDictionary<Example> = [:], requestBodies: ComponentDictionary<Request> = [:], headers: ComponentDictionary<Header> = [:], securitySchemes: ComponentDictionary<SecurityScheme> = [:], vendorExtensions: [String: AnyCodable] = [:])
+public init(schemas: ComponentDictionary<JSONSchema> = [:], responses: ComponentDictionary<Response> = [:], parameters: ComponentDictionary<Parameter> = [:], examples: ComponentDictionary<Example> = [:], requestBodies: ComponentDictionary<Request> = [:], headers: ComponentDictionary<Header> = [:], securitySchemes: ComponentDictionary<SecurityScheme> = [:], callbacks: ComponentDictionary<Callbacks> = [:], vendorExtensions: [String: AnyCodable] = [:])
 ```
 
 ### `init(from:)`
@@ -71,6 +71,12 @@ var headers: ComponentDictionary<Header>
 
 ``` swift
 var securitySchemes: ComponentDictionary<SecurityScheme>
+```
+
+### `callbacks`
+
+``` swift
+var callbacks: ComponentDictionary<Callbacks>
 ```
 
 ### `vendorExtensions`

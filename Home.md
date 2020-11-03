@@ -2,6 +2,9 @@
 
   - [AnyCodable](./AnyCodable):
     A type-erased `Codable` value.
+  - [OpenAPI.CallbackURL](./OpenAPI_CallbackURL):
+    A URL template where the placeholders are OpenAPI **Runtime Expressions** instead
+    of named variables.
   - [OpenAPI.Components.ReferenceError](./OpenAPI_Components_ReferenceError)
   - [OpenAPI.Components](./OpenAPI_Components):
     OpenAPI Spec "Components Object".

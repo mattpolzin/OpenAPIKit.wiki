@@ -53,6 +53,7 @@
   - [JSONTypeFormat.StringFormat](./JSONTypeFormat.StringFormat)
   - [JSONTypeFormat.StringFormat.Extended](./JSONTypeFormat.StringFormat.Extended)
   - [OpenAPI](./OpenAPI)
+  - [OpenAPI.CallbackURL](./OpenAPI.CallbackURL)
   - [OpenAPI.ComponentKey](./OpenAPI.ComponentKey)
   - [OpenAPI.Components](./OpenAPI.Components)
   - [OpenAPI.Components.ReferenceError](./OpenAPI.Components.ReferenceError)

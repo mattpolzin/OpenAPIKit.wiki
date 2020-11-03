@@ -90,7 +90,7 @@ Get a URL from this templated URL if it is a valid URL already.
 var url: URL?
 ```
 
-Templated URLS with variables in them will not be valid URLs
+Templated URLs with variables in them will not be valid URLs
 and are therefore guaranteed to return `nil`.
 
 ## Methods
