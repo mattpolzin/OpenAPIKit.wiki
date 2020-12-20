@@ -147,6 +147,7 @@
 <details>
 <summary>Global Functions</summary>
 
+  - [all(\_:)](./all\(_:\))
   - [lift(\_:into:)](./lift\(_:into:\))
   - [take(\_:check:)](./take\(_:check:\))
   - [unwrap(\_:into:description:)](./unwrap\(_:into:description:\))
