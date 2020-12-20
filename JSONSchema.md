@@ -240,6 +240,66 @@ Check if this schema is a `.fragment`.
 var isFragment: Bool
 ```
 
+### `isBoolean`
+
+Check if a schema is a `.boolean`.
+
+``` swift
+var isBoolean: Bool
+```
+
+### `isNumber`
+
+Check if a schema is a `.number`.
+
+``` swift
+var isNumber: Bool
+```
+
+This returns `false` if the schema is an
+`.integer` even though Integer schemas
+can be easily transformed into Number schemas.
+
+### `isInteger`
+
+Check if a schema is an `.integer`.
+
+``` swift
+var isInteger: Bool
+```
+
+### `isString`
+
+Check if a schema is a `.string`.
+
+``` swift
+var isString: Bool
+```
+
+### `isObject`
+
+Check if a schema is an `.object`.
+
+``` swift
+var isObject: Bool
+```
+
+### `isArray`
+
+Check if a schema is an `.array`.
+
+``` swift
+var isArray: Bool
+```
+
+### `isReference`
+
+Check if a schema is a `.reference`.
+
+``` swift
+var isReference: Bool
+```
+
 ### `coreContext`
 
 Get the core context most JSONSchemas have.
