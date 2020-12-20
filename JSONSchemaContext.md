@@ -106,6 +106,24 @@ Swift type that will get *encoded as
 something compatible with* `Format.SwiftType`
 into an allowed value.
 
+### defaultValue
+
+The OpenAPI spec calls this "default"
+
+``` swift
+var defaultValue: AnyCodable?
+```
+
+If specified, this value indicates the value the
+property will take on if no value is explicitly given
+by the client.
+NOTE: I would like the default value to have
+the type `Format.SwiftType` but this is not
+tractable because I also want to be able to
+automatically turn any Swift type that will get
+*encoded as something compatible with*
+`Format.SwiftType` into a default.
+
 ### example
 
 Get an example, if specified. If unspecified, returns `nil`.

@@ -175,6 +175,12 @@ var externalDocs: OpenAPI.ExternalDocumentation?
 var allowedValues: [AnyCodable]?
 ```
 
+### `defaultValue`
+
+``` swift
+var defaultValue: AnyCodable?
+```
+
 ### `example`
 
 ``` swift

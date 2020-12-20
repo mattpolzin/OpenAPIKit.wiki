@@ -12,16 +12,16 @@ public struct CoreContext<Format: OpenAPIFormat>: JSONSchemaContext, Equatable
 
 ## Initializers
 
-### `init(format:required:nullable:permissions:deprecated:title:description:discriminator:externalDocs:allowedValues:example:)`
+### `init(format:required:nullable:permissions:deprecated:title:description:discriminator:externalDocs:allowedValues:defaultValue:example:)`
 
 ``` swift
-public init(format: Format = .unspecified, required: Bool = true, nullable: Bool? = nil, permissions: Permissions? = nil, deprecated: Bool? = nil, title: String? = nil, description: String? = nil, discriminator: OpenAPI.Discriminator? = nil, externalDocs: OpenAPI.ExternalDocumentation? = nil, allowedValues: [AnyCodable]? = nil, example: AnyCodable? = nil)
+public init(format: Format = .unspecified, required: Bool = true, nullable: Bool? = nil, permissions: Permissions? = nil, deprecated: Bool? = nil, title: String? = nil, description: String? = nil, discriminator: OpenAPI.Discriminator? = nil, externalDocs: OpenAPI.ExternalDocumentation? = nil, allowedValues: [AnyCodable]? = nil, defaultValue: AnyCodable? = nil, example: AnyCodable? = nil)
 ```
 
-### `init(format:required:nullable:permissions:deprecated:title:description:discriminator:externalDocs:allowedValues:example:)`
+### `init(format:required:nullable:permissions:deprecated:title:description:discriminator:externalDocs:allowedValues:defaultValue:example:)`
 
 ``` swift
-public init(format: Format = .unspecified, required: Bool = true, nullable: Bool? = nil, permissions: Permissions? = nil, deprecated: Bool? = nil, title: String? = nil, description: String? = nil, discriminator: OpenAPI.Discriminator? = nil, externalDocs: OpenAPI.ExternalDocumentation? = nil, allowedValues: [AnyCodable]? = nil, example: String)
+public init(format: Format = .unspecified, required: Bool = true, nullable: Bool? = nil, permissions: Permissions? = nil, deprecated: Bool? = nil, title: String? = nil, description: String? = nil, discriminator: OpenAPI.Discriminator? = nil, externalDocs: OpenAPI.ExternalDocumentation? = nil, allowedValues: [AnyCodable]? = nil, defaultValue: AnyCodable? = nil, example: String)
 ```
 
 ### `init(from:)`
@@ -72,6 +72,12 @@ let discriminator: OpenAPI.Discriminator?
 
 ``` swift
 let allowedValues: [AnyCodable]?
+```
+
+### `defaultValue`
+
+``` swift
+let defaultValue: AnyCodable?
 ```
 
 ### `example`
@@ -154,6 +160,14 @@ Return this context with the given list of possible values
 
 ``` swift
 public func with(allowedValues: [AnyCodable]) -> JSONSchema.CoreContext<Format>
+```
+
+### `with(defaultValue:)`
+
+Return this context with the given default value.
+
+``` swift
+public func with(defaultValue: AnyCodable) -> JSONSchema.CoreContext<Format>
 ```
 
 ### `with(example:)`
