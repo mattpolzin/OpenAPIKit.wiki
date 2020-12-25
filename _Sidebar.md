@@ -119,6 +119,7 @@
   - [ResolvedEndpoint](./ResolvedEndpoint)
   - [ResolvedRoute](./ResolvedRoute)
   - [URLTemplate](./URLTemplate)
+  - [URLTemplate.Component](./URLTemplate.Component)
   - [Validation](./Validation)
   - [ValidationContext](./ValidationContext)
   - [ValidationError](./ValidationError)

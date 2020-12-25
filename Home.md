@@ -252,6 +252,10 @@
     OpenAPI Spec "Tag Object"
   - [URLTemplate](./URLTemplate):
     A URL that may contain variable placeholders.
+  - [URLTemplate.Component](./URLTemplate_Component):
+    URL Template components are either variables that can take on
+    different values depending on the context or they are constant
+    unchanging parts of the URL.
   - [ValidationContext](./ValidationContext):
     The context in which a validation can be applied.
   - [Validation](./Validation):

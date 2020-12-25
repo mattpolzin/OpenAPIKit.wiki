@@ -44,7 +44,21 @@ Create a URLTemplate from the string if possible.
 public init?(rawValue: String)
 ```
 
+A non-throwing version of `init(templateString:)`.
+
+### `init(templateString:)`
+
+Create a URLTemplate from the string if possible.
+
+``` swift
+public init(templateString: String) throws
+```
+
+A throwing version of `init?(rawValue:)`.
+
 ### `init(url:)`
+
+Create a constant (no variables) URLTemplate from the given URL.
 
 ``` swift
 public init(url: URL)
@@ -69,6 +83,21 @@ let rawValue: String
 This is equivalent to the `absoluteString`
 (i.e. the entire URL).
 
+### `components`
+
+The variable and constant components of teh URL.
+
+``` swift
+let components: [Component]
+```
+
+Variables are enclosed in curly braces (`{variable}`)
+and everything between variables is "constant."
+
+In the URL `{scheme}://website.com/{path}`
+there are two variables (`scheme` and `path`) separated
+by the "://website.com/" portion which is a constant.
+
 ### `absoluteString`
 
 The entire URL as a string.
@@ -92,6 +121,14 @@ var url: URL?
 
 Templated URLs with variables in them will not be valid URLs
 and are therefore guaranteed to return `nil`.
+
+### `variables`
+
+Get the names of all variables in the URL Template.
+
+``` swift
+var variables: [String]
+```
 
 ## Methods
 
