@@ -124,6 +124,20 @@ loop over each endpoint in the document.
 
 > 
 
+### `serverVariablesAreDefined`
+
+Validate that all Server Objects define all of the variables found in their URL Templates.
+
+``` swift
+var serverVariablesAreDefined: Validation<OpenAPI.Server>
+```
+
+For example, a server URL Template of `{scheme}://website.com/{path}` would
+fail this validation if either "scheme" or "path" were not found in the Server Object's
+`variables` dictionary.
+
+> 
+
 ### `operationsContainResponses`
 
 Validate the OpenAPI Document's `Operations` all have at least

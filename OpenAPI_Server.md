@@ -22,6 +22,16 @@ Create an OpenAPI Server Object.
 public init(url: URL, description: String? = nil, variables: OrderedDictionary<String, Variable> = [:], vendorExtensions: [String: AnyCodable] = [:])
 ```
 
+### `init(urlTemplate:description:variables:vendorExtensions:)`
+
+Create an OpenAPI Server Object with a URL containing
+variables that can change depending on the context in
+which the API is invoked,
+
+``` swift
+public init(urlTemplate: URLTemplate, description: String? = nil, variables: OrderedDictionary<String, Variable> = [:], vendorExtensions: [String: AnyCodable] = [:])
+```
+
 ### `init(from:)`
 
 ``` swift
