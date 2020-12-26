@@ -16,6 +16,8 @@ See [OpenAPI Server Object](https://github.com/OAI/OpenAPI-Specification/blob/ma
 
 ### `init(url:description:variables:vendorExtensions:)`
 
+Create an OpenAPI Server Object.
+
 ``` swift
 public init(url: URL, description: String? = nil, variables: OrderedDictionary<String, Variable> = [:], vendorExtensions: [String: AnyCodable] = [:])
 ```
@@ -30,6 +32,10 @@ public init(from decoder: Decoder) throws
 
 ### `urlTemplate`
 
+OpenAPI Server URLs can have variable placeholders in them.
+The `urlTemplate` can be asked for a well-formed Foundation
+`URL` if all variables in it have been replaced by constant values.
+
 ``` swift
 let urlTemplate: URLTemplate
 ```
@@ -41,6 +47,9 @@ let description: String?
 ```
 
 ### `variables`
+
+A map from the names of variables found in the `urlTemplate` to
+descriptions, allowed values, and defaults.
 
 ``` swift
 let variables: OrderedDictionary<String, Variable>
