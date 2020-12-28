@@ -134,13 +134,13 @@ var location: Context.Location
 
 ## Methods
 
-### `dereferenced(in:)`
+### `_dereferenced(in:following:)`
 
 Create a `DereferencedParameter` if all references in the
 parameter can be found in the given Components Object.
 
 ``` swift
-public func dereferenced(in components: OpenAPI.Components) throws -> DereferencedParameter
+public func _dereferenced(in components: OpenAPI.Components, following references: Set<AnyHashable>) throws -> DereferencedParameter
 ```
 
 #### Throws

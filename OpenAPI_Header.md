@@ -118,13 +118,13 @@ where the values are anything codable.
 
 ## Methods
 
-### `dereferenced(in:)`
+### `_dereferenced(in:following:)`
 
 Create a `DereferencedHeader` if all references in the
 header can be found in the given Components Object.
 
 ``` swift
-public func dereferenced(in components: OpenAPI.Components) throws -> DereferencedHeader
+public func _dereferenced(in components: OpenAPI.Components, following references: Set<AnyHashable>) throws -> DereferencedHeader
 ```
 
 #### Throws

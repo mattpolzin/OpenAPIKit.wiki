@@ -134,13 +134,13 @@ An array of `Endpoints` with the method (i.e. `.get`) and the operation for the 
 
 ## Methods
 
-### `dereferenced(in:)`
+### `_dereferenced(in:following:)`
 
 Create a `DereferencedPathItem` if all references in the
 path item can be found in the given Components Object.
 
 ``` swift
-public func dereferenced(in components: OpenAPI.Components) throws -> DereferencedPathItem
+public func _dereferenced(in components: OpenAPI.Components, following references: Set<AnyHashable>) throws -> DereferencedPathItem
 ```
 
 #### Throws

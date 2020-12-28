@@ -72,13 +72,13 @@ where the values are anything codable.
 
 ## Methods
 
-### `dereferenced(in:)`
+### `_dereferenced(in:following:)`
 
 Create a `DereferencedRequest` if all references in the
 request can be found in the given Components Object.
 
 ``` swift
-public func dereferenced(in components: OpenAPI.Components) throws -> DereferencedRequest
+public func _dereferenced(in components: OpenAPI.Components, following references: Set<AnyHashable>) throws -> DereferencedRequest
 ```
 
 #### Throws

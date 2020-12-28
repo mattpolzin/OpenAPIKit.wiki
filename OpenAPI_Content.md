@@ -128,13 +128,13 @@ where the values are anything codable.
 public func encode(to encoder: Encoder) throws
 ```
 
-### `dereferenced(in:)`
+### `_dereferenced(in:following:)`
 
 Create a `DereferencedContent` if all references in the
 content can be found in the given Components Object.
 
 ``` swift
-public func dereferenced(in components: OpenAPI.Components) throws -> DereferencedContent
+public func _dereferenced(in components: OpenAPI.Components, following references: Set<AnyHashable>) throws -> DereferencedContent
 ```
 
 #### Throws

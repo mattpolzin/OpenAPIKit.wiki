@@ -6,6 +6,7 @@
     A URL template where the placeholders are OpenAPI **Runtime Expressions** instead
     of named variables.
   - [OpenAPI.Components.ReferenceError](./OpenAPI_Components_ReferenceError)
+  - [OpenAPI.Components.ReferenceCycleError](./OpenAPI_Components_ReferenceCycleError)
   - [OpenAPI.Components](./OpenAPI_Components):
     OpenAPI Spec "Components Object".
   - [OpenAPI.ComponentKey](./OpenAPI_ComponentKey):

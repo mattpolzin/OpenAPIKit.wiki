@@ -212,13 +212,13 @@ An array of `ResponseOutcomes` with the status and the response for the status.
 
 ## Methods
 
-### `dereferenced(in:)`
+### `_dereferenced(in:following:)`
 
 Create a `DereferencedOperation` if all references in the
 operation can be found in the given Components Object.
 
 ``` swift
-public func dereferenced(in components: OpenAPI.Components) throws -> DereferencedOperation
+public func _dereferenced(in components: OpenAPI.Components, following references: Set<AnyHashable>) throws -> DereferencedOperation
 ```
 
 #### Throws

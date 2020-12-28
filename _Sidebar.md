@@ -56,6 +56,7 @@
   - [OpenAPI.CallbackURL](./OpenAPI.CallbackURL)
   - [OpenAPI.ComponentKey](./OpenAPI.ComponentKey)
   - [OpenAPI.Components](./OpenAPI.Components)
+  - [OpenAPI.Components.ReferenceCycleError](./OpenAPI.Components.ReferenceCycleError)
   - [OpenAPI.Components.ReferenceError](./OpenAPI.Components.ReferenceError)
   - [OpenAPI.Content](./OpenAPI.Content)
   - [OpenAPI.Content.Encoding](./OpenAPI.Content.Encoding)
