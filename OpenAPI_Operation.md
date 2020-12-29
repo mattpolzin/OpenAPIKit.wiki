@@ -16,17 +16,25 @@ See [OpenAPI Operation Object](https://github.com/OAI/OpenAPI-Specification/blob
 
 ### `init(tags:summary:description:externalDocs:operationId:parameters:requestBody:responses:callbacks:deprecated:security:servers:vendorExtensions:)`
 
+Create an Operation with a request body specified by an
+`Either<JSONReference<OpenAPI.Request>, OpenAPI.Request>`.
+
 ``` swift
 public init(tags: [String]? = nil, summary: String? = nil, description: String? = nil, externalDocs: OpenAPI.ExternalDocumentation? = nil, operationId: String? = nil, parameters: Parameter.Array = [], requestBody: Either<JSONReference<OpenAPI.Request>, OpenAPI.Request>, responses: OpenAPI.Response.Map, callbacks: OpenAPI.CallbacksMap = [:], deprecated: Bool = false, security: [OpenAPI.SecurityRequirement]? = nil, servers: [OpenAPI.Server]? = nil, vendorExtensions: [String: AnyCodable] = [:])
 ```
 
 ### `init(tags:summary:description:externalDocs:operationId:parameters:requestBody:responses:callbacks:deprecated:security:servers:vendorExtensions:)`
 
+Create an Operation that optionally specifies a request body.
+
 ``` swift
 public init(tags: [String]? = nil, summary: String? = nil, description: String? = nil, externalDocs: OpenAPI.ExternalDocumentation? = nil, operationId: String? = nil, parameters: Parameter.Array = [], requestBody: OpenAPI.Request? = nil, responses: OpenAPI.Response.Map, callbacks: OpenAPI.CallbacksMap = [:], deprecated: Bool = false, security: [OpenAPI.SecurityRequirement]? = nil, servers: [OpenAPI.Server]? = nil, vendorExtensions: [String: AnyCodable] = [:])
 ```
 
 ### `init(tags:summary:description:externalDocs:operationId:parameters:requestBody:responses:callbacks:deprecated:security:servers:vendorExtensions:)`
+
+Create an Operation with a variadic list of tags as the first
+argument.
 
 ``` swift
 public init(tags: String, summary: String? = nil, description: String? = nil, externalDocs: OpenAPI.ExternalDocumentation? = nil, operationId: String? = nil, parameters: Parameter.Array = [], requestBody: OpenAPI.Request? = nil, responses: OpenAPI.Response.Map, callbacks: OpenAPI.CallbacksMap = [:], deprecated: Bool = false, security: [OpenAPI.SecurityRequirement]? = nil, servers: [OpenAPI.Server]? = nil, vendorExtensions: [String: AnyCodable] = [:])
@@ -72,9 +80,19 @@ var operationId: String?
 
 ### `parameters`
 
+Parameters that apply to this endpoint. See the parameters
+on the `PathItem` containing this endpoint as well for a
+complete picture of the parameters this endpoint supports.
+
 ``` swift
 var parameters: Parameter.Array
 ```
+
+A `Parameter.Array` is an array of "either parameter or
+reference to parameter" entries. You can use the `lookup(_:)`
+method on the `OpenAPI.Components` found at
+`document.components` to resolve one of these entries to
+an `OpenAPI.Parameter`.
 
 ### `requestBody`
 
@@ -214,16 +232,16 @@ An array of `ResponseOutcomes` with the status and the response for the status.
 
 ### `_dereferenced(in:following:)`
 
-Create a `DereferencedOperation` if all references in the
-operation can be found in the given Components Object.
+An internal-use method that facilitates reference cycle detection by tracking past references followed
+in the course of dereferencing.
 
 ``` swift
 public func _dereferenced(in components: OpenAPI.Components, following references: Set<AnyHashable>) throws -> DereferencedOperation
 ```
 
-#### Throws
-
-`ReferenceError.cannotLookupRemoteReference` or `ReferenceError.missingOnLookup(name:​key:​)` depending on whether an unresolvable reference points to another file or just points to a component in the same file that cannot be found in the Components Object.
+For all external-use, see `dereferenced(in:)` (provided by the `LocallyDereferenceable` protocol).
+All types that provide a `_dereferenced(in:following:)` implementation have a `dereferenced(in:)`
+implementation for free.
 
 ### `encode(to:)`
 

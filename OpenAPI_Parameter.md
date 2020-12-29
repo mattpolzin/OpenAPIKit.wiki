@@ -22,9 +22,16 @@ An array of parameters that are `Either` `Parameters` or references to parameter
 public typealias Array = [Either<JSONReference<OpenAPI.Parameter>, OpenAPI.Parameter>]
 ```
 
+You can use the `lookup(_:)` or subscript
+methods on the `OpenAPI.Components` found at
+`document.components` to resolve an `Either` to
+an `OpenAPI.Parameter`.
+
 ## Initializers
 
 ### `init(name:context:schemaOrContent:description:deprecated:vendorExtensions:)`
+
+Create a parameter with an `Either<SchemaContext, OpenAPI.Content.Map>`.
 
 ``` swift
 public init(name: String, context: Context, schemaOrContent: Either<SchemaContext, OpenAPI.Content.Map>, description: String? = nil, deprecated: Bool = false, vendorExtensions: [String: AnyCodable] = [:])
@@ -32,11 +39,16 @@ public init(name: String, context: Context, schemaOrContent: Either<SchemaContex
 
 ### `init(name:context:schema:description:deprecated:vendorExtensions:)`
 
+Create a parameter with a `SchemaContext`.
+
 ``` swift
 public init(name: String, context: Context, schema: SchemaContext, description: String? = nil, deprecated: Bool = false, vendorExtensions: [String: AnyCodable] = [:])
 ```
 
 ### `init(name:context:schema:description:deprecated:vendorExtensions:)`
+
+Create a parameter with a `JSONSchema` and the default
+`style` for the given `Context`.
 
 ``` swift
 public init(name: String, context: Context, schema: JSONSchema, description: String? = nil, deprecated: Bool = false, vendorExtensions: [String: AnyCodable] = [:])
@@ -44,11 +56,16 @@ public init(name: String, context: Context, schema: JSONSchema, description: Str
 
 ### `init(name:context:schemaReference:description:deprecated:vendorExtensions:)`
 
+Create a parameter with a reference to a `JSONSchema`
+and the default `style` for the given `Context`.
+
 ``` swift
 public init(name: String, context: Context, schemaReference: JSONReference<JSONSchema>, description: String? = nil, deprecated: Bool = false, vendorExtensions: [String: AnyCodable] = [:])
 ```
 
 ### `init(name:context:content:description:deprecated:vendorExtensions:)`
+
+Create a parameter with a `Content.Map`.
 
 ``` swift
 public init(name: String, context: Context, content: OpenAPI.Content.Map, description: String? = nil, deprecated: Bool = false, vendorExtensions: [String: AnyCodable] = [:])
@@ -88,6 +105,10 @@ OpenAPI Spec "in" property determines the `Context`.
 var context: Context
 ```
 
+This context stores the location (e.g. "query" or "header") of
+the parameter and any additional information relevant to
+parameters in the given location.
+
 ### `description`
 
 ``` swift
@@ -107,6 +128,19 @@ OpenAPI Spec "content" or "schema" properties.
 ``` swift
 var schemaOrContent: Either<SchemaContext, OpenAPI.Content.Map>
 ```
+
+You can access the schema context (if it is in use for
+this parameter) with `schemaOrContent.schemaContextValue`.
+The schema context contains lots of information detailed in the
+OpenAPI specification under the **Parameter Object** section.
+
+You can directly access the underlying `JSONSchema` with
+`schemaOrContent.schemaValue`. If the schema is a reference
+instead of an inline value, `schemaOrContent.schemaReference`
+will get you the reference.
+
+You can access the content map (if it is in use for
+this parameter) with `schemaOrContent.contentValue`.
 
 ### `vendorExtensions`
 
@@ -128,24 +162,29 @@ var required: Bool
 
 ### `location`
 
+The location (e.g. "query") of the parameter.
+
 ``` swift
 var location: Context.Location
 ```
+
+See the `context` property for more details on the
+parameter.
 
 ## Methods
 
 ### `_dereferenced(in:following:)`
 
-Create a `DereferencedParameter` if all references in the
-parameter can be found in the given Components Object.
+An internal-use method that facilitates reference cycle detection by tracking past references followed
+in the course of dereferencing.
 
 ``` swift
 public func _dereferenced(in components: OpenAPI.Components, following references: Set<AnyHashable>) throws -> DereferencedParameter
 ```
 
-#### Throws
-
-`ReferenceError.cannotLookupRemoteReference` or `ReferenceError.missingOnLookup(name:​key:​)` depending on whether an unresolvable reference points to another file or just points to a component in the same file that cannot be found in the Components Object.
+For all external-use, see `dereferenced(in:)` (provided by the `LocallyDereferenceable` protocol).
+All types that provide a `_dereferenced(in:following:)` implementation have a `dereferenced(in:)`
+implementation for free.
 
 ### `encode(to:)`
 

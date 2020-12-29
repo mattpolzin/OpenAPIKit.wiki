@@ -63,7 +63,7 @@ let description: String?
 ### `value`
 
 Represents the OpenAPI `externalValue` as a URL *or*
-the OpenAPI `value` as `AnyCodable`
+the OpenAPI `value` as `AnyCodable`.
 
 ``` swift
 let value: Either<URL, AnyCodable>

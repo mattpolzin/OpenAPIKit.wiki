@@ -435,6 +435,11 @@ this schema object can be found in the Components Object.
 public func _dereferenced(in components: OpenAPI.Components, following references: Set<AnyHashable>) throws -> DereferencedJSONSchema
 ```
 
+`_dereferenced(in:following:)` is meant for internal use
+but this type gets a public-facing `dereferenced(in:)` function
+for free from the `LocallyDereferenceable` protocol. For all
+external uses, call `dereferenced(in:)`.
+
 > 
 
 #### Throws

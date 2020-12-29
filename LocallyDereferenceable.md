@@ -33,4 +33,6 @@ in the course of dereferencing.
 func _dereferenced(in components: OpenAPI.Components, following references: Set<AnyHashable>) throws -> DereferencedSelf
 ```
 
-For all external-use, see `dereferenced(in:)`.
+For all external-use, see `dereferenced(in:)` (provided by the `LocallyDereferenceable` protocol).
+All types that provide a `_dereferenced(in:following:)` implementation have a `dereferenced(in:)`
+implementation for free.

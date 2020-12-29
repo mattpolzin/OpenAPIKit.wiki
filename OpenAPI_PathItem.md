@@ -8,6 +8,16 @@ public struct PathItem: Equatable, CodableVendorExtendable
 
 See [OpenAPI Path Item Object](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.3.md#path-item-object).
 
+In addition to parameters that apply to all endpoints under the current path,
+this type offers access to each possible endpoint operation under properties
+named after the operation.
+
+The `GET` operation, for example, is accessed via the `.get` property. You can
+also use the subscript operator, passing it the `HTTPMethod` you want to access.
+
+You can access an array of equatable `HttpMethod`/`Operation` paris with the
+`endpoints` property.
+
 ## Inheritance
 
 `CodableVendorExtendable`, `Decodable`, `Encodable`, `Equatable`, [`LocallyDereferenceable`](./LocallyDereferenceable)
@@ -56,11 +66,23 @@ var servers: [OpenAPI.Server]?
 
 ### `parameters`
 
+Parameters that apply to all operations at this path. See the parameters
+on each `Operation` for a complete picture of a given endpoint's
+parameters.
+
 ``` swift
 var parameters: Parameter.Array
 ```
 
+A `Parameter.Array` is an array of "either parameter or
+reference to parameter" entries. You can use the `lookup(_:)`
+method on the `OpenAPI.Components` found at
+`document.components` to resolve one of these entries to
+an `OpenAPI.Parameter`.
+
 ### `get`
+
+The `GET` endpoint at this path, if one exists.
 
 ``` swift
 var get: Operation?
@@ -68,11 +90,15 @@ var get: Operation?
 
 ### `put`
 
+The `PUT` endpoint at this path, if one exists.
+
 ``` swift
 var put: Operation?
 ```
 
 ### `post`
+
+The `POST` endpoint at this path, if one exists.
 
 ``` swift
 var post: Operation?
@@ -80,11 +106,15 @@ var post: Operation?
 
 ### `delete`
 
+The `DELETE` endpoint at this path, if one exists.
+
 ``` swift
 var delete: Operation?
 ```
 
 ### `options`
+
+The `OPTIONS` endpoint at this path, if one exists.
 
 ``` swift
 var options: Operation?
@@ -92,17 +122,23 @@ var options: Operation?
 
 ### `head`
 
+The `HEAD` endpoint at this path, if one exists.
+
 ``` swift
 var head: Operation?
 ```
 
 ### `patch`
 
+The `PATCH` endpoint at this path, if one exists.
+
 ``` swift
 var patch: Operation?
 ```
 
 ### `trace`
+
+The `TRACE` endpoint at this path, if one exists.
 
 ``` swift
 var trace: Operation?
@@ -136,16 +172,16 @@ An array of `Endpoints` with the method (i.e. `.get`) and the operation for the 
 
 ### `_dereferenced(in:following:)`
 
-Create a `DereferencedPathItem` if all references in the
-path item can be found in the given Components Object.
+An internal-use method that facilitates reference cycle detection by tracking past references followed
+in the course of dereferencing.
 
 ``` swift
 public func _dereferenced(in components: OpenAPI.Components, following references: Set<AnyHashable>) throws -> DereferencedPathItem
 ```
 
-#### Throws
-
-`ReferenceError.cannotLookupRemoteReference` or `ReferenceError.missingOnLookup(name:​key:​)` depending on whether an unresolvable reference points to another file or just points to a component in the same file that cannot be found in the Components Object.
+For all external-use, see `dereferenced(in:)` (provided by the `LocallyDereferenceable` protocol).
+All types that provide a `_dereferenced(in:following:)` implementation have a `dereferenced(in:)`
+implementation for free.
 
 ### `get(_:)`
 
