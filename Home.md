@@ -354,5 +354,13 @@
     Unwrap the value pointed to by the KeyPath. Fail
     with a `ValidationError` if the value is `nil` or
     pass onto each validation provided otherwise.
+  - [lookup(\_:​thenApply:​)](./lookup\(_:thenApply:\)):
+    Look up the value pointed to by the KeyPath. Fail
+    with a `ValidationError` if the value is not
+    found in the `Components` for the current document.
+  - [unwrapAndLookup(\_:​thenApply:​)](./unwrapAndLookup\(_:thenApply:\)):
+    Unwrap and look up the value pointed to by the KeyPath.
+    Fail with a `ValidationError` if the value is `nil` or
+    not found in the `Components` for the current document.
   - [all(\_:​)](./all\(_:\)):
     Apply all of the given validations to the current context.

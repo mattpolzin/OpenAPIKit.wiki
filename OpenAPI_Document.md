@@ -251,6 +251,16 @@ the document. This property is comprehensive.
 
 ## Methods
 
+### `filteringPaths(with:)`
+
+Create a new OpenAPI Document with
+all paths not passign the given predicate
+removed.
+
+``` swift
+public func filteringPaths(with predicate: (OpenAPI.Path) -> Bool) -> OpenAPI.Document
+```
+
 ### `locallyDereferenced()`
 
 Create a locally-dereferenced OpenAPI

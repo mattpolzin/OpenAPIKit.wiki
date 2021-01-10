@@ -61,11 +61,23 @@ var debugDescription: String
 
 ### `a`
 
+Get the first of the possible values of the `Either` (if it is
+set).
+
 ``` swift
 var a: A?
 ```
 
+This is sometimes known as the `Left` or error case of some
+`Either` types, but `OpenAPIKit` makes regular use of
+this type in situations where neither of the possible values could
+be considered an error. In fact, `OpenAPIKit` sticks to using
+the Swift `Result` type where such semantics are needed.
+
 ### `b`
+
+Get the second of the possible values of the `Either` (if
+it is set).
 
 ``` swift
 var b: B?

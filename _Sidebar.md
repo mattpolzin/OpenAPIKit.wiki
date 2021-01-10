@@ -151,8 +151,10 @@
 
   - [all(\_:)](./all\(_:\))
   - [lift(\_:into:)](./lift\(_:into:\))
+  - [lookup(\_:thenApply:)](./lookup\(_:thenApply:\))
   - [take(\_:check:)](./take\(_:check:\))
   - [unwrap(\_:into:description:)](./unwrap\(_:into:description:\))
+  - [unwrapAndLookup(\_:thenApply:)](./unwrapAndLookup\(_:thenApply:\))
 
 </details>
 
