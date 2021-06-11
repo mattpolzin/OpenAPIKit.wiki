@@ -4,7 +4,7 @@ Validation errors are just a textual reason for validation failure and
 a coding path where the validation error occurred.
 
 ``` swift
-public struct ValidationError: Swift.Error, CustomStringConvertible
+public struct ValidationError: Swift.Error, CustomStringConvertible 
 ```
 
 ## Inheritance
@@ -19,7 +19,7 @@ Create a new `ValidationError` with the given
 reason and location (coding path).
 
 ``` swift
-public init(reason: String, at path: [CodingKey])
+public init(reason: String, at path: [CodingKey]) 
 ```
 
 ## Properties
@@ -29,7 +29,7 @@ public init(reason: String, at path: [CodingKey])
 The reason for the validation failure.
 
 ``` swift
-let reason: String
+public let reason: String
 ```
 
 ### `codingPath`
@@ -37,7 +37,7 @@ let reason: String
 The location where the failure occurred.
 
 ``` swift
-let codingPath: [CodingKey]
+public let codingPath: [CodingKey]
 ```
 
 ### `codingPathString`
@@ -46,11 +46,11 @@ A string representation of the whole coding
 path.
 
 ``` swift
-var codingPathString: String
+public var codingPathString: String 
 ```
 
 ### `description`
 
 ``` swift
-var description: String
+public var description: String 
 ```

@@ -3,7 +3,7 @@
 Collects `ValidationErrors`.
 
 ``` swift
-public struct ValidationErrorCollection: Swift.Error, CustomStringConvertible
+public struct ValidationErrorCollection: Swift.Error, CustomStringConvertible 
 ```
 
 This type is responsible for making it possible to collect validation
@@ -18,11 +18,11 @@ errors and throw one value (this collection) at the end of validation.
 ### `values`
 
 ``` swift
-let values: [ValidationError]
+public let values: [ValidationError]
 ```
 
 ### `description`
 
 ``` swift
-var description: String
+public var description: String 
 ```

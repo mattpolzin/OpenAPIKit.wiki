@@ -1,53 +1,17 @@
-# OpenAPI.Server.Variable
-
-OpenAPI Spec "Server Variable Object"
-
-``` swift
-public struct Variable: Equatable, CodableVendorExtendable
-```
-
-See [OpenAPI Server Variable Object](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.3.md#server-variable-object).
-
-## Inheritance
-
-`CodableVendorExtendable`, `Decodable`, `Encodable`, `Equatable`
+# Extensions on OpenAPI.Server.Variable
 
 ## Initializers
 
-### `init(enum:default:description:vendorExtensions:)`
+### `init(from:)`
 
 ``` swift
-public init(enum: [String] = [], default: String, description: String? = nil, vendorExtensions: [String: AnyCodable] = [:])
+public init(from decoder: Decoder) throws 
 ```
 
-## Properties
+## Methods
 
-### `` `enum` ``
+### `encode(to:)`
 
 ``` swift
-var `enum`: [String]
+public func encode(to encoder: Encoder) throws 
 ```
-
-### `` `default` ``
-
-``` swift
-var `default`: String
-```
-
-### `description`
-
-``` swift
-var description: String?
-```
-
-### `vendorExtensions`
-
-Dictionary of vendor extensions.
-
-``` swift
-var vendorExtensions: [String: AnyCodable]
-```
-
-These should be of the form:
-`[ "x-extensionKey": <anything>]`
-where the values are anything codable.

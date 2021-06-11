@@ -3,7 +3,7 @@
 The context in which a validation can be applied.
 
 ``` swift
-public struct ValidationContext<Subject: Validatable>
+public struct ValidationContext<Subject: Validatable> 
 ```
 
 It may or may not be important for a particular validation
@@ -18,17 +18,17 @@ validation is specialized).
 ### `document`
 
 ``` swift
-let document: OpenAPI.Document
+public let document: OpenAPI.Document
 ```
 
 ### `subject`
 
 ``` swift
-let subject: Subject
+public let subject: Subject
 ```
 
 ### `codingPath`
 
 ``` swift
-let codingPath: [CodingKey]
+public let codingPath: [CodingKey]
 ```

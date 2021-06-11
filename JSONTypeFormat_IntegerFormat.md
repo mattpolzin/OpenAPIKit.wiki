@@ -3,7 +3,7 @@
 The allowed "format" properties for `.integer` schemas.
 
 ``` swift
-public enum IntegerFormat
+public enum IntegerFormat: RawRepresentable, Equatable, OpenAPIFormat 
 ```
 
 ## Inheritance
@@ -23,7 +23,7 @@ public typealias SwiftType = Int
 ### `init(rawValue:)`
 
 ``` swift
-public init(rawValue: String)
+public init(rawValue: String) 
 ```
 
 ## Enumeration Cases
@@ -49,7 +49,7 @@ case int64
 ### `other`
 
 ``` swift
-case other(: String)
+case other(String)
 ```
 
 ## Properties
@@ -57,19 +57,19 @@ case other(: String)
 ### `rawValue`
 
 ``` swift
-var rawValue: String
+public var rawValue: String 
 ```
 
 ### `unspecified`
 
 ``` swift
-var unspecified: IntegerFormat
+public static var unspecified: IntegerFormat 
 ```
 
 ### `jsonType`
 
 ``` swift
-var jsonType: JSONType
+public var jsonType: JSONType 
 ```
 
 ## Methods
@@ -77,5 +77,5 @@ var jsonType: JSONType
 ### `extended(_:)`
 
 ``` swift
-public static func extended(_ format: Extended) -> Self
+public static func extended(_ format: Extended) -> Self 
 ```

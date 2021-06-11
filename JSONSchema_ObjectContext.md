@@ -3,7 +3,7 @@
 The context that only applies to `.object` schemas.
 
 ``` swift
-public struct ObjectContext: Equatable
+public struct ObjectContext: Equatable 
 ```
 
 ## Inheritance
@@ -15,13 +15,18 @@ public struct ObjectContext: Equatable
 ### `init(properties:additionalProperties:maxProperties:minProperties:)`
 
 ``` swift
-public init(properties: [String: JSONSchema], additionalProperties: Either<Bool, JSONSchema>? = nil, maxProperties: Int? = nil, minProperties: Int? = nil)
+public init(
+            properties: [String: JSONSchema],
+            additionalProperties: Either<Bool, JSONSchema>? = nil,
+            maxProperties: Int? = nil,
+            minProperties: Int? = nil
+        ) 
 ```
 
 ### `init(from:)`
 
 ``` swift
-public init(from decoder: Decoder) throws
+public init(from decoder: Decoder) throws 
 ```
 
 ## Properties
@@ -32,13 +37,13 @@ The maximum number of properties the object
 is allowed to have.
 
 ``` swift
-let maxProperties: Int?
+public let maxProperties: Int?
 ```
 
 ### `properties`
 
 ``` swift
-let properties: [String: JSONSchema]
+public let properties: [String: JSONSchema]
 ```
 
 ### `additionalProperties`
@@ -47,7 +52,7 @@ Either a boolean or a schema defining or allowing
 additional properties on this object.
 
 ``` swift
-let additionalProperties: Either<Bool, JSONSchema>?
+public let additionalProperties: Either<Bool, JSONSchema>?
 ```
 
 A value of `false` means that only properties listed
@@ -70,7 +75,7 @@ allows you to omit the property from encoding.
 The properties of this object that are required.
 
 ``` swift
-var requiredProperties: [String]
+public var requiredProperties: [String] 
 ```
 
 > 
@@ -80,7 +85,7 @@ var requiredProperties: [String]
 The properties of this object that are optional.
 
 ``` swift
-var optionalProperties: [String]
+public var optionalProperties: [String] 
 ```
 
 > 
@@ -90,7 +95,7 @@ var optionalProperties: [String]
 The minimum number of properties allowed.
 
 ``` swift
-var minProperties: Int
+public var minProperties: Int 
 ```
 
 This might constradict a value explicitly specified on initialization
@@ -102,5 +107,5 @@ than the explicitly set minimum.
 ### `encode(to:)`
 
 ``` swift
-public func encode(to encoder: Encoder) throws
+public func encode(to encoder: Encoder) throws 
 ```

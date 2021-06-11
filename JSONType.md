@@ -3,7 +3,7 @@
 The raw types supported by JSON Schema.
 
 ``` swift
-public enum JSONType
+public enum JSONType: String, Codable 
 ```
 
 These are the OpenAPI [data types](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.3.md#data-types)
@@ -31,35 +31,35 @@ and additionally the `object` and `array`
 ### `boolean`
 
 ``` swift
-case boolean
+case boolean = "boolean"
 ```
 
 ### `object`
 
 ``` swift
-case object
+case object = "object"
 ```
 
 ### `array`
 
 ``` swift
-case array
+case array = "array"
 ```
 
 ### `number`
 
 ``` swift
-case number
+case number = "number"
 ```
 
 ### `integer`
 
 ``` swift
-case integer
+case integer = "integer"
 ```
 
 ### `string`
 
 ``` swift
-case string
+case string = "string"
 ```

@@ -1,11 +1,83 @@
 # Types
 
+  - [Validator](./Validator):
+    A validator that works by traversing an `Encodable` object and validating
+    any values that match an included validation's type and pass that validation's
+    predicate.
+  - [OpenAPI.Components.ReferenceError](./OpenAPI_Components_ReferenceError)
+  - [OpenAPI.ContentType](./OpenAPI_ContentType)
+  - [OpenAPI.Document.Version](./OpenAPI_Document_Version):
+    The OpenAPI Specification version.
+  - [Either](./Either):
+    Can contain a value of either type `A` or type `B`.
+  - [OpenAPI.Error.Decoding.Document.Context](./OpenAPI_Error_Decoding_Document_Context)
+  - [OpenAPI.Error.Decoding](./OpenAPI_Error_Decoding)
+  - [ErrorCategory](./ErrorCategory)
+  - [ErrorCategory.KeyValue](./ErrorCategory_KeyValue)
+  - [OpenAPI.Error.Decoding.Operation.Context](./OpenAPI_Error_Decoding_Operation_Context)
+  - [OpenAPI.Error.Decoding.Path.Context](./OpenAPI_Error_Decoding_Path_Context)
+  - [OpenAPI.Error.Decoding.Request.Context](./OpenAPI_Error_Decoding_Request_Context)
+  - [OpenAPI.Error.Decoding.Response.Context](./OpenAPI_Error_Decoding_Response_Context)
+  - [OpenAPI.HttpMethod](./OpenAPI_HttpMethod):
+    Represents the HTTP methods supported by the
+    OpenAPI Specification.
+  - [JSONReference](./JSONReference):
+    A reference following the JSON Reference specification.
+  - [JSONReference.InternalReference](./JSONReference_InternalReference):
+    The context for a JSONReference that points to something within
+    the same document as the reference itself.
+  - [OpenAPI](./OpenAPI):
+    The OpenAPI namespace
+  - [OpenAPI.Parameter.Context](./OpenAPI_Parameter_Context):
+    OpenAPI Spec "Parameter Object" location-specific configuration.
+  - [OpenAPI.Parameter.Context.Location](./OpenAPI_Parameter_Context_Location)
+  - [OpenAPI.Parameter.SchemaContext.Style](./OpenAPI_Parameter_SchemaContext_Style)
+  - [OpenAPI.Response.StatusCode](./OpenAPI_Response_StatusCode):
+    An HTTP Status code or status code range.
+  - [OpenAPI.Response.StatusCode.Range](./OpenAPI_Response_StatusCode_Range)
+  - [OpenAPI.RuntimeExpression](./OpenAPI_RuntimeExpression):
+    OpenAPI Spec "Runtime Expression"
+  - [OpenAPI.RuntimeExpression.Source](./OpenAPI_RuntimeExpression_Source)
+  - [DereferencedJSONSchema](./DereferencedJSONSchema):
+    A `JSONSchema` type that guarantees none of its
+    nodes are references.
+  - [JSONSchema](./JSONSchema):
+    OpenAPI "Schema Object"
+  - [JSONSchema.CoreContext.Permissions](./JSONSchema_CoreContext_Permissions)
+  - [JSONType](./JSONType):
+    The raw types supported by JSON Schema.
+  - [JSONTypeFormat](./JSONTypeFormat):
+    The combination of a JSON Schema type and format.
+  - [JSONTypeFormat.AnyFormat](./JSONTypeFormat_AnyFormat):
+    A format used when no type is known or any type is allowed.
+  - [JSONTypeFormat.BooleanFormat](./JSONTypeFormat_BooleanFormat):
+    The allowed "format" properties for `.boolean` schemas.
+  - [JSONTypeFormat.ObjectFormat](./JSONTypeFormat_ObjectFormat):
+    The allowed "format" properties for `.object` schemas.
+  - [JSONTypeFormat.ArrayFormat](./JSONTypeFormat_ArrayFormat):
+    The allowed "format" properties for `.array` schemas.
+  - [JSONTypeFormat.NumberFormat](./JSONTypeFormat_NumberFormat):
+    The allowed "format" properties for `.number` schemas.
+  - [JSONTypeFormat.IntegerFormat](./JSONTypeFormat_IntegerFormat):
+    The allowed "format" properties for `.integer` schemas.
+  - [JSONTypeFormat.StringFormat](./JSONTypeFormat_StringFormat):
+    The allowed "format" properties for `.string` schemas.
+  - [JSONTypeFormat.StringFormat.Extended](./JSONTypeFormat_StringFormat_Extended):
+    Popular non-standard "format" properties for `.string` schemas.
+  - [JSONTypeFormat.IntegerFormat.Extended](./JSONTypeFormat_IntegerFormat_Extended):
+    Popular non-standard "format" properties for `.integer` schemas.
+  - [OpenAPI.SecurityScheme.SecurityType](./OpenAPI_SecurityScheme_SecurityType)
+  - [OpenAPI.SecurityScheme.Location](./OpenAPI_SecurityScheme_Location)
+  - [OpenAPI.SecurityScheme.SecurityType.Name](./OpenAPI_SecurityScheme_SecurityType_Name)
+  - [URLTemplate.Component](./URLTemplate_Component):
+    URL Template components are either variables that can take on
+    different values depending on the context or they are constant
+    unchanging parts of the URL.
   - [AnyCodable](./AnyCodable):
     A type-erased `Codable` value.
   - [OpenAPI.CallbackURL](./OpenAPI_CallbackURL):
     A URL template where the placeholders are OpenAPI **Runtime Expressions** instead
     of named variables.
-  - [OpenAPI.Components.ReferenceError](./OpenAPI_Components_ReferenceError)
   - [OpenAPI.Components.ReferenceCycleError](./OpenAPI_Components_ReferenceCycleError)
   - [OpenAPI.Components](./OpenAPI_Components):
     OpenAPI Spec "Components Object".
@@ -15,7 +87,6 @@
     OpenAPI Spec "Media Type Object"
   - [OpenAPI.Content.Encoding](./OpenAPI_Content_Encoding):
     OpenAPI Spec "Encoding Object"
-  - [OpenAPI.ContentType](./OpenAPI_ContentType)
   - [DereferencedContent](./DereferencedContent):
     An `OpenAPI.Content` type that guarantees
     its `schema`, `encoding`, and `examples` are
@@ -40,8 +111,6 @@
   - [OpenAPI.Document.Route](./OpenAPI_Document_Route):
     A `Route` is the combination of a path (where the route lives)
     and a path item (the definition of the route).
-  - [OpenAPI.Document.Version](./OpenAPI_Document_Version):
-    The OpenAPI Specification version.
   - [OpenAPI.Document.Info](./OpenAPI_Document_Info):
     OpenAPI Spec "Info Object"
   - [OpenAPI.Document.Info.Contact](./OpenAPI_Document_Info_Contact):
@@ -56,29 +125,19 @@
     method on a `DereferencedDocument`.
   - [EitherDecodeNoTypesMatchedError](./EitherDecodeNoTypesMatchedError)
   - [EitherDecodeNoTypesMatchedError.IndividualFailure](./EitherDecodeNoTypesMatchedError_IndividualFailure)
-  - [Either](./Either):
-    Can contain a value of either type `A` or type `B`.
   - [OpenAPI.Error.Decoding.Document](./OpenAPI_Error_Decoding_Document)
-  - [OpenAPI.Error.Decoding.Document.Context](./OpenAPI_Error_Decoding_Document_Context)
   - [InconsistencyError](./InconsistencyError):
     This error type is thrown when a problem *during* encoding or decoding but the
     problem is not inherent to the types or structures but rather specific
     to the OpenAPI specification rules.
-  - [OpenAPI.Error.Decoding](./OpenAPI_Error_Decoding)
-  - [ErrorCategory](./ErrorCategory)
-  - [ErrorCategory.KeyValue](./ErrorCategory_KeyValue)
   - [OpenAPI.Error](./OpenAPI_Error):
     An `OpenAPI.Error` can be constructed from any error thrown while decoding
     an OpenAPI document.  This wrapper provides a superior human-readable error
     and a human readable coding path.
   - [OpenAPI.Error.Decoding.Operation](./OpenAPI_Error_Decoding_Operation)
-  - [OpenAPI.Error.Decoding.Operation.Context](./OpenAPI_Error_Decoding_Operation_Context)
   - [OpenAPI.Error.Decoding.Path](./OpenAPI_Error_Decoding_Path)
-  - [OpenAPI.Error.Decoding.Path.Context](./OpenAPI_Error_Decoding_Path_Context)
   - [OpenAPI.Error.Decoding.Request](./OpenAPI_Error_Decoding_Request)
-  - [OpenAPI.Error.Decoding.Request.Context](./OpenAPI_Error_Decoding_Request_Context)
   - [OpenAPI.Error.Decoding.Response](./OpenAPI_Error_Decoding_Response)
-  - [OpenAPI.Error.Decoding.Response.Context](./OpenAPI_Error_Decoding_Response_Context)
   - [OpenAPI.Example](./OpenAPI_Example):
     OpenAPI Spec "Example Object"
   - [OpenAPI.ExternalDocumentation](./OpenAPI_ExternalDocumentation):
@@ -89,20 +148,10 @@
     referenced.
   - [OpenAPI.Header](./OpenAPI_Header):
     OpenAPI Spec "Header Object"
-  - [OpenAPI.HttpMethod](./OpenAPI_HttpMethod):
-    Represents the HTTP methods supported by the
-    OpenAPI Specification.
-  - [JSONReference](./JSONReference):
-    A reference following the JSON Reference specification.
-  - [JSONReference.InternalReference](./JSONReference_InternalReference):
-    The context for a JSONReference that points to something within
-    the same document as the reference itself.
   - [JSONReference.Path](./JSONReference_Path):
     A JSON Reference path.
   - [JSONReference.PathComponent](./JSONReference_PathComponent):
     A JSON Reference path component, as described by the [JSON pointer specification](https://tools.ietf.org/html/draft-ietf-appsawg-json-pointer-04).
-  - [OpenAPI](./OpenAPI):
-    The OpenAPI namespace
   - [DereferencedOperation](./DereferencedOperation):
     An `OpenAPI.Operation` type that guarantees
     its `parameters`, `requestBody`, `responses`,
@@ -136,12 +185,8 @@
     of referenced.
   - [OpenAPI.Parameter](./OpenAPI_Parameter):
     OpenAPI Spec "Parameter Object"
-  - [OpenAPI.Parameter.Context](./OpenAPI_Parameter_Context):
-    OpenAPI Spec "Parameter Object" location-specific configuration.
-  - [OpenAPI.Parameter.Context.Location](./OpenAPI_Parameter_Context_Location)
   - [OpenAPI.Parameter.SchemaContext](./OpenAPI_Parameter_SchemaContext):
     OpenAPI Spec "Parameter Object" schema and style configuration.
-  - [OpenAPI.Parameter.SchemaContext.Style](./OpenAPI_Parameter_SchemaContext_Style)
   - [DereferencedPathItem](./DereferencedPathItem):
     An `OpenAPI.PathItem` type that guarantees
     its `parameters` and operations are inlined instead of
@@ -172,25 +217,13 @@
     referenced.
   - [OpenAPI.Response](./OpenAPI_Response):
     OpenAPI Spec "Response Object"
-  - [OpenAPI.Response.StatusCode](./OpenAPI_Response_StatusCode):
-    An HTTP Status code or status code range.
-  - [OpenAPI.Response.StatusCode.Range](./OpenAPI_Response_StatusCode_Range)
-  - [OpenAPI.RuntimeExpression](./OpenAPI_RuntimeExpression):
-    OpenAPI Spec "Runtime Expression"
-  - [OpenAPI.RuntimeExpression.Source](./OpenAPI_RuntimeExpression_Source)
-  - [DereferencedJSONSchema](./DereferencedJSONSchema):
-    A `JSONSchema` type that guarantees none of its
-    nodes are references.
   - [DereferencedJSONSchema.ArrayContext](./DereferencedJSONSchema_ArrayContext):
     The context that only applies to `.array` schemas.
   - [DereferencedJSONSchema.ObjectContext](./DereferencedJSONSchema_ObjectContext):
     The context that only applies to `.object` schemas.
   - [JSONSchemaResolutionError](./JSONSchemaResolutionError)
-  - [JSONSchema](./JSONSchema):
-    OpenAPI "Schema Object"
   - [JSONSchema.CoreContext](./JSONSchema_CoreContext):
     The context that applies to all schemas.
-  - [JSONSchema.CoreContext.Permissions](./JSONSchema_CoreContext_Permissions)
   - [JSONSchema.NumericContext](./JSONSchema_NumericContext):
     The context that only applies to `.number` schemas.
   - [JSONSchema.NumericContext.Bound](./JSONSchema_NumericContext_Bound)
@@ -203,28 +236,6 @@
     The context that only applies to `.array` schemas.
   - [JSONSchema.ObjectContext](./JSONSchema_ObjectContext):
     The context that only applies to `.object` schemas.
-  - [JSONType](./JSONType):
-    The raw types supported by JSON Schema.
-  - [JSONTypeFormat](./JSONTypeFormat):
-    The combination of a JSON Schema type and format.
-  - [JSONTypeFormat.AnyFormat](./JSONTypeFormat_AnyFormat):
-    A format used when no type is known or any type is allowed.
-  - [JSONTypeFormat.BooleanFormat](./JSONTypeFormat_BooleanFormat):
-    The allowed "format" properties for `.boolean` schemas.
-  - [JSONTypeFormat.ObjectFormat](./JSONTypeFormat_ObjectFormat):
-    The allowed "format" properties for `.object` schemas.
-  - [JSONTypeFormat.ArrayFormat](./JSONTypeFormat_ArrayFormat):
-    The allowed "format" properties for `.array` schemas.
-  - [JSONTypeFormat.NumberFormat](./JSONTypeFormat_NumberFormat):
-    The allowed "format" properties for `.number` schemas.
-  - [JSONTypeFormat.IntegerFormat](./JSONTypeFormat_IntegerFormat):
-    The allowed "format" properties for `.integer` schemas.
-  - [JSONTypeFormat.StringFormat](./JSONTypeFormat_StringFormat):
-    The allowed "format" properties for `.string` schemas.
-  - [JSONTypeFormat.StringFormat.Extended](./JSONTypeFormat_StringFormat_Extended):
-    Popular non-standard "format" properties for `.string` schemas.
-  - [JSONTypeFormat.IntegerFormat.Extended](./JSONTypeFormat_IntegerFormat_Extended):
-    Popular non-standard "format" properties for `.integer` schemas.
   - [DereferencedSecurityRequirement](./DereferencedSecurityRequirement):
     An `OpenAPI.SecurityRequirement` type that
     contains the actual security schemas it would otherwise
@@ -242,9 +253,6 @@
   - [OpenAPI.OAuthFlows.AuthorizationCode](./OpenAPI_OAuthFlows_AuthorizationCode)
   - [OpenAPI.SecurityScheme](./OpenAPI_SecurityScheme):
     OpenAPI Spec "Security Scheme Object"
-  - [OpenAPI.SecurityScheme.SecurityType](./OpenAPI_SecurityScheme_SecurityType)
-  - [OpenAPI.SecurityScheme.Location](./OpenAPI_SecurityScheme_Location)
-  - [OpenAPI.SecurityScheme.SecurityType.Name](./OpenAPI_SecurityScheme_SecurityType_Name)
   - [OpenAPI.Server](./OpenAPI_Server):
     OpenAPI Spec "Server Object"
   - [OpenAPI.Server.Variable](./OpenAPI_Server_Variable):
@@ -253,10 +261,6 @@
     OpenAPI Spec "Tag Object"
   - [URLTemplate](./URLTemplate):
     A URL that may contain variable placeholders.
-  - [URLTemplate.Component](./URLTemplate_Component):
-    URL Template components are either variables that can take on
-    different values depending on the context or they are constant
-    unchanging parts of the URL.
   - [ValidationContext](./ValidationContext):
     The context in which a validation can be applied.
   - [Validation](./Validation):
@@ -268,10 +272,6 @@
     a coding path where the validation error occurred.
   - [ValidationErrorCollection](./ValidationErrorCollection):
     Collects `ValidationErrors`.
-  - [Validator](./Validator):
-    A validator that works by traversing an `Encodable` object and validating
-    any values that match an included validation's type and pass that validation's
-    predicate.
   - [Validator.CodingKey](./Validator_CodingKey)
   - [OpenAPI.XML](./OpenAPI_XML):
     OpenAPI Spec "XML Object"
@@ -310,57 +310,72 @@
     A Marker protocol that indicates a type can be used
     as the **subject** of a `Validation`.
 
-# Operators
-
-  - [~=(lhs:​rhs:​)](./~=\(lhs:rhs:\))
-  - [&&(lhs:​rhs:​)](./&&\(lhs:rhs:\))
-  - [||(lhs:​rhs:​)](./%7C%7C\(lhs:rhs:\))
-  - [&&(lhs:​rhs:​)](./&&\(lhs:rhs:\))
-  - [||(lhs:​rhs:​)](./%7C%7C\(lhs:rhs:\))
-  - [==(lhs:​rhs:​)](./==\(lhs:rhs:\))
-  - [\!=(lhs:​rhs:​)](./!=\(lhs:rhs:\))
-  - [\>(lhs:​rhs:​)](./%3E\(lhs:rhs:\))
-  - [\>=(lhs:​rhs:​)](./%3E=\(lhs:rhs:\))
-  - [\<(lhs:​rhs:​)](./%3C\(lhs:rhs:\))
-  - [\<=(lhs:​rhs:​)](./%3C=\(lhs:rhs:\))
-  - [==(lhs:​rhs:​)](./==\(lhs:rhs:\))
-  - [\!=(lhs:​rhs:​)](./!=\(lhs:rhs:\))
-  - [\>(lhs:​rhs:​)](./%3E\(lhs:rhs:\))
-  - [\>=(lhs:​rhs:​)](./%3E=\(lhs:rhs:\))
-  - [\<(lhs:​rhs:​)](./%3C\(lhs:rhs:\))
-  - [\<=(lhs:​rhs:​)](./%3C=\(lhs:rhs:\))
-
 # Global Functions
 
-  - [take(\_:​check:​)](./take\(_:check:\)):
+  - [take(\_:​check:​)](./take\(__check_\)):
     Create a validation or predicate function from a KeyPath
     and a function operating on that value.
-  - [take(\_:​check:​)](./take\(_:check:\)):
+  - [take(\_:​check:​)](./take\(__check_\)):
     Create a validation or predicate function from a KeyPath
     and a function operating on that value.
-  - [lift(\_:​into:​)](./lift\(_:into:\)):
+  - [lift(\_:​into:​)](./lift\(__into_\)):
     Lift the value the KeyPath points to into any number of validations
     on that value producing a new validation function that operates on the type of
     the root of the KeyPath and results in all the given validations being run.
-  - [lift(\_:​into:​)](./lift\(_:into:\)):
+  - [lift(\_:​into:​)](./lift\(__into_\)):
     Lift the value the KeyPath points to into any number of validations
     on that value producing a new validation function that operates on the type of
     the root of the KeyPath and results in all the given validations being run.
-  - [unwrap(\_:​into:​description:​)](./unwrap\(_:into:description:\)):
+  - [unwrap(\_:​into:​description:​)](./unwrap\(__into_description_\)):
     Unwrap the value pointed to by the KeyPath. Fail
     with a `ValidationError` if the value is `nil` or
     pass onto each validation provided otherwise.
-  - [unwrap(\_:​into:​description:​)](./unwrap\(_:into:description:\)):
+  - [unwrap(\_:​into:​description:​)](./unwrap\(__into_description_\)):
     Unwrap the value pointed to by the KeyPath. Fail
     with a `ValidationError` if the value is `nil` or
     pass onto each validation provided otherwise.
-  - [lookup(\_:​thenApply:​)](./lookup\(_:thenApply:\)):
+  - [lookup(\_:​thenApply:​)](./lookup\(__thenApply_\)):
     Look up the value pointed to by the KeyPath. Fail
     with a `ValidationError` if the value is not
     found in the `Components` for the current document.
-  - [unwrapAndLookup(\_:​thenApply:​)](./unwrapAndLookup\(_:thenApply:\)):
+  - [unwrapAndLookup(\_:​thenApply:​)](./unwrapAndLookup\(__thenApply_\)):
     Unwrap and look up the value pointed to by the KeyPath.
     Fail with a `ValidationError` if the value is `nil` or
     not found in the `Components` for the current document.
-  - [all(\_:​)](./all\(_:\)):
+  - [all(\_:​)](./all\(__\)):
     Apply all of the given validations to the current context.
+
+# Extensions
+
+  - [Array](./Array)
+  - [Bool](./Bool)
+  - [Dictionary](./Dictionary)
+  - [Double](./Double)
+  - [Float](./Float)
+  - [Int](./Int)
+  - [Int32](./Int32)
+  - [Int64](./Int64)
+  - [OpenAPI.Callbacks](./OpenAPI_Callbacks)
+  - [OpenAPI.Content.Encoding](./OpenAPI_Content_Encoding)
+  - [OpenAPI.Document.Info](./OpenAPI_Document_Info)
+  - [OpenAPI.Document.Info.Contact](./OpenAPI_Document_Info_Contact)
+  - [OpenAPI.Document.Info.License](./OpenAPI_Document_Info_License)
+  - [OpenAPI.Error.Decoding](./OpenAPI_Error_Decoding)
+  - [OpenAPI.Error.Decoding.Document](./OpenAPI_Error_Decoding_Document)
+  - [OpenAPI.Error.Decoding.Operation](./OpenAPI_Error_Decoding_Operation)
+  - [OpenAPI.Error.Decoding.Path](./OpenAPI_Error_Decoding_Path)
+  - [OpenAPI.Error.Decoding.Request](./OpenAPI_Error_Decoding_Request)
+  - [OpenAPI.Error.Decoding.Response](./OpenAPI_Error_Decoding_Response)
+  - [OpenAPI.OAuthFlows.AuthorizationCode](./OpenAPI_OAuthFlows_AuthorizationCode)
+  - [OpenAPI.OAuthFlows.ClientCredentials](./OpenAPI_OAuthFlows_ClientCredentials)
+  - [OpenAPI.OAuthFlows.CommonFields](./OpenAPI_OAuthFlows_CommonFields)
+  - [OpenAPI.OAuthFlows.Implicit](./OpenAPI_OAuthFlows_Implicit)
+  - [OpenAPI.OAuthFlows.Password](./OpenAPI_OAuthFlows_Password)
+  - [OpenAPI.Parameter.Context](./OpenAPI_Parameter_Context)
+  - [OpenAPI.Parameter.SchemaContext](./OpenAPI_Parameter_SchemaContext)
+  - [OpenAPI.Response.StatusCode](./OpenAPI_Response_StatusCode)
+  - [OpenAPI.Server.Variable](./OpenAPI_Server_Variable)
+  - [Optional](./Optional)
+  - [String](./String)
+  - [URL](./URL)
+  - [UUID](./UUID)

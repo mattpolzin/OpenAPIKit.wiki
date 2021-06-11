@@ -1,102 +1,70 @@
-# OpenAPI.Parameter.SchemaContext
-
-OpenAPI Spec "Parameter Object" schema and style configuration.
-
-``` swift
-public struct SchemaContext: Equatable
-```
-
-See [OpenAPI Parameter Object](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.3.md#parameter-object)
-and [OpenAPI Style Values](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.3.md#style-values).
-
-## Inheritance
-
-`Equatable`, [`LocallyDereferenceable`](./LocallyDereferenceable)
+# Extensions on OpenAPI.Parameter.SchemaContext
 
 ## Initializers
 
-### `init(_:style:explode:allowReserved:example:)`
+### `init(from:for:)`
 
 ``` swift
-public init(_ schema: JSONSchema, style: Style, explode: Bool, allowReserved: Bool = false, example: AnyCodable? = nil)
+public init(from decoder: Decoder, for location: OpenAPI.Parameter.Context) throws 
 ```
 
-### `init(_:style:allowReserved:example:)`
+## Methods
+
+### `_dereferenced(in:following:)`
+
+An internal-use method that facilitates reference cycle detection by tracking past references followed
+in the course of dereferencing.
 
 ``` swift
-public init(_ schema: JSONSchema, style: Style, allowReserved: Bool = false, example: AnyCodable? = nil)
+public func _dereferenced(in components: OpenAPI.Components, following references: Set<AnyHashable>) throws -> DereferencedSchemaContext 
 ```
 
-### `init(schemaReference:style:explode:allowReserved:example:)`
+For all external-use, see `dereferenced(in:)` (provided by the `LocallyDereferenceable` protocol).
+All types that provide a `_dereferenced(in:following:)` implementation have a `dereferenced(in:)`
+implementation for free.
+
+### `encode(to:for:)`
 
 ``` swift
-public init(schemaReference: JSONReference<JSONSchema>, style: Style, explode: Bool, allowReserved: Bool = false, example: AnyCodable? = nil)
+public func encode(to encoder: Encoder, for location: OpenAPI.Parameter.Context) throws 
 ```
 
-### `init(schemaReference:style:allowReserved:example:)`
+### `header(_:allowReserved:example:)`
 
 ``` swift
-public init(schemaReference: JSONReference<JSONSchema>, style: Style, allowReserved: Bool = false, example: AnyCodable? = nil)
+public static func header(
+        _ schema: JSONSchema,
+        allowReserved: Bool = false,
+        example: AnyCodable? = nil
+    ) -> Self 
 ```
 
-### `init(_:style:explode:allowReserved:examples:)`
+### `header(schemaReference:allowReserved:example:)`
 
 ``` swift
-public init(_ schema: JSONSchema, style: Style, explode: Bool, allowReserved: Bool = false, examples: OpenAPI.Example.Map?)
+public static func header(
+        schemaReference: JSONReference<JSONSchema>,
+        allowReserved: Bool = false,
+        example: AnyCodable? = nil
+    ) -> Self 
 ```
 
-### `init(_:style:allowReserved:examples:)`
+### `header(_:allowReserved:examples:)`
 
 ``` swift
-public init(_ schema: JSONSchema, style: Style, allowReserved: Bool = false, examples: OpenAPI.Example.Map?)
+public static func header(
+        _ schema: JSONSchema,
+        allowReserved: Bool = false,
+        examples: OpenAPI.Example.Map?
+    ) -> Self 
 ```
 
-### `init(schemaReference:style:explode:allowReserved:examples:)`
+### `header(schemaReference:allowReserved:examples:)`
 
 ``` swift
-public init(schemaReference: JSONReference<JSONSchema>, style: Style, explode: Bool, allowReserved: Bool = false, examples: OpenAPI.Example.Map?)
-```
-
-### `init(schemaReference:style:allowReserved:examples:)`
-
-``` swift
-public init(schemaReference: JSONReference<JSONSchema>, style: Style, allowReserved: Bool = false, examples: OpenAPI.Example.Map?)
-```
-
-## Properties
-
-### `style`
-
-``` swift
-let style: Style
-```
-
-### `explode`
-
-``` swift
-let explode: Bool
-```
-
-### `allowReserved`
-
-``` swift
-let allowReserved: Bool
-```
-
-### `schema`
-
-``` swift
-let schema: Either<JSONReference<JSONSchema>, JSONSchema>
-```
-
-### `example`
-
-``` swift
-let example: AnyCodable?
-```
-
-### `examples`
-
-``` swift
-let examples: OpenAPI.Example.Map?
+public static func header(
+        schemaReference: JSONReference<JSONSchema>,
+        allowReserved: Bool = false,
+        examples: OpenAPI.Example.Map?
+    ) -> Self 
 ```

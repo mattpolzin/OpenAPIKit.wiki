@@ -3,7 +3,7 @@
 A URL that may contain variable placeholders.
 
 ``` swift
-public struct URLTemplate: Hashable, RawRepresentable
+public struct URLTemplate: Hashable, RawRepresentable 
 ```
 
 Variable placeholders are enclosed with curly
@@ -51,7 +51,7 @@ way.
 Create a URLTemplate from the string if possible.
 
 ``` swift
-public init?(rawValue: String)
+public init?(rawValue: String) 
 ```
 
 A non-throwing version of `init(templateString:)`.
@@ -61,7 +61,7 @@ A non-throwing version of `init(templateString:)`.
 Create a URLTemplate from the string if possible.
 
 ``` swift
-public init(templateString: String) throws
+public init(templateString: String) throws 
 ```
 
 A throwing version of `init?(rawValue:)`.
@@ -71,7 +71,7 @@ A throwing version of `init?(rawValue:)`.
 Create a constant (no variables) URLTemplate from the given URL.
 
 ``` swift
-public init(url: URL)
+public init(url: URL) 
 ```
 
 ### `init(reducingComponents:)`
@@ -80,13 +80,13 @@ Construct a URL template from the given components. Neighboring `.constant`
 components in the array will be combined.
 
 ``` swift
-public init(reducingComponents components: [Component])
+public init(reducingComponents components: [Component]) 
 ```
 
 ### `init(from:)`
 
 ``` swift
-public init(from decoder: Decoder) throws
+public init(from decoder: Decoder) throws 
 ```
 
 ## Properties
@@ -96,7 +96,7 @@ public init(from decoder: Decoder) throws
 The string value of the URL.
 
 ``` swift
-let rawValue: String
+public let rawValue: String
 ```
 
 This is equivalent to the `absoluteString`
@@ -107,7 +107,7 @@ This is equivalent to the `absoluteString`
 The variable and constant components of teh URL.
 
 ``` swift
-let components: [Component]
+public let components: [Component]
 ```
 
 Variables are enclosed in curly braces (`{variable}`)
@@ -122,7 +122,7 @@ by the "://website.com/" portion which is a constant.
 The entire URL as a string.
 
 ``` swift
-var absoluteString: String
+public var absoluteString: String 
 ```
 
 This is equivalent to the `absoluteString` provided
@@ -135,7 +135,7 @@ variable placeholders.
 Get a URL from this templated URL if it is a valid URL already.
 
 ``` swift
-var url: URL?
+public var url: URL? 
 ```
 
 Templated URLs with variables in them will not be valid URLs
@@ -146,7 +146,7 @@ and are therefore guaranteed to return `nil`.
 Get the names of all variables in the URL Template.
 
 ``` swift
-var variables: [String]
+public var variables: [String] 
 ```
 
 ## Methods
@@ -157,7 +157,7 @@ For all variables in this template that have keys in the given dictionary,
 replace the variable with the value under the given key.
 
 ``` swift
-public func replacing(_ variableDictionary: [String : String]) -> URLTemplate
+public func replacing(_ variableDictionary: [String : String]) -> URLTemplate 
 ```
 
 This results in a new `URLTemplate` with a constant value in place of all
@@ -210,5 +210,5 @@ and then request the `URLTemplate` `url` property.
 ### `encode(to:)`
 
 ``` swift
-public func encode(to encoder: Encoder) throws
+public func encode(to encoder: Encoder) throws 
 ```

@@ -4,7 +4,7 @@ The pairing of a path and the path item that describes the
 route at that path.
 
 ``` swift
-public struct Route: Equatable
+public struct Route: Equatable 
 ```
 
 ## Inheritance
@@ -16,7 +16,10 @@ public struct Route: Equatable
 ### `init(path:pathItem:)`
 
 ``` swift
-public init(path: OpenAPI.Path, pathItem: DereferencedPathItem)
+public init(
+            path: OpenAPI.Path,
+            pathItem: DereferencedPathItem
+        ) 
 ```
 
 ## Properties
@@ -24,11 +27,11 @@ public init(path: OpenAPI.Path, pathItem: DereferencedPathItem)
 ### `path`
 
 ``` swift
-let path: OpenAPI.Path
+public let path: OpenAPI.Path
 ```
 
 ### `pathItem`
 
 ``` swift
-let pathItem: DereferencedPathItem
+public let pathItem: DereferencedPathItem
 ```

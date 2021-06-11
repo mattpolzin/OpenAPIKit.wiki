@@ -3,7 +3,7 @@
 The context that only applies to `.number` schemas.
 
 ``` swift
-public struct NumericContext: Equatable
+public struct NumericContext: Equatable 
 ```
 
 > 
@@ -17,13 +17,17 @@ public struct NumericContext: Equatable
 ### `init(multipleOf:maximum:minimum:)`
 
 ``` swift
-public init(multipleOf: Double? = nil, maximum: (Double, exclusive: Bool)? = nil, minimum: (Double, exclusive: Bool)? = nil)
+public init(
+            multipleOf: Double? = nil,
+            maximum: (Double, exclusive: Bool)? = nil,
+            minimum: (Double, exclusive: Bool)? = nil
+        ) 
 ```
 
 ### `init(from:)`
 
 ``` swift
-public init(from decoder: Decoder) throws
+public init(from decoder: Decoder) throws 
 ```
 
 ## Properties
@@ -33,19 +37,19 @@ public init(from decoder: Decoder) throws
 A numeric instance is valid only if division by this keyword's value results in an integer. Defaults to nil.
 
 ``` swift
-let multipleOf: Double?
+public let multipleOf: Double?
 ```
 
 ### `maximum`
 
 ``` swift
-let maximum: Bound?
+public let maximum: Bound?
 ```
 
 ### `minimum`
 
 ``` swift
-let minimum: Bound?
+public let minimum: Bound?
 ```
 
 ## Methods
@@ -53,5 +57,5 @@ let minimum: Bound?
 ### `encode(to:)`
 
 ``` swift
-public func encode(to encoder: Encoder) throws
+public func encode(to encoder: Encoder) throws 
 ```

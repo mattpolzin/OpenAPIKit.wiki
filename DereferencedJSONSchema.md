@@ -4,7 +4,8 @@ A `JSONSchema` type that guarantees none of its
 nodes are references.
 
 ``` swift
-@dynamicMemberLookup public enum DereferencedJSONSchema
+@dynamicMemberLookup
+public enum DereferencedJSONSchema: Equatable, JSONSchemaContext 
 ```
 
 ## Inheritance
@@ -42,61 +43,61 @@ public typealias StringContext = JSONSchema.StringContext
 ### `boolean`
 
 ``` swift
-case boolean(: CoreContext<JSONTypeFormat.BooleanFormat>)
+case boolean(CoreContext<JSONTypeFormat.BooleanFormat>)
 ```
 
 ### `number`
 
 ``` swift
-case number(: CoreContext<JSONTypeFormat.NumberFormat>, : NumericContext)
+case number(CoreContext<JSONTypeFormat.NumberFormat>, NumericContext)
 ```
 
 ### `integer`
 
 ``` swift
-case integer(: CoreContext<JSONTypeFormat.IntegerFormat>, : IntegerContext)
+case integer(CoreContext<JSONTypeFormat.IntegerFormat>, IntegerContext)
 ```
 
 ### `string`
 
 ``` swift
-case string(: CoreContext<JSONTypeFormat.StringFormat>, : StringContext)
+case string(CoreContext<JSONTypeFormat.StringFormat>, StringContext)
 ```
 
 ### `object`
 
 ``` swift
-case object(: CoreContext<JSONTypeFormat.ObjectFormat>, : ObjectContext)
+indirect case object(CoreContext<JSONTypeFormat.ObjectFormat>, ObjectContext)
 ```
 
 ### `array`
 
 ``` swift
-case array(: CoreContext<JSONTypeFormat.ArrayFormat>, : ArrayContext)
+indirect case array(CoreContext<JSONTypeFormat.ArrayFormat>, ArrayContext)
 ```
 
 ### `all`
 
 ``` swift
-case all(of: [DereferencedJSONSchema], core: CoreContext<JSONTypeFormat.AnyFormat>)
+indirect case all(of: [DereferencedJSONSchema], core: CoreContext<JSONTypeFormat.AnyFormat>)
 ```
 
 ### `one`
 
 ``` swift
-case one(of: [DereferencedJSONSchema], core: CoreContext<JSONTypeFormat.AnyFormat>)
+indirect case one(of: [DereferencedJSONSchema], core: CoreContext<JSONTypeFormat.AnyFormat>)
 ```
 
 ### `any`
 
 ``` swift
-case any(of: [DereferencedJSONSchema], core: CoreContext<JSONTypeFormat.AnyFormat>)
+indirect case any(of: [DereferencedJSONSchema], core: CoreContext<JSONTypeFormat.AnyFormat>)
 ```
 
 ### `not`
 
 ``` swift
-case not(: DereferencedJSONSchema, core: CoreContext<JSONTypeFormat.AnyFormat>)
+indirect case not(DereferencedJSONSchema, core: CoreContext<JSONTypeFormat.AnyFormat>)
 ```
 
 ### `fragment`
@@ -104,7 +105,7 @@ case not(: DereferencedJSONSchema, core: CoreContext<JSONTypeFormat.AnyFormat>)
 Schemas without a `type`.
 
 ``` swift
-case fragment(: CoreContext<JSONTypeFormat.AnyFormat>)
+case fragment(CoreContext<JSONTypeFormat.AnyFormat>)
 ```
 
 ## Properties
@@ -115,7 +116,7 @@ Get the JSONSchema representation of this
 dereferenced schema.
 
 ``` swift
-var jsonSchema: JSONSchema
+public var jsonSchema: JSONSchema 
 ```
 
 This will not necessarily be the same schema that
@@ -130,79 +131,79 @@ not true.
 ### `formatString`
 
 ``` swift
-var formatString: String?
+public var formatString: String? 
 ```
 
 ### `required`
 
 ``` swift
-var required: Bool
+public var required: Bool 
 ```
 
 ### `nullable`
 
 ``` swift
-var nullable: Bool
+public var nullable: Bool 
 ```
 
 ### `title`
 
 ``` swift
-var title: String?
+public var title: String? 
 ```
 
 ### `description`
 
 ``` swift
-var description: String?
+public var description: String? 
 ```
 
 ### `discriminator`
 
 ``` swift
-var discriminator: OpenAPI.Discriminator?
+public var discriminator: OpenAPI.Discriminator? 
 ```
 
 ### `externalDocs`
 
 ``` swift
-var externalDocs: OpenAPI.ExternalDocumentation?
+public var externalDocs: OpenAPI.ExternalDocumentation? 
 ```
 
 ### `allowedValues`
 
 ``` swift
-var allowedValues: [AnyCodable]?
+public var allowedValues: [AnyCodable]? 
 ```
 
 ### `defaultValue`
 
 ``` swift
-var defaultValue: AnyCodable?
+public var defaultValue: AnyCodable? 
 ```
 
 ### `example`
 
 ``` swift
-var example: AnyCodable?
+public var example: AnyCodable? 
 ```
 
 ### `readOnly`
 
 ``` swift
-var readOnly: Bool
+public var readOnly: Bool 
 ```
 
 ### `writeOnly`
 
 ``` swift
-var writeOnly: Bool
+public var writeOnly: Bool 
 ```
 
 ### `deprecated`
 
 ``` swift
-var deprecated: Bool
+public var deprecated: Bool 
 ```
 
 ### `objectContext`
@@ -211,7 +212,7 @@ Get the context specific to an `object` schema. If not an
 object schema, returns `nil`.
 
 ``` swift
-var objectContext: ObjectContext?
+public var objectContext: ObjectContext? 
 ```
 
 ### `arrayContext`
@@ -220,7 +221,7 @@ Get the context specific to an `array` schema. If not an
 array schema, returns `nil`.
 
 ``` swift
-var arrayContext: ArrayContext?
+public var arrayContext: ArrayContext? 
 ```
 
 ## Methods
@@ -230,7 +231,7 @@ var arrayContext: ArrayContext?
 Get a  simplified `DereferencedJSONSchema`.
 
 ``` swift
-public func simplified() throws -> DereferencedJSONSchema
+public func simplified() throws -> DereferencedJSONSchema 
 ```
 
 A fully simplified JSON Schema is both dereferenced and also

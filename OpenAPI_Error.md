@@ -5,7 +5,7 @@ an OpenAPI document.  This wrapper provides a superior human-readable error
 and a human readable coding path.
 
 ``` swift
-public struct Error: Swift.Error, CustomStringConvertible
+public struct Error: Swift.Error, CustomStringConvertible 
 ```
 
 Example:
@@ -29,7 +29,7 @@ do {
 ### `init(from:)`
 
 ``` swift
-public init(from underlyingError: Swift.Error)
+public init(from underlyingError: Swift.Error) 
 ```
 
 ## Properties
@@ -37,29 +37,29 @@ public init(from underlyingError: Swift.Error)
 ### `localizedDescription`
 
 ``` swift
-let localizedDescription: String
+public let localizedDescription: String
 ```
 
 ### `codingPath`
 
 ``` swift
-let codingPath: [CodingKey]
+public let codingPath: [CodingKey]
 ```
 
 ### `underlyingError`
 
 ``` swift
-let underlyingError: Swift.Error
+public let underlyingError: Swift.Error
 ```
 
 ### `codingPathString`
 
 ``` swift
-var codingPathString: String
+public var codingPathString: String 
 ```
 
 ### `description`
 
 ``` swift
-var description: String
+public var description: String 
 ```

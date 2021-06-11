@@ -1,25 +1,17 @@
-# OpenAPI.OAuthFlows.Implicit
-
-``` swift
-@dynamicMemberLookup public struct Implicit: Equatable
-```
-
-## Inheritance
-
-`Decodable`, `Encodable`, `Equatable`
+# Extensions on OpenAPI.OAuthFlows.Implicit
 
 ## Initializers
 
-### `init(authorizationUrl:refreshUrl:scopes:)`
+### `init(from:)`
 
 ``` swift
-public init(authorizationUrl: URL, refreshUrl: URL? = nil, scopes: OrderedDictionary<Scope, ScopeDescription>)
+public init(from decoder: Decoder) throws 
 ```
 
-## Properties
+## Methods
 
-### `authorizationUrl`
+### `encode(to:)`
 
 ``` swift
-let authorizationUrl: URL
+public func encode(to encoder: Encoder) throws 
 ```

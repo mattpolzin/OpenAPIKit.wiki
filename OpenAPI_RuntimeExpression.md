@@ -3,7 +3,7 @@
 OpenAPI Spec "Runtime Expression"
 
 ``` swift
-public enum RuntimeExpression
+public enum RuntimeExpression: RawRepresentable, Equatable 
 ```
 
 See \[OpenAPI Runtime Expression\[(https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.3.md\#runtime-expressions).
@@ -17,7 +17,7 @@ See \[OpenAPI Runtime Expression\[(https://github.com/OAI/OpenAPI-Specification/
 ### `init?(rawValue:)`
 
 ``` swift
-public init?(rawValue: String)
+public init?(rawValue: String) 
 ```
 
 ## Enumeration Cases
@@ -43,13 +43,13 @@ case statusCode
 ### `request`
 
 ``` swift
-case request(: Source)
+case request(Source)
 ```
 
 ### `response`
 
 ``` swift
-case response(: Source)
+case response(Source)
 ```
 
 ## Properties
@@ -57,5 +57,5 @@ case response(: Source)
 ### `rawValue`
 
 ``` swift
-var rawValue: String
+public var rawValue: String 
 ```

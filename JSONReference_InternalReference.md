@@ -4,7 +4,7 @@ The context for a JSONReference that points to something within
 the same document as the reference itself.
 
 ``` swift
-public enum InternalReference
+public enum InternalReference: LosslessStringConvertible, RawRepresentable, Equatable, Hashable 
 ```
 
 By contrast, an "external" reference is represented by a `URL` that
@@ -22,7 +22,7 @@ This reference must start with "\#".
 ### `init?(_:)`
 
 ``` swift
-public init?(_ description: String)
+public init?(_ description: String) 
 ```
 
 ### `init?(rawValue:)`
@@ -30,7 +30,7 @@ public init?(_ description: String)
 Create a Reference from a path fragment as defined in [RFC 3986](https:​//tools.ietf.org/html/rfc3986).
 
 ``` swift
-public init?(rawValue: String)
+public init?(rawValue: String) 
 ```
 
 > 
@@ -50,7 +50,7 @@ case component(name: String)
 The reference refers to some path outside the Components Object.
 
 ``` swift
-case path(: Path)
+case path(Path)
 ```
 
 ## Properties
@@ -60,7 +60,7 @@ case path(: Path)
 Get the name of the referenced object.
 
 ``` swift
-var name: String?
+public var name: String? 
 ```
 
 > 
@@ -74,7 +74,7 @@ document).
 Synonymous with `rawValue`.
 
 ``` swift
-var description: String
+public var description: String 
 ```
 
 ### `rawValue`
@@ -84,5 +84,5 @@ path fragment specification found in
 [RFC 3986](https:​//tools.ietf.org/html/rfc3986).
 
 ``` swift
-var rawValue: String
+public var rawValue: String 
 ```

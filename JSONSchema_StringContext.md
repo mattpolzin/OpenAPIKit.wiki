@@ -3,7 +3,7 @@
 The context that only applies to `.string` schemas.
 
 ``` swift
-public struct StringContext: Equatable
+public struct StringContext: Equatable 
 ```
 
 ## Inheritance
@@ -15,13 +15,17 @@ public struct StringContext: Equatable
 ### `init(maxLength:minLength:pattern:)`
 
 ``` swift
-public init(maxLength: Int? = nil, minLength: Int? = nil, pattern: String? = nil)
+public init(
+            maxLength: Int? = nil,
+            minLength: Int? = nil,
+            pattern: String? = nil
+        ) 
 ```
 
 ### `init(from:)`
 
 ``` swift
-public init(from decoder: Decoder) throws
+public init(from decoder: Decoder) throws 
 ```
 
 ## Properties
@@ -29,13 +33,13 @@ public init(from decoder: Decoder) throws
 ### `maxLength`
 
 ``` swift
-let maxLength: Int?
+public let maxLength: Int?
 ```
 
 ### `minLength`
 
 ``` swift
-var minLength: Int
+public var minLength: Int 
 ```
 
 ### `pattern`
@@ -43,7 +47,7 @@ var minLength: Int
 Regular expression
 
 ``` swift
-let pattern: String?
+public let pattern: String?
 ```
 
 ## Methods
@@ -51,5 +55,5 @@ let pattern: String?
 ### `encode(to:)`
 
 ``` swift
-public func encode(to encoder: Encoder) throws
+public func encode(to encoder: Encoder) throws 
 ```

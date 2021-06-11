@@ -1,12 +1,32 @@
 # OpenAPIError
 
 ``` swift
-public protocol OpenAPIError: Swift.Error, CustomStringConvertible
+public protocol OpenAPIError: Swift.Error, CustomStringConvertible 
 ```
 
 ## Inheritance
 
 `CustomStringConvertible`, `Swift.Error`
+
+## Default Implementations
+
+### `localizedDescription`
+
+Description of error given in the structure:​
+`subject` `context` `error`:​ `details`
+
+``` swift
+var localizedDescription: String 
+```
+
+A subject, context, and error are all guaranteed.
+The details are only provided in certain contexts.
+
+### `description`
+
+``` swift
+var description: String 
+```
 
 ## Requirements
 
@@ -16,7 +36,7 @@ The subject of the error (i.e. the thing being worked with
 when the error occurred).
 
 ``` swift
-var subjectName: String
+var subjectName: String 
 ```
 
 In the error description "Expected to find `title`
@@ -29,7 +49,7 @@ The context of the error (i.e. where in the document the error
 occurred).
 
 ``` swift
-var contextString: String
+var contextString: String 
 ```
 
 In the error description "Expected to find `title`
@@ -41,7 +61,7 @@ key in Document.info but it is missing." the **context** is
 The category of error that occurred.
 
 ``` swift
-var errorCategory: ErrorCategory
+var errorCategory: ErrorCategory 
 ```
 
 The category can also carry a bit of contextual information that
@@ -56,7 +76,7 @@ key in Document.info but it is missing." the **category** is
 The complete coding path for where the error occurred.
 
 ``` swift
-var codingPath: [CodingKey]
+var codingPath: [CodingKey] 
 ```
 
 This will often overlap with the `contextString` but there is not

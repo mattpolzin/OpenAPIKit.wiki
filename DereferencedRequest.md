@@ -4,7 +4,8 @@ An `OpenAPI.Request` type that guarantees
 its `content` is inlined instead of referenced.
 
 ``` swift
-@dynamicMemberLookup public struct DereferencedRequest: Equatable
+@dynamicMemberLookup
+public struct DereferencedRequest: Equatable 
 ```
 
 ## Inheritance
@@ -18,7 +19,7 @@ its `content` is inlined instead of referenced.
 The original `OpenAPI.Request` prior to being dereferenced.
 
 ``` swift
-let underlyingRequest: OpenAPI.Request
+public let underlyingRequest: OpenAPI.Request
 ```
 
 ### `content`
@@ -26,5 +27,5 @@ let underlyingRequest: OpenAPI.Request
 The dereferenced map of content for this request.
 
 ``` swift
-let content: DereferencedContent.Map
+public let content: DereferencedContent.Map
 ```

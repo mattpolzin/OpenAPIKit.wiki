@@ -4,7 +4,7 @@ An `Endpoint` is the combination of an
 HTTP method and an operation.
 
 ``` swift
-public struct Endpoint: Equatable
+public struct Endpoint: Equatable 
 ```
 
 ## Inheritance
@@ -16,11 +16,11 @@ public struct Endpoint: Equatable
 ### `method`
 
 ``` swift
-let method: OpenAPI.HttpMethod
+public let method: OpenAPI.HttpMethod
 ```
 
 ### `operation`
 
 ``` swift
-let operation: OpenAPI.Operation
+public let operation: OpenAPI.Operation
 ```

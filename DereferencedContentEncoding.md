@@ -5,7 +5,8 @@ guarantees its `headers` are inlined instead
 of referenced
 
 ``` swift
-@dynamicMemberLookup public struct DereferencedContentEncoding: Equatable
+@dynamicMemberLookup
+public struct DereferencedContentEncoding: Equatable 
 ```
 
 ## Inheritance
@@ -17,11 +18,11 @@ of referenced
 ### `underlyingContentEncoding`
 
 ``` swift
-let underlyingContentEncoding: OpenAPI.Content.Encoding
+public let underlyingContentEncoding: OpenAPI.Content.Encoding
 ```
 
 ### `headers`
 
 ``` swift
-let headers: DereferencedHeader.Map?
+public let headers: DereferencedHeader.Map?
 ```

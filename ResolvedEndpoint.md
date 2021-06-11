@@ -6,7 +6,7 @@ to a particular endpoint is collected and exposed in this
 type.
 
 ``` swift
-public struct ResolvedEndpoint: Equatable
+public struct ResolvedEndpoint: Equatable 
 ```
 
 You can access resolved endpoints via the
@@ -33,7 +33,7 @@ The summary for the route that contains this
 endpoint.
 
 ``` swift
-let routeSummary: String?
+public let routeSummary: String?
 ```
 
 ### `routeDescription`
@@ -42,7 +42,7 @@ The description of the route that contains this
 endpoint.
 
 ``` swift
-let routeDescription: String?
+public let routeDescription: String?
 ```
 
 ### `routeVendorExtensions`
@@ -51,7 +51,7 @@ The OpenAPI Specification Extensions available
 on the route that contains this endpoint.
 
 ``` swift
-let routeVendorExtensions: [String: AnyCodable]
+public let routeVendorExtensions: [String: AnyCodable]
 ```
 
 ### `tags`
@@ -59,7 +59,7 @@ let routeVendorExtensions: [String: AnyCodable]
 The tags that are applicable to this endpoint.
 
 ``` swift
-let tags: [String]
+public let tags: [String]
 ```
 
 ### `endpointSummary`
@@ -67,7 +67,7 @@ let tags: [String]
 The summary for the operation this endpoint performs.
 
 ``` swift
-let endpointSummary: String?
+public let endpointSummary: String?
 ```
 
 ### `endpointDescription`
@@ -75,7 +75,7 @@ let endpointSummary: String?
 The description of the operation this endpoint performs.
 
 ``` swift
-let endpointDescription: String?
+public let endpointDescription: String?
 ```
 
 ### `endpointVendorExtensions`
@@ -84,7 +84,7 @@ The OpenAPI Specification Extensions available
 on this endpoint.
 
 ``` swift
-let endpointVendorExtensions: [String: AnyCodable]
+public let endpointVendorExtensions: [String: AnyCodable]
 ```
 
 ### `operationId`
@@ -92,7 +92,7 @@ let endpointVendorExtensions: [String: AnyCodable]
 The unique Id for the operation this endpoint performs.
 
 ``` swift
-let operationId: String?
+public let operationId: String?
 ```
 
 ### `externalDocs`
@@ -100,7 +100,7 @@ let operationId: String?
 Any external documentation for this endpoint.
 
 ``` swift
-let externalDocs: OpenAPI.ExternalDocumentation?
+public let externalDocs: OpenAPI.ExternalDocumentation?
 ```
 
 ### `servers`
@@ -108,7 +108,7 @@ let externalDocs: OpenAPI.ExternalDocumentation?
 Servers applicable to this endpoint.
 
 ``` swift
-let servers: [OpenAPI.Server]
+public let servers: [OpenAPI.Server]
 ```
 
 ### `method`
@@ -116,7 +116,7 @@ let servers: [OpenAPI.Server]
 The HTTP method of this endpoint.
 
 ``` swift
-let method: OpenAPI.HttpMethod
+public let method: OpenAPI.HttpMethod
 ```
 
 e.g. GET, POST, PUT, PATCH, etc.
@@ -126,7 +126,7 @@ e.g. GET, POST, PUT, PATCH, etc.
 The path for this endpoint.
 
 ``` swift
-let path: OpenAPI.Path
+public let path: OpenAPI.Path
 ```
 
 ### `parameters`
@@ -134,7 +134,7 @@ let path: OpenAPI.Path
 The parameters this endpoint accepts.
 
 ``` swift
-let parameters: [DereferencedParameter]
+public let parameters: [DereferencedParameter]
 ```
 
 This array includes both parameters that apply to
@@ -146,7 +146,7 @@ that only apply to this endpoint. It is comprehensive.
 Security requirements for this endpoint.
 
 ``` swift
-let security: [DereferencedSecurityRequirement]
+public let security: [DereferencedSecurityRequirement]
 ```
 
 An empty array means there are no requirements.
@@ -162,7 +162,7 @@ required for each request ot this endpoint.
 The request body (if applicable) for this endpoint.
 
 ``` swift
-let requestBody: DereferencedRequest?
+public let requestBody: DereferencedRequest?
 ```
 
 ### `responses`
@@ -171,7 +171,7 @@ All possible responses, keyed by the status code for each
 response.
 
 ``` swift
-let responses: DereferencedResponse.Map
+public let responses: DereferencedResponse.Map
 ```
 
 ### `deprecated`
@@ -180,7 +180,7 @@ Indicates whether this endpoint should be used anymore
 or not.
 
 ``` swift
-let deprecated: Bool
+public let deprecated: Bool
 ```
 
 ### `requiredParameters`
@@ -188,7 +188,7 @@ let deprecated: Bool
 Get only the `parameters` that are required.
 
 ``` swift
-var requiredParameters: [DereferencedParameter]
+public var requiredParameters: [DereferencedParameter] 
 ```
 
 ### `optionalParameters`
@@ -196,7 +196,7 @@ var requiredParameters: [DereferencedParameter]
 Get only the `parameters` that are optional.
 
 ``` swift
-var optionalParameters: [DereferencedParameter]
+public var optionalParameters: [DereferencedParameter] 
 ```
 
 ### `responseOutcomes`
@@ -204,7 +204,7 @@ var optionalParameters: [DereferencedParameter]
 Get all response outcomes for this endpoint.
 
 ``` swift
-var responseOutcomes: [DereferencedOperation.ResponseOutcome]
+public var responseOutcomes: [DereferencedOperation.ResponseOutcome] 
 ```
 
 #### Returns

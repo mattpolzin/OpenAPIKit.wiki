@@ -5,7 +5,8 @@ its `schema`, `encoding`, and `examples` are
 inlined instead of referenced.
 
 ``` swift
-@dynamicMemberLookup public struct DereferencedContent: Equatable
+@dynamicMemberLookup
+public struct DereferencedContent: Equatable 
 ```
 
 ## Inheritance
@@ -25,29 +26,29 @@ public typealias Map = OrderedDictionary<OpenAPI.ContentType, DereferencedConten
 ### `underlyingContent`
 
 ``` swift
-let underlyingContent: OpenAPI.Content
+public let underlyingContent: OpenAPI.Content
 ```
 
 ### `schema`
 
 ``` swift
-let schema: DereferencedJSONSchema?
+public let schema: DereferencedJSONSchema?
 ```
 
 ### `examples`
 
 ``` swift
-let examples: OrderedDictionary<String, OpenAPI.Example>?
+public let examples: OrderedDictionary<String, OpenAPI.Example>?
 ```
 
 ### `example`
 
 ``` swift
-let example: AnyCodable?
+public let example: AnyCodable?
 ```
 
 ### `encoding`
 
 ``` swift
-let encoding: OrderedDictionary<String, DereferencedContentEncoding>?
+public let encoding: OrderedDictionary<String, DereferencedContentEncoding>?
 ```

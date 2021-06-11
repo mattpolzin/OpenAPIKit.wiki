@@ -1,73 +1,30 @@
-# OpenAPI.Content.Encoding
-
-OpenAPI Spec "Encoding Object"
-
-``` swift
-public struct Encoding: Equatable
-```
-
-See [OpenAPI Encoding Object](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.3.md#encoding-object).
-
-## Inheritance
-
-`Decodable`, `Encodable`, `Equatable`, [`LocallyDereferenceable`](./LocallyDereferenceable)
-
-## Nested Type Aliases
-
-### `Style`
-
-``` swift
-public typealias Style = OpenAPI.Parameter.SchemaContext.Style
-```
+# Extensions on OpenAPI.Content.Encoding
 
 ## Initializers
 
-### `init(contentType:headers:style:allowReserved:)`
+### `init(from:)`
 
 ``` swift
-public init(contentType: OpenAPI.ContentType? = nil, headers: OpenAPI.Header.Map? = nil, style: Style = Self.defaultStyle, allowReserved: Bool = false)
+public init(from decoder: Decoder) throws 
 ```
 
-### `init(contentType:headers:style:explode:allowReserved:)`
+## Methods
+
+### `encode(to:)`
 
 ``` swift
-public init(contentType: OpenAPI.ContentType? = nil, headers: OpenAPI.Header.Map? = nil, style: Style = Self.defaultStyle, explode: Bool, allowReserved: Bool = false)
+public func encode(to encoder: Encoder) throws 
 ```
 
-## Properties
+### `_dereferenced(in:following:)`
 
-### `contentType`
+An internal-use method that facilitates reference cycle detection by tracking past references followed
+in the course of dereferencing.
 
 ``` swift
-let contentType: OpenAPI.ContentType?
+public func _dereferenced(in components: OpenAPI.Components, following references: Set<AnyHashable>) throws -> DereferencedContentEncoding 
 ```
 
-### `headers`
-
-``` swift
-let headers: OpenAPI.Header.Map?
-```
-
-### `style`
-
-``` swift
-let style: Style
-```
-
-### `explode`
-
-``` swift
-let explode: Bool
-```
-
-### `allowReserved`
-
-``` swift
-let allowReserved: Bool
-```
-
-### `defaultStyle`
-
-``` swift
-let defaultStyle: Style
-```
+For all external-use, see `dereferenced(in:)` (provided by the `LocallyDereferenceable` protocol).
+All types that provide a `_dereferenced(in:following:)` implementation have a `dereferenced(in:)`
+implementation for free.

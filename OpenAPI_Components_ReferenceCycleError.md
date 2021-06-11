@@ -1,7 +1,7 @@
 # OpenAPI.Components.ReferenceCycleError
 
 ``` swift
-public struct ReferenceCycleError: Swift.Error, Equatable, CustomStringConvertible
+public struct ReferenceCycleError: Swift.Error, Equatable, CustomStringConvertible 
 ```
 
 ## Inheritance
@@ -13,17 +13,17 @@ public struct ReferenceCycleError: Swift.Error, Equatable, CustomStringConvertib
 ### `ref`
 
 ``` swift
-let ref: String
+public let ref: String
 ```
 
 ### `description`
 
 ``` swift
-var description: String
+public var description: String 
 ```
 
 ### `localizedDescription`
 
 ``` swift
-var localizedDescription: String
+public var localizedDescription: String 
 ```

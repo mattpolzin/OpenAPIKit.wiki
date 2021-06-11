@@ -3,7 +3,7 @@
 The OpenAPI Specification version.
 
 ``` swift
-public enum Version
+public enum Version: String, Codable 
 ```
 
 OpenAPIKit only explicitly supports versions that can be found in
@@ -19,23 +19,23 @@ OpenAPIKit to a certain extent.
 ### `v3_0_0`
 
 ``` swift
-case v3_0_0
+case v3_0_0 = "3.0.0"
 ```
 
 ### `v3_0_1`
 
 ``` swift
-case v3_0_1
+case v3_0_1 = "3.0.1"
 ```
 
 ### `v3_0_2`
 
 ``` swift
-case v3_0_2
+case v3_0_2 = "3.0.2"
 ```
 
 ### `v3_0_3`
 
 ``` swift
-case v3_0_3
+case v3_0_3 = "3.0.3"
 ```

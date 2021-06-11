@@ -3,7 +3,7 @@
 A JSON Reference path component, as described by the [JSON pointer specification](https:​//tools.ietf.org/html/draft-ietf-appsawg-json-pointer-04).
 
 ``` swift
-public struct PathComponent: CodingKey, LosslessStringConvertible, RawRepresentable, ExpressibleByStringLiteral, Equatable, Hashable
+public struct PathComponent: CodingKey, LosslessStringConvertible, RawRepresentable, ExpressibleByStringLiteral, Equatable, Hashable 
 ```
 
 > 
@@ -17,25 +17,25 @@ public struct PathComponent: CodingKey, LosslessStringConvertible, RawRepresenta
 ### `init(stringLiteral:)`
 
 ``` swift
-public init(stringLiteral value: String)
+public init(stringLiteral value: String) 
 ```
 
 ### `init(_:)`
 
 ``` swift
-public init(_ description: String)
+public init(_ description: String) 
 ```
 
 ### `init(rawValue:)`
 
 ``` swift
-public init(rawValue: String)
+public init(rawValue: String) 
 ```
 
 ### `init(stringValue:)`
 
 ``` swift
-public init(stringValue: String)
+public init(stringValue: String) 
 ```
 
 ### `init(intValue:)`
@@ -44,7 +44,7 @@ Creates a PathComponent that represents the
 index in a JSON Array.
 
 ``` swift
-public init(intValue: Int)
+public init(intValue: Int) 
 ```
 
 ## Properties
@@ -52,7 +52,7 @@ public init(intValue: Int)
 ### `rawValue`
 
 ``` swift
-var rawValue: String
+public var rawValue: String 
 ```
 
 ### `stringValue`
@@ -62,7 +62,7 @@ not the proper string encoding of the path component per the
 specification. Use the `rawValue` for a proper spec encoding.
 
 ``` swift
-var stringValue: String
+public var stringValue: String 
 ```
 
 ### `description`
@@ -72,13 +72,13 @@ not the proper string encoding of the path component per the
 specification. Use the `rawValue` for a proper spec encoding.
 
 ``` swift
-var description: String
+public var description: String 
 ```
 
 ### `intValue`
 
 ``` swift
-var intValue: Int?
+public var intValue: Int? 
 ```
 
 ## Methods
@@ -86,11 +86,11 @@ var intValue: Int?
 ### `property(named:)`
 
 ``` swift
-public static func property(named name: String) -> Self
+public static func property(named name: String) -> Self 
 ```
 
 ### `index(_:)`
 
 ``` swift
-public static func index(_ index: Int) -> Self
+public static func index(_ index: Int) -> Self 
 ```

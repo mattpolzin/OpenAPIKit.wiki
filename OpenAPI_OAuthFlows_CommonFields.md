@@ -1,23 +1,17 @@
-# OpenAPI.OAuthFlows.CommonFields
+# Extensions on OpenAPI.OAuthFlows.CommonFields
+
+## Initializers
+
+### `init(from:)`
 
 ``` swift
-public struct CommonFields: Equatable
+public init(from decoder: Decoder) throws 
 ```
 
-## Inheritance
+## Methods
 
-`Decodable`, `Encodable`, `Equatable`
-
-## Properties
-
-### `refreshUrl`
+### `encode(to:)`
 
 ``` swift
-let refreshUrl: URL?
-```
-
-### `scopes`
-
-``` swift
-let scopes: OrderedDictionary<Scope, ScopeDescription>
+public func encode(to encoder: Encoder) throws 
 ```

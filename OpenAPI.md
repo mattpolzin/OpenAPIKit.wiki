@@ -3,7 +3,7 @@
 The OpenAPI namespace
 
 ``` swift
-public enum OpenAPI
+public enum OpenAPI 
 ```
 
 ## Nested Type Aliases

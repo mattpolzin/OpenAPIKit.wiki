@@ -5,7 +5,8 @@ its `parameters` and operations are inlined instead of
 referenced.
 
 ``` swift
-@dynamicMemberLookup public struct DereferencedPathItem: Equatable
+@dynamicMemberLookup
+public struct DereferencedPathItem: Equatable 
 ```
 
 ## Inheritance
@@ -27,7 +28,7 @@ public typealias Map = OrderedDictionary<OpenAPI.Path, DereferencedPathItem>
 The original `OpenAPI.PathItem` prior to being dereferenced.
 
 ``` swift
-let underlyingPathItem: OpenAPI.PathItem
+public let underlyingPathItem: OpenAPI.PathItem
 ```
 
 ### `parameters`
@@ -35,7 +36,7 @@ let underlyingPathItem: OpenAPI.PathItem
 The dereferenced list of parameters.
 
 ``` swift
-let parameters: [DereferencedParameter]
+public let parameters: [DereferencedParameter]
 ```
 
 ### `get`
@@ -43,7 +44,7 @@ let parameters: [DereferencedParameter]
 The dereferenced GET operation, if defined.
 
 ``` swift
-let get: DereferencedOperation?
+public let get: DereferencedOperation?
 ```
 
 ### `put`
@@ -51,7 +52,7 @@ let get: DereferencedOperation?
 The dereferenced PUT operation, if defined.
 
 ``` swift
-let put: DereferencedOperation?
+public let put: DereferencedOperation?
 ```
 
 ### `post`
@@ -59,7 +60,7 @@ let put: DereferencedOperation?
 The dereferenced POST operation, if defined.
 
 ``` swift
-let post: DereferencedOperation?
+public let post: DereferencedOperation?
 ```
 
 ### `delete`
@@ -67,7 +68,7 @@ let post: DereferencedOperation?
 The dereferenced DELETE operation, if defined.
 
 ``` swift
-let delete: DereferencedOperation?
+public let delete: DereferencedOperation?
 ```
 
 ### `options`
@@ -75,7 +76,7 @@ let delete: DereferencedOperation?
 The dereferenced OPTIONS operation, if defined.
 
 ``` swift
-let options: DereferencedOperation?
+public let options: DereferencedOperation?
 ```
 
 ### `head`
@@ -83,7 +84,7 @@ let options: DereferencedOperation?
 The dereferenced HEAD operation, if defined.
 
 ``` swift
-let head: DereferencedOperation?
+public let head: DereferencedOperation?
 ```
 
 ### `patch`
@@ -91,7 +92,7 @@ let head: DereferencedOperation?
 The dereferenced PATCH operation, if defined.
 
 ``` swift
-let patch: DereferencedOperation?
+public let patch: DereferencedOperation?
 ```
 
 ### `trace`
@@ -99,7 +100,7 @@ let patch: DereferencedOperation?
 The dereferenced TRACE operation, if defined.
 
 ``` swift
-let trace: DereferencedOperation?
+public let trace: DereferencedOperation?
 ```
 
 ### `endpoints`
@@ -107,7 +108,7 @@ let trace: DereferencedOperation?
 Get all endpoints defined at this path.
 
 ``` swift
-var endpoints: [Endpoint]
+public var endpoints: [Endpoint] 
 ```
 
 #### Returns
@@ -121,5 +122,5 @@ An array of `Endpoints` with the method (i.e. `.get`) and the operation for the 
 Retrieve the operation for the given verb, if one is set for this path.
 
 ``` swift
-public func `for`(_ verb: OpenAPI.HttpMethod) -> DereferencedOperation?
+public func `for`(_ verb: OpenAPI.HttpMethod) -> DereferencedOperation? 
 ```

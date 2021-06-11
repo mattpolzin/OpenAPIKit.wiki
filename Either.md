@@ -3,7 +3,7 @@
 Can contain a value of either type `A` or type `B`.
 
 ``` swift
-public enum Either<A, B>
+public enum Either<A, B> 
 ```
 
 If it contains a value of type `A`, then the value can
@@ -22,13 +22,13 @@ property.
 ### `init(_:)`
 
 ``` swift
-public init(_ a: A)
+public init(_ a: A) 
 ```
 
 ### `init(_:)`
 
 ``` swift
-public init(_ b: B)
+public init(_ b: B) 
 ```
 
 ## Enumeration Cases
@@ -36,13 +36,13 @@ public init(_ b: B)
 ### `a`
 
 ``` swift
-case a(: A)
+case a(A)
 ```
 
 ### `b`
 
 ``` swift
-case b(: B)
+case b(B)
 ```
 
 ## Properties
@@ -50,13 +50,13 @@ case b(: B)
 ### `description`
 
 ``` swift
-var description: String
+public var description: String 
 ```
 
 ### `debugDescription`
 
 ``` swift
-var debugDescription: String
+public var debugDescription: String 
 ```
 
 ### `a`
@@ -65,7 +65,7 @@ Get the first of the possible values of the `Either` (if it is
 set).
 
 ``` swift
-var a: A?
+public var a: A? 
 ```
 
 This is sometimes known as the `Left` or error case of some
@@ -80,11 +80,11 @@ Get the second of the possible values of the `Either` (if
 it is set).
 
 ``` swift
-var b: B?
+public var b: B? 
 ```
 
 ### `value`
 
 ``` swift
-var value: Any
+public var value: Any 
 ```

@@ -7,7 +7,8 @@ by calling the `locallyDereferenced()` method
 on an `OpenAPI.Document`.
 
 ``` swift
-@dynamicMemberLookup public struct DereferencedDocument: Equatable
+@dynamicMemberLookup
+public struct DereferencedDocument: Equatable 
 ```
 
 ## Inheritance
@@ -22,7 +23,7 @@ The original OpenAPI document prior to being
 dereferenced.
 
 ``` swift
-let underlyingDocument: OpenAPI.Document
+public let underlyingDocument: OpenAPI.Document
 ```
 
 ### `paths`
@@ -31,7 +32,7 @@ This property maps the path of each route (`OpenAPI.Path`) to the
 documentation for that route (`DereferencedPathItem`).
 
 ``` swift
-let paths: DereferencedPathItem.Map
+public let paths: DereferencedPathItem.Map
 ```
 
 ### `security`
@@ -39,7 +40,7 @@ let paths: DereferencedPathItem.Map
 A declaration of which security mechanisms can be used across the API.
 
 ``` swift
-let security: [DereferencedSecurityRequirement]
+public let security: [DereferencedSecurityRequirement]
 ```
 
 The list of values includes alternative security requirement objects that can
@@ -56,7 +57,7 @@ the pairing of a path and the path item that describes the
 route at that path.
 
 ``` swift
-var routes: [Route]
+public var routes: [Route] 
 ```
 
 ## Methods
@@ -66,7 +67,7 @@ var routes: [Route]
 Resolve the document's routes and endpoints.
 
 ``` swift
-public func resolved() -> ResolvedDocument
+public func resolved() -> ResolvedDocument 
 ```
 
 OpenAPI allows routes and endpoints to take on things like
@@ -92,7 +93,7 @@ both the path and query parameters in its `parameters` array.
 Return all resolved endpoints for the whole document.
 
 ``` swift
-public func resolvedEndpoints() -> [ResolvedEndpoint]
+public func resolvedEndpoints() -> [ResolvedEndpoint] 
 ```
 
 If you are working with resolved endpoints and routes
@@ -105,7 +106,7 @@ Returns all resolved endpoints for the whole document
 grouped by the paths for the routes containing them.
 
 ``` swift
-public func resolvedEndpointsByPath() -> OrderedDictionary<OpenAPI.Path, [ResolvedEndpoint]>
+public func resolvedEndpointsByPath() -> OrderedDictionary<OpenAPI.Path, [ResolvedEndpoint]> 
 ```
 
 If you are working with resolved endpoints and routes
@@ -117,7 +118,7 @@ interface.
 Return all resolved routes for the whole document.
 
 ``` swift
-public func resolvedRoutes() -> [ResolvedRoute]
+public func resolvedRoutes() -> [ResolvedRoute] 
 ```
 
 If you are working with resolved endpoints and routes
@@ -130,7 +131,7 @@ Returns all resolved routes for the whole document
 keyed by the paths each route is found at.
 
 ``` swift
-public func resolvedRoutesByPath() -> OrderedDictionary<OpenAPI.Path, ResolvedRoute>
+public func resolvedRoutesByPath() -> OrderedDictionary<OpenAPI.Path, ResolvedRoute> 
 ```
 
 If you are working with resolved endpoints and routes

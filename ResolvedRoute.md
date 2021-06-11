@@ -6,7 +6,7 @@ to a particular route is collected and exposed in this
 type.
 
 ``` swift
-public struct ResolvedRoute: Equatable
+public struct ResolvedRoute: Equatable 
 ```
 
 You can access resolved routes via the
@@ -32,7 +32,7 @@ See `ResolvedDocument` for more information.
 The summary of this route.
 
 ``` swift
-let summary: String?
+public let summary: String?
 ```
 
 ### `description`
@@ -40,7 +40,7 @@ let summary: String?
 The description of this route.
 
 ``` swift
-let description: String?
+public let description: String?
 ```
 
 ### `vendorExtensions`
@@ -49,7 +49,7 @@ The OpenAPI Specification Extensions available
 on this route.
 
 ``` swift
-let vendorExtensions: [String :AnyCodable]
+public let vendorExtensions: [String :AnyCodable]
 ```
 
 ### `path`
@@ -57,7 +57,7 @@ let vendorExtensions: [String :AnyCodable]
 The path at which this route is exposed.
 
 ``` swift
-let path: OpenAPI.Path
+public let path: OpenAPI.Path
 ```
 
 ### `parameters`
@@ -68,7 +68,7 @@ parameters that apply to some but not all
 endpoints.
 
 ``` swift
-let parameters: [DereferencedParameter]
+public let parameters: [DereferencedParameter]
 ```
 
 For a comprehensive array of parameters
@@ -84,7 +84,7 @@ relevant to the given endpoint.
 The list of servers that support this route.
 
 ``` swift
-let servers: [OpenAPI.Server]
+public let servers: [OpenAPI.Server]
 ```
 
 ### `get`
@@ -92,7 +92,7 @@ let servers: [OpenAPI.Server]
 The HTTP `GET` endpoint at this route.
 
 ``` swift
-let get: ResolvedEndpoint?
+public let get: ResolvedEndpoint?
 ```
 
 ### `put`
@@ -100,7 +100,7 @@ let get: ResolvedEndpoint?
 The HTTP `PUT` endpoint at this route.
 
 ``` swift
-let put: ResolvedEndpoint?
+public let put: ResolvedEndpoint?
 ```
 
 ### `post`
@@ -108,7 +108,7 @@ let put: ResolvedEndpoint?
 The HTTP `POST` endpoint at this route.
 
 ``` swift
-let post: ResolvedEndpoint?
+public let post: ResolvedEndpoint?
 ```
 
 ### `delete`
@@ -116,7 +116,7 @@ let post: ResolvedEndpoint?
 The HTTP `DELETE` endpoint at this route.
 
 ``` swift
-let delete: ResolvedEndpoint?
+public let delete: ResolvedEndpoint?
 ```
 
 ### `options`
@@ -124,7 +124,7 @@ let delete: ResolvedEndpoint?
 The HTTP `OPTIONS` endpoint at this route.
 
 ``` swift
-let options: ResolvedEndpoint?
+public let options: ResolvedEndpoint?
 ```
 
 ### `head`
@@ -132,7 +132,7 @@ let options: ResolvedEndpoint?
 The HTTP `HEAD` endpoint at this route.
 
 ``` swift
-let head: ResolvedEndpoint?
+public let head: ResolvedEndpoint?
 ```
 
 ### `patch`
@@ -140,7 +140,7 @@ let head: ResolvedEndpoint?
 The HTTP `PATCH` endpoint at this route.
 
 ``` swift
-let patch: ResolvedEndpoint?
+public let patch: ResolvedEndpoint?
 ```
 
 ### `trace`
@@ -148,7 +148,7 @@ let patch: ResolvedEndpoint?
 The HTTP `TRACE` endpoint at this route.
 
 ``` swift
-let trace: ResolvedEndpoint?
+public let trace: ResolvedEndpoint?
 ```
 
 ### `endpoints`
@@ -156,7 +156,7 @@ let trace: ResolvedEndpoint?
 An array of all endpoints at this route.
 
 ``` swift
-var endpoints: [ResolvedEndpoint]
+public var endpoints: [ResolvedEndpoint] 
 ```
 
 ## Methods
@@ -166,5 +166,5 @@ var endpoints: [ResolvedEndpoint]
 Retrieve the endpoint for the given method, if one exists for this route.
 
 ``` swift
-public func `for`(_ verb: OpenAPI.HttpMethod) -> ResolvedEndpoint?
+public func `for`(_ verb: OpenAPI.HttpMethod) -> ResolvedEndpoint? 
 ```

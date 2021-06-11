@@ -1,7 +1,7 @@
 # OpenAPI.SecurityScheme.SecurityType.Name
 
 ``` swift
-public enum Name
+public enum Name: String, Codable 
 ```
 
 ## Inheritance

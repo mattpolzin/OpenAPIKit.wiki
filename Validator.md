@@ -5,7 +5,7 @@ any values that match an included validation's type and pass that validation's
 predicate.
 
 ``` swift
-public final class Validator
+public final class Validator 
 ```
 
 The default Validator will perform a set of default validations
@@ -124,7 +124,7 @@ validations except the ones you add, use
 `Validator.blank`.
 
 ``` swift
-public convenience init()
+public convenience init() 
 ```
 
 The default validations are
@@ -150,7 +150,7 @@ A validator with no validation rules at all (not
 even the defaults).
 
 ``` swift
-var blank: Validator
+public static var blank: Validator 
 ```
 
 ## Methods
@@ -160,7 +160,7 @@ var blank: Validator
 Add a validation to be performed.
 
 ``` swift
-public func validating<T: Encodable>(_ validation: Validation<T>) -> Self
+public func validating<T: Encodable>(_ validation: Validation<T>) -> Self 
 ```
 
 ### `validating(_:)`
@@ -168,7 +168,9 @@ public func validating<T: Encodable>(_ validation: Validation<T>) -> Self
 Add a validation to be performed.
 
 ``` swift
-public func validating<T: Encodable>(_ validate: @escaping (ValidationContext<T>) -> [ValidationError]) -> Self
+public func validating<T: Encodable>(
+        _ validate: @escaping (ValidationContext<T>) -> [ValidationError]
+    ) -> Self 
 ```
 
 #### Parameters
@@ -180,7 +182,10 @@ public func validating<T: Encodable>(_ validate: @escaping (ValidationContext<T>
 Add a validation to be performed.
 
 ``` swift
-public func validating<T: Encodable>(_ validate: @escaping (ValidationContext<T>) -> [ValidationError], when predicate: @escaping (ValidationContext<T>) -> Bool) -> Self
+public func validating<T: Encodable>(
+        _ validate: @escaping (ValidationContext<T>) -> [ValidationError],
+        when predicate: @escaping (ValidationContext<T>) -> Bool
+    ) -> Self 
 ```
 
 #### Parameters
@@ -194,7 +199,10 @@ Given the description of the correct & valid state being asserted,
 create a validation function and add it to the `Validator`.
 
 ``` swift
-public func validating<T: Encodable>(_ description: String, check validate: @escaping (ValidationContext<T>) -> Bool) -> Self
+public func validating<T: Encodable>(
+        _ description: String,
+        check validate: @escaping (ValidationContext<T>) -> Bool
+    ) -> Self 
 ```
 
 #### Parameters
@@ -208,7 +216,11 @@ Given the description of the correct & valid state being asserted,
 create a validation function and add it to the `Validator`.
 
 ``` swift
-public func validating<T: Encodable>(_ description: String, check validate: @escaping (ValidationContext<T>) -> Bool, when predicate: @escaping (ValidationContext<T>) -> Bool) -> Self
+public func validating<T: Encodable>(
+        _ description: String,
+        check validate: @escaping (ValidationContext<T>) -> Bool,
+        when predicate: @escaping (ValidationContext<T>) -> Bool
+    ) -> Self 
 ```
 
 #### Parameters

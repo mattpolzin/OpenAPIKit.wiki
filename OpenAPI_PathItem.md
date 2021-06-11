@@ -3,7 +3,7 @@
 OpenAPI Spec "Path Item Object"
 
 ``` swift
-public struct PathItem: Equatable, CodableVendorExtendable
+public struct PathItem: Equatable, CodableVendorExtendable 
 ```
 
 See [OpenAPI Path Item Object](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.3.md#path-item-object).
@@ -20,7 +20,7 @@ You can access an array of equatable `HttpMethod`/`Operation` paris with the
 
 ## Inheritance
 
-`CodableVendorExtendable`, `Decodable`, `Encodable`, `Equatable`, [`LocallyDereferenceable`](./LocallyDereferenceable)
+[`CodableVendorExtendable`](./CodableVendorExtendable), `Decodable`, `Encodable`, `Equatable`, [`LocallyDereferenceable`](./LocallyDereferenceable)
 
 ## Nested Type Aliases
 
@@ -35,13 +35,27 @@ public typealias Map = OrderedDictionary<OpenAPI.Path, OpenAPI.PathItem>
 ### `init(summary:description:servers:parameters:get:put:post:delete:options:head:patch:trace:vendorExtensions:)`
 
 ``` swift
-public init(summary: String? = nil, description: String? = nil, servers: [OpenAPI.Server]? = nil, parameters: Parameter.Array = [], get: Operation? = nil, put: Operation? = nil, post: Operation? = nil, delete: Operation? = nil, options: Operation? = nil, head: Operation? = nil, patch: Operation? = nil, trace: Operation? = nil, vendorExtensions: [String: AnyCodable] = [:])
+public init(
+            summary: String? = nil,
+            description: String? = nil,
+            servers: [OpenAPI.Server]? = nil,
+            parameters: Parameter.Array = [],
+            get: Operation? = nil,
+            put: Operation? = nil,
+            post: Operation? = nil,
+            delete: Operation? = nil,
+            options: Operation? = nil,
+            head: Operation? = nil,
+            patch: Operation? = nil,
+            trace: Operation? = nil,
+            vendorExtensions: [String: AnyCodable] = [:]
+        ) 
 ```
 
 ### `init(from:)`
 
 ``` swift
-public init(from decoder: Decoder) throws
+public init(from decoder: Decoder) throws 
 ```
 
 ## Properties
@@ -49,19 +63,19 @@ public init(from decoder: Decoder) throws
 ### `summary`
 
 ``` swift
-var summary: String?
+public var summary: String?
 ```
 
 ### `description`
 
 ``` swift
-var description: String?
+public var description: String?
 ```
 
 ### `servers`
 
 ``` swift
-var servers: [OpenAPI.Server]?
+public var servers: [OpenAPI.Server]?
 ```
 
 ### `parameters`
@@ -71,7 +85,7 @@ on each `Operation` for a complete picture of a given endpoint's
 parameters.
 
 ``` swift
-var parameters: Parameter.Array
+public var parameters: Parameter.Array
 ```
 
 A `Parameter.Array` is an array of "either parameter or
@@ -85,7 +99,7 @@ an `OpenAPI.Parameter`.
 The `GET` endpoint at this path, if one exists.
 
 ``` swift
-var get: Operation?
+public var get: Operation?
 ```
 
 ### `put`
@@ -93,7 +107,7 @@ var get: Operation?
 The `PUT` endpoint at this path, if one exists.
 
 ``` swift
-var put: Operation?
+public var put: Operation?
 ```
 
 ### `post`
@@ -101,7 +115,7 @@ var put: Operation?
 The `POST` endpoint at this path, if one exists.
 
 ``` swift
-var post: Operation?
+public var post: Operation?
 ```
 
 ### `delete`
@@ -109,7 +123,7 @@ var post: Operation?
 The `DELETE` endpoint at this path, if one exists.
 
 ``` swift
-var delete: Operation?
+public var delete: Operation?
 ```
 
 ### `options`
@@ -117,7 +131,7 @@ var delete: Operation?
 The `OPTIONS` endpoint at this path, if one exists.
 
 ``` swift
-var options: Operation?
+public var options: Operation?
 ```
 
 ### `head`
@@ -125,7 +139,7 @@ var options: Operation?
 The `HEAD` endpoint at this path, if one exists.
 
 ``` swift
-var head: Operation?
+public var head: Operation?
 ```
 
 ### `patch`
@@ -133,7 +147,7 @@ var head: Operation?
 The `PATCH` endpoint at this path, if one exists.
 
 ``` swift
-var patch: Operation?
+public var patch: Operation?
 ```
 
 ### `trace`
@@ -141,7 +155,7 @@ var patch: Operation?
 The `TRACE` endpoint at this path, if one exists.
 
 ``` swift
-var trace: Operation?
+public var trace: Operation?
 ```
 
 ### `vendorExtensions`
@@ -149,7 +163,7 @@ var trace: Operation?
 Dictionary of vendor extensions.
 
 ``` swift
-var vendorExtensions: [String: AnyCodable]
+public var vendorExtensions: [String: AnyCodable]
 ```
 
 These should be of the form:
@@ -161,7 +175,7 @@ where the values are anything codable.
 Get all endpoints defined at this path.
 
 ``` swift
-var endpoints: [Endpoint]
+public var endpoints: [Endpoint] 
 ```
 
 #### Returns
@@ -176,7 +190,7 @@ An internal-use method that facilitates reference cycle detection by tracking pa
 in the course of dereferencing.
 
 ``` swift
-public func _dereferenced(in components: OpenAPI.Components, following references: Set<AnyHashable>) throws -> DereferencedPathItem
+public func _dereferenced(in components: OpenAPI.Components, following references: Set<AnyHashable>) throws -> DereferencedPathItem 
 ```
 
 For all external-use, see `dereferenced(in:)` (provided by the `LocallyDereferenceable` protocol).
@@ -188,7 +202,7 @@ implementation for free.
 Set the `GET` endpoint operation.
 
 ``` swift
-public mutating func get(_ op: Operation?)
+public mutating func get(_ op: Operation?) 
 ```
 
 ### `put(_:)`
@@ -196,7 +210,7 @@ public mutating func get(_ op: Operation?)
 Set the `PUT` endpoint operation.
 
 ``` swift
-public mutating func put(_ op: Operation?)
+public mutating func put(_ op: Operation?) 
 ```
 
 ### `post(_:)`
@@ -204,7 +218,7 @@ public mutating func put(_ op: Operation?)
 Set the `POST` endpoint operation.
 
 ``` swift
-public mutating func post(_ op: Operation?)
+public mutating func post(_ op: Operation?) 
 ```
 
 ### `delete(_:)`
@@ -212,7 +226,7 @@ public mutating func post(_ op: Operation?)
 Set the `DELETE` endpoint operation.
 
 ``` swift
-public mutating func delete(_ op: Operation?)
+public mutating func delete(_ op: Operation?) 
 ```
 
 ### `options(_:)`
@@ -220,7 +234,7 @@ public mutating func delete(_ op: Operation?)
 Set the `OPTIONS` endpoint operation.
 
 ``` swift
-public mutating func options(_ op: Operation?)
+public mutating func options(_ op: Operation?) 
 ```
 
 ### `head(_:)`
@@ -228,7 +242,7 @@ public mutating func options(_ op: Operation?)
 Set the `HEAD` endpoint operation.
 
 ``` swift
-public mutating func head(_ op: Operation?)
+public mutating func head(_ op: Operation?) 
 ```
 
 ### `patch(_:)`
@@ -236,7 +250,7 @@ public mutating func head(_ op: Operation?)
 Set the `PATCH` endpoint operation.
 
 ``` swift
-public mutating func patch(_ op: Operation?)
+public mutating func patch(_ op: Operation?) 
 ```
 
 ### `trace(_:)`
@@ -244,7 +258,7 @@ public mutating func patch(_ op: Operation?)
 Set the `TRACE` endpoint operation.
 
 ``` swift
-public mutating func trace(_ op: Operation?)
+public mutating func trace(_ op: Operation?) 
 ```
 
 ### `` `for`(_:) ``
@@ -252,7 +266,7 @@ public mutating func trace(_ op: Operation?)
 Retrieve the operation for the given verb, if one is set for this path.
 
 ``` swift
-public func `for`(_ verb: OpenAPI.HttpMethod) -> OpenAPI.Operation?
+public func `for`(_ verb: OpenAPI.HttpMethod) -> OpenAPI.Operation? 
 ```
 
 ### `set(operation:for:)`
@@ -260,11 +274,11 @@ public func `for`(_ verb: OpenAPI.HttpMethod) -> OpenAPI.Operation?
 Set the operation for the given verb, overwriting any already set operation for the same verb.
 
 ``` swift
-public mutating func set(operation: OpenAPI.Operation?, for verb: OpenAPI.HttpMethod)
+public mutating func set(operation: OpenAPI.Operation?, for verb: OpenAPI.HttpMethod) 
 ```
 
 ### `encode(to:)`
 
 ``` swift
-public func encode(to encoder: Encoder) throws
+public func encode(to encoder: Encoder) throws 
 ```

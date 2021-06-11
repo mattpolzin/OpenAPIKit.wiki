@@ -3,7 +3,7 @@
 OpenAPI Spec "Components Object".
 
 ``` swift
-public struct Components: Equatable, CodableVendorExtendable
+public struct Components: Equatable, CodableVendorExtendable 
 ```
 
 See [OpenAPI Components Object](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.3.md#components-object).
@@ -13,20 +13,30 @@ be referenced from other parts of the spec.
 
 ## Inheritance
 
-`CodableVendorExtendable`, `Decodable`, `Encodable`, `Equatable`
+[`CodableVendorExtendable`](./CodableVendorExtendable), `Decodable`, `Encodable`, `Equatable`
 
 ## Initializers
 
 ### `init(schemas:responses:parameters:examples:requestBodies:headers:securitySchemes:callbacks:vendorExtensions:)`
 
 ``` swift
-public init(schemas: ComponentDictionary<JSONSchema> = [:], responses: ComponentDictionary<Response> = [:], parameters: ComponentDictionary<Parameter> = [:], examples: ComponentDictionary<Example> = [:], requestBodies: ComponentDictionary<Request> = [:], headers: ComponentDictionary<Header> = [:], securitySchemes: ComponentDictionary<SecurityScheme> = [:], callbacks: ComponentDictionary<Callbacks> = [:], vendorExtensions: [String: AnyCodable] = [:])
+public init(
+            schemas: ComponentDictionary<JSONSchema> = [:],
+            responses: ComponentDictionary<Response> = [:],
+            parameters: ComponentDictionary<Parameter> = [:],
+            examples: ComponentDictionary<Example> = [:],
+            requestBodies: ComponentDictionary<Request> = [:],
+            headers: ComponentDictionary<Header> = [:],
+            securitySchemes: ComponentDictionary<SecurityScheme> = [:],
+            callbacks: ComponentDictionary<Callbacks> = [:],
+            vendorExtensions: [String: AnyCodable] = [:]
+        ) 
 ```
 
 ### `init(from:)`
 
 ``` swift
-public init(from decoder: Decoder) throws
+public init(from decoder: Decoder) throws 
 ```
 
 ## Properties
@@ -34,49 +44,49 @@ public init(from decoder: Decoder) throws
 ### `schemas`
 
 ``` swift
-var schemas: ComponentDictionary<JSONSchema>
+public var schemas: ComponentDictionary<JSONSchema>
 ```
 
 ### `responses`
 
 ``` swift
-var responses: ComponentDictionary<Response>
+public var responses: ComponentDictionary<Response>
 ```
 
 ### `parameters`
 
 ``` swift
-var parameters: ComponentDictionary<Parameter>
+public var parameters: ComponentDictionary<Parameter>
 ```
 
 ### `examples`
 
 ``` swift
-var examples: ComponentDictionary<Example>
+public var examples: ComponentDictionary<Example>
 ```
 
 ### `requestBodies`
 
 ``` swift
-var requestBodies: ComponentDictionary<Request>
+public var requestBodies: ComponentDictionary<Request>
 ```
 
 ### `headers`
 
 ``` swift
-var headers: ComponentDictionary<Header>
+public var headers: ComponentDictionary<Header>
 ```
 
 ### `securitySchemes`
 
 ``` swift
-var securitySchemes: ComponentDictionary<SecurityScheme>
+public var securitySchemes: ComponentDictionary<SecurityScheme>
 ```
 
 ### `callbacks`
 
 ``` swift
-var callbacks: ComponentDictionary<Callbacks>
+public var callbacks: ComponentDictionary<Callbacks>
 ```
 
 ### `vendorExtensions`
@@ -84,7 +94,7 @@ var callbacks: ComponentDictionary<Callbacks>
 Dictionary of vendor extensions.
 
 ``` swift
-var vendorExtensions: [String: AnyCodable]
+public var vendorExtensions: [String: AnyCodable]
 ```
 
 These should be of the form:
@@ -96,13 +106,13 @@ where the values are anything codable.
 An empty OpenAPI Components Object.
 
 ``` swift
-let noComponents: Components
+public static let noComponents: Components 
 ```
 
 ### `isEmpty`
 
 ``` swift
-var isEmpty: Bool
+public var isEmpty: Bool 
 ```
 
 ## Methods
@@ -112,7 +122,7 @@ var isEmpty: Bool
 Check if the `Components` contains the given reference or not.
 
 ``` swift
-public func contains<ReferenceType: Equatable & ComponentDictionaryLocatable>(_ reference: JSONReference<ReferenceType>) throws -> Bool
+public func contains<ReferenceType: Equatable & ComponentDictionaryLocatable>(_ reference: JSONReference<ReferenceType>) throws -> Bool 
 ```
 
 Look up a reference in this components dictionary. If you want a
@@ -129,7 +139,7 @@ If the given reference cannot be checked against `Components` then this method w
 Check if the `Components` contains the given internal reference or not.
 
 ``` swift
-public func contains<ReferenceType: Equatable & ComponentDictionaryLocatable>(_ reference: JSONReference<ReferenceType>.InternalReference) -> Bool
+public func contains<ReferenceType: Equatable & ComponentDictionaryLocatable>(_ reference: JSONReference<ReferenceType>.InternalReference) -> Bool 
 ```
 
 ### `lookup(_:)`
@@ -139,7 +149,7 @@ Pass a reference to a component.
 in the Components Object.
 
 ``` swift
-public func lookup<ReferenceType: ComponentDictionaryLocatable>(_ reference: JSONReference<ReferenceType>) throws -> ReferenceType
+public func lookup<ReferenceType: ComponentDictionaryLocatable>(_ reference: JSONReference<ReferenceType>) throws -> ReferenceType 
 ```
 
 If you want to look something up without throwing, you might want to use the subscript
@@ -162,7 +172,7 @@ Pass an `Either` with a reference or a component.
 in the Components Object.
 
 ``` swift
-public func lookup<ReferenceType: ComponentDictionaryLocatable>(_ maybeReference: Either<JSONReference<ReferenceType>, ReferenceType>) throws -> ReferenceType
+public func lookup<ReferenceType: ComponentDictionaryLocatable>(_ maybeReference: Either<JSONReference<ReferenceType>, ReferenceType>) throws -> ReferenceType 
 ```
 
 If you want to look something up without throwing, you might want to use the subscript
@@ -183,7 +193,7 @@ on this type for more information.
 Create a `JSONReference`.
 
 ``` swift
-public func reference<ReferenceType: ComponentDictionaryLocatable & Equatable>(named name: String, ofType: ReferenceType.Type) throws -> JSONReference<ReferenceType>
+public func reference<ReferenceType: ComponentDictionaryLocatable & Equatable>(named name: String, ofType: ReferenceType.Type) throws -> JSONReference<ReferenceType> 
 ```
 
 #### Throws
@@ -193,5 +203,5 @@ If the given name does not refer to an existing component of the given type.
 ### `encode(to:)`
 
 ``` swift
-public func encode(to encoder: Encoder) throws
+public func encode(to encoder: Encoder) throws 
 ```

@@ -3,7 +3,7 @@
 The root of an OpenAPI 3.0 document.
 
 ``` swift
-public struct Document: Equatable, CodableVendorExtendable
+public struct Document: Equatable, CodableVendorExtendable 
 ```
 
 See [OpenAPI Specification](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.3.md).
@@ -49,20 +49,30 @@ See the documentation on `DereferencedDocument.resolved()` for more.
 
 ## Inheritance
 
-`CodableVendorExtendable`, `Decodable`, `Encodable`, `Equatable`
+[`CodableVendorExtendable`](./CodableVendorExtendable), `Decodable`, `Encodable`, `Equatable`
 
 ## Initializers
 
 ### `init(openAPIVersion:info:servers:paths:components:security:tags:externalDocs:vendorExtensions:)`
 
 ``` swift
-public init(openAPIVersion: Version = .v3_0_0, info: Info, servers: [Server], paths: PathItem.Map, components: Components, security: [SecurityRequirement] = [], tags: [Tag]? = nil, externalDocs: ExternalDocumentation? = nil, vendorExtensions: [String: AnyCodable] = [:])
+public init(
+            openAPIVersion: Version = .v3_0_0,
+            info: Info,
+            servers: [Server],
+            paths: PathItem.Map,
+            components: Components,
+            security: [SecurityRequirement] = [],
+            tags: [Tag]? = nil,
+            externalDocs: ExternalDocumentation? = nil,
+            vendorExtensions: [String: AnyCodable] = [:]
+        ) 
 ```
 
 ### `init(from:)`
 
 ``` swift
-public init(from decoder: Decoder) throws
+public init(from decoder: Decoder) throws 
 ```
 
 ## Properties
@@ -72,7 +82,7 @@ public init(from decoder: Decoder) throws
 OpenAPI Spec "openapi" field.
 
 ``` swift
-var openAPIVersion: Version
+public var openAPIVersion: Version
 ```
 
 OpenAPIKit only explicitly supports versions that can be found in
@@ -84,7 +94,7 @@ by OpenAPIKit to a certain extent.
 Information about the API described by this OpenAPI Document.
 
 ``` swift
-var info: Info
+public var info: Info
 ```
 
 Licensing, Terms of Service, contact information, API version (the
@@ -97,7 +107,7 @@ An array of Server Objects, which provide connectivity information
 to a target server.
 
 ``` swift
-var servers: [Server]
+public var servers: [Server]
 ```
 
 If the servers property is not provided, or is an
@@ -113,7 +123,7 @@ route (`OpenAPI.Path`) to the documentation for that route
 (`OpenAPI.PathItem`).
 
 ``` swift
-var paths: PathItem.Map
+public var paths: PathItem.Map
 ```
 
 See the `routes` property for an array of equatable `Path`/`PathItem`
@@ -125,7 +135,7 @@ Storage for components that need to be referenced elsewhere in the
 OpenAPI Document using `JSONReferences`.
 
 ``` swift
-var components: Components
+public var components: Components
 ```
 
 Storing components here can be in the interest of being explicit about
@@ -144,7 +154,7 @@ on the JSON/YAML structure of your document once encoded.
 A declaration of which security mechanisms can be used across the API.
 
 ``` swift
-var security: [SecurityRequirement]
+public var security: [SecurityRequirement]
 ```
 
 The list of values includes alternative security requirement objects that can
@@ -161,7 +171,7 @@ in the array.
 A list of tags used by the specification with additional metadata.
 
 ``` swift
-var tags: [Tag]?
+public var tags: [Tag]?
 ```
 
 The order of the tags can be used to reflect on their order by the parsing tools.
@@ -175,7 +185,7 @@ level.
 Additional external documentation.
 
 ``` swift
-var externalDocs: ExternalDocumentation?
+public var externalDocs: ExternalDocumentation?
 ```
 
 ### `vendorExtensions`
@@ -183,7 +193,7 @@ var externalDocs: ExternalDocumentation?
 Dictionary of vendor extensions.
 
 ``` swift
-var vendorExtensions: [String: AnyCodable]
+public var vendorExtensions: [String: AnyCodable]
 ```
 
 These should be of the form:
@@ -195,7 +205,7 @@ where the values are anything codable.
 Get all routes for this document.
 
 ``` swift
-var routes: [Route]
+public var routes: [Route] 
 ```
 
 #### Returns
@@ -209,7 +219,7 @@ this API. These Ids are guaranteed to be unique by
 the OpenAPI Specification.
 
 ``` swift
-var allOperationIds: [String]
+public var allOperationIds: [String] 
 ```
 
 The ordering is not necessarily significant, but it will
@@ -224,7 +234,7 @@ See [Operation Object](https://github.com/OAI/OpenAPI-Specification/blob/master/
 All servers referenced anywhere in the whole document.
 
 ``` swift
-var allServers: [OpenAPI.Server]
+public var allServers: [OpenAPI.Server] 
 ```
 
 This property contains all servers defined at any level the document
@@ -242,7 +252,7 @@ do not define their own `serves` array to override the root array.
 All Tags used anywhere in the document.
 
 ``` swift
-var allTags: Set<String>
+public var allTags: Set<String> 
 ```
 
 The tags stored in the `OpenAPI.Document.tags`
@@ -258,7 +268,7 @@ all paths not passign the given predicate
 removed.
 
 ``` swift
-public func filteringPaths(with predicate: (OpenAPI.Path) -> Bool) -> OpenAPI.Document
+public func filteringPaths(with predicate: (OpenAPI.Path) -> Bool) -> OpenAPI.Document 
 ```
 
 ### `locallyDereferenced()`
@@ -267,7 +277,7 @@ Create a locally-dereferenced OpenAPI
 Document.
 
 ``` swift
-public func locallyDereferenced() throws -> DereferencedDocument
+public func locallyDereferenced() throws -> DereferencedDocument 
 ```
 
 A dereferenced document contains no
@@ -288,7 +298,7 @@ endpoints.
 ### `encode(to:)`
 
 ``` swift
-public func encode(to encoder: Encoder) throws
+public func encode(to encoder: Encoder) throws 
 ```
 
 ### `validate(using:)`
@@ -296,7 +306,7 @@ public func encode(to encoder: Encoder) throws
 Validate this `OpenAPI.Document`.
 
 ``` swift
-public func validate(using validator: Validator = .init()) throws
+public func validate(using validator: Validator = .init()) throws 
 ```
 
 Call without any arguments to validate some aspects of the OpenAPI

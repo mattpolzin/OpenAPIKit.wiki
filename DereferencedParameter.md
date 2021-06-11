@@ -5,7 +5,8 @@ its `schemaOrContent` is inlined instead of
 referenced.
 
 ``` swift
-@dynamicMemberLookup public struct DereferencedParameter: Equatable
+@dynamicMemberLookup
+public struct DereferencedParameter: Equatable 
 ```
 
 ## Inheritance
@@ -19,7 +20,7 @@ referenced.
 The original `OpenAPI.Parameter` prior to being dereferenced.
 
 ``` swift
-let underlyingParameter: OpenAPI.Parameter
+public let underlyingParameter: OpenAPI.Parameter
 ```
 
 ### `schemaOrContent`
@@ -27,7 +28,7 @@ let underlyingParameter: OpenAPI.Parameter
 The dereferenced schema or content for the parameter.
 
 ``` swift
-let schemaOrContent: Either<DereferencedSchemaContext, DereferencedContent.Map>
+public let schemaOrContent: Either<DereferencedSchemaContext, DereferencedContent.Map>
 ```
 
 Only one of a "schema" or "content" can apply to any given

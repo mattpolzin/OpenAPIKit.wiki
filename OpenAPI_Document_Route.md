@@ -4,7 +4,7 @@ A `Route` is the combination of a path (where the route lives)
 and a path item (the definition of the route).
 
 ``` swift
-public struct Route: Equatable
+public struct Route: Equatable 
 ```
 
 ## Inheritance
@@ -16,7 +16,10 @@ public struct Route: Equatable
 ### `init(path:pathItem:)`
 
 ``` swift
-public init(path: OpenAPI.Path, pathItem: OpenAPI.PathItem)
+public init(
+            path: OpenAPI.Path,
+            pathItem: OpenAPI.PathItem
+        ) 
 ```
 
 ## Properties
@@ -24,11 +27,11 @@ public init(path: OpenAPI.Path, pathItem: OpenAPI.PathItem)
 ### `path`
 
 ``` swift
-let path: OpenAPI.Path
+public let path: OpenAPI.Path
 ```
 
 ### `pathItem`
 
 ``` swift
-let pathItem: OpenAPI.PathItem
+public let pathItem: OpenAPI.PathItem
 ```

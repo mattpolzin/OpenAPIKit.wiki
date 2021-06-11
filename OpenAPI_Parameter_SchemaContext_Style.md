@@ -1,7 +1,7 @@
 # OpenAPI.Parameter.SchemaContext.Style
 
 ``` swift
-public enum Style
+public enum Style: String, CaseIterable, Codable 
 ```
 
 ## Inheritance
@@ -60,7 +60,7 @@ Get the default `Style` for the given location
 per the OpenAPI Specification.
 
 ``` swift
-public static func `default`(for location: OpenAPI.Parameter.Context) -> Self
+public static func `default`(for location: OpenAPI.Parameter.Context) -> Self 
 ```
 
 See the `style` fixed field under

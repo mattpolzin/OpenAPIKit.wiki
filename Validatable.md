@@ -4,7 +4,7 @@ A Marker protocol that indicates a type can be used
 as the **subject** of a `Validation`.
 
 ``` swift
-public protocol Validatable
+public protocol Validatable 
 ```
 
 Another way to say that is that these are the types that

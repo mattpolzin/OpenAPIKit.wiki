@@ -3,7 +3,7 @@
 The context that only applies to `.integer` schemas.
 
 ``` swift
-public struct IntegerContext: Equatable
+public struct IntegerContext: Equatable 
 ```
 
 ## Inheritance
@@ -15,7 +15,11 @@ public struct IntegerContext: Equatable
 ### `init(multipleOf:maximum:minimum:)`
 
 ``` swift
-public init(multipleOf: Int? = nil, maximum: (Int, exclusive: Bool)? = nil, minimum: (Int, exclusive: Bool)? = nil)
+public init(
+            multipleOf: Int? = nil,
+            maximum: (Int, exclusive: Bool)? = nil,
+            minimum: (Int, exclusive: Bool)? = nil
+        ) 
 ```
 
 ### `init?(from:)`
@@ -23,7 +27,7 @@ public init(multipleOf: Int? = nil, maximum: (Int, exclusive: Bool)? = nil, mini
 Create an `IntegerContext` from the given `NumericContext`.
 
 ``` swift
-public init?(from numericContext: NumericContext)
+public init?(from numericContext: NumericContext) 
 ```
 
 This will only succeed if all properties of the `NumericContext` are
@@ -32,7 +36,7 @@ integers.
 ### `init(from:)`
 
 ``` swift
-public init(from decoder: Decoder) throws
+public init(from decoder: Decoder) throws 
 ```
 
 ## Properties
@@ -42,19 +46,19 @@ public init(from decoder: Decoder) throws
 A numeric instance is valid only if division by this keyword's value results in an integer. Defaults to nil.
 
 ``` swift
-let multipleOf: Int?
+public let multipleOf: Int?
 ```
 
 ### `maximum`
 
 ``` swift
-let maximum: Bound?
+public let maximum: Bound?
 ```
 
 ### `minimum`
 
 ``` swift
-let minimum: Bound?
+public let minimum: Bound?
 ```
 
 ### `numericContext`
@@ -63,7 +67,7 @@ Get the `NumericContext` that describes this
 `IntegerContext`.
 
 ``` swift
-var numericContext: NumericContext
+public var numericContext: NumericContext 
 ```
 
 ## Methods
@@ -71,5 +75,5 @@ var numericContext: NumericContext
 ### `encode(to:)`
 
 ``` swift
-public func encode(to encoder: Encoder) throws
+public func encode(to encoder: Encoder) throws 
 ```

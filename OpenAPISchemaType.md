@@ -4,7 +4,7 @@ Anything conforming to `OpenAPISchemaType` can provide an
 OpenAPI schema representing itself.
 
 ``` swift
-public protocol OpenAPISchemaType
+public protocol OpenAPISchemaType 
 ```
 
 ## Requirements
@@ -14,5 +14,5 @@ public protocol OpenAPISchemaType
 The best `JSONSchema` representation for this type.
 
 ``` swift
-var openAPISchema: JSONSchema
+static var openAPISchema: JSONSchema 
 ```

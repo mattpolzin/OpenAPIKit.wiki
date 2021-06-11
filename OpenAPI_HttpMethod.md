@@ -4,7 +4,7 @@ Represents the HTTP methods supported by the
 OpenAPI Specification.
 
 ``` swift
-public enum HttpMethod
+public enum HttpMethod: String, CaseIterable 
 ```
 
 See [OpenAPI Path Item Object](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.3.md#path-item-object) because the supported
@@ -20,47 +20,47 @@ object.
 ### `get`
 
 ``` swift
-case get
+case get = "GET"
 ```
 
 ### `post`
 
 ``` swift
-case post
+case post = "POST"
 ```
 
 ### `patch`
 
 ``` swift
-case patch
+case patch = "PATCH"
 ```
 
 ### `put`
 
 ``` swift
-case put
+case put = "PUT"
 ```
 
 ### `delete`
 
 ``` swift
-case delete
+case delete = "DELETE"
 ```
 
 ### `head`
 
 ``` swift
-case head
+case head = "HEAD"
 ```
 
 ### `options`
 
 ``` swift
-case options
+case options = "OPTIONS"
 ```
 
 ### `trace`
 
 ``` swift
-case trace
+case trace = "TRACE"
 ```

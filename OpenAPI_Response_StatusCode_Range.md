@@ -1,7 +1,7 @@
 # OpenAPI.Response.StatusCode.Range
 
 ``` swift
-public enum Range
+public enum Range: String 
 ```
 
 ## Inheritance
@@ -15,7 +15,7 @@ public enum Range
 Status Code `100-199`
 
 ``` swift
-case information
+case information = "1XX"
 ```
 
 ### `success`
@@ -23,7 +23,7 @@ case information
 Status Code `200-299`
 
 ``` swift
-case success
+case success = "2XX"
 ```
 
 ### `redirect`
@@ -31,7 +31,7 @@ case success
 Status Code `300-399`
 
 ``` swift
-case redirect
+case redirect = "3XX"
 ```
 
 ### `clientError`
@@ -39,7 +39,7 @@ case redirect
 Status Code `400-499`
 
 ``` swift
-case clientError
+case clientError = "4XX"
 ```
 
 ### `serverError`
@@ -47,5 +47,5 @@ case clientError
 Status Code `500-599`
 
 ``` swift
-case serverError
+case serverError = "5XX"
 ```

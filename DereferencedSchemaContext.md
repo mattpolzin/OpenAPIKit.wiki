@@ -5,7 +5,8 @@ A `SchemaContext` type that guarantees its
 of referenced.
 
 ``` swift
-@dynamicMemberLookup public struct DereferencedSchemaContext: Equatable
+@dynamicMemberLookup
+public struct DereferencedSchemaContext: Equatable 
 ```
 
 ## Inheritance
@@ -19,7 +20,7 @@ of referenced.
 The original `OpenAPI.Parameter.SchemaContext` prior to being dereferenced.
 
 ``` swift
-let underlyingSchemaContext: OpenAPI.Parameter.SchemaContext
+public let underlyingSchemaContext: OpenAPI.Parameter.SchemaContext
 ```
 
 ### `schema`
@@ -27,7 +28,7 @@ let underlyingSchemaContext: OpenAPI.Parameter.SchemaContext
 The dereferenced schema.
 
 ``` swift
-let schema: DereferencedJSONSchema
+public let schema: DereferencedJSONSchema
 ```
 
 ### `examples`
@@ -35,7 +36,7 @@ let schema: DereferencedJSONSchema
 The dereferenced examples (if defined).
 
 ``` swift
-let examples: OrderedDictionary<String, OpenAPI.Example>?
+public let examples: OrderedDictionary<String, OpenAPI.Example>?
 ```
 
 ### `example`
@@ -43,7 +44,7 @@ let examples: OrderedDictionary<String, OpenAPI.Example>?
 The dereferenced example (if defined).
 
 ``` swift
-let example: AnyCodable?
+public let example: AnyCodable?
 ```
 
 This will expose the first example in the `examples`

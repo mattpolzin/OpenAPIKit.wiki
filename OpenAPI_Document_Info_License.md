@@ -1,47 +1,43 @@
-# OpenAPI.Document.Info.License
-
-OpenAPI Spec "License Object"
-
-``` swift
-public struct License: Equatable, CodableVendorExtendable
-```
-
-See [OpenAPI License Object](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.3.md#license-object).
-
-## Inheritance
-
-`CodableVendorExtendable`, `Decodable`, `Encodable`, `Equatable`
+# Extensions on OpenAPI.Document.Info.License
 
 ## Initializers
 
-### `init(name:url:vendorExtensions:)`
+### `init(from:)`
 
 ``` swift
-public init(name: String, url: URL? = nil, vendorExtensions: [String: AnyCodable] = [:])
+public init(from decoder: Decoder) throws 
 ```
 
 ## Properties
 
-### `name`
+### `MIT`
 
 ``` swift
-let name: String
+public static var MIT: Self 
 ```
 
-### `url`
+### `apache2`
 
 ``` swift
-let url: URL?
+public static var apache2: Self 
 ```
 
-### `vendorExtensions`
+## Methods
 
-Dictionary of vendor extensions.
+### `MIT(url:)`
 
 ``` swift
-var vendorExtensions: [String: AnyCodable]
+public static func MIT(url: URL) -> Self 
 ```
 
-These should be of the form:
-`[ "x-extensionKey": <anything>]`
-where the values are anything codable.
+### `apache2(url:)`
+
+``` swift
+public static func apache2(url: URL) -> Self 
+```
+
+### `encode(to:)`
+
+``` swift
+public func encode(to encoder: Encoder) throws 
+```

@@ -3,7 +3,7 @@
 Popular non-standard "format" properties for `.string` schemas.
 
 ``` swift
-public enum Extended
+public enum Extended: String, Equatable 
 ```
 
 Specify with e.g. `.string(format: .extended(.uuid))`
@@ -17,31 +17,31 @@ Specify with e.g. `.string(format: .extended(.uuid))`
 ### `uuid`
 
 ``` swift
-case uuid
+case uuid = "uuid"
 ```
 
 ### `email`
 
 ``` swift
-case email
+case email = "email"
 ```
 
 ### `hostname`
 
 ``` swift
-case hostname
+case hostname = "hostname"
 ```
 
 ### `ipv4`
 
 ``` swift
-case ipv4
+case ipv4 = "ipv4"
 ```
 
 ### `ipv6`
 
 ``` swift
-case ipv6
+case ipv6 = "ipv6"
 ```
 
 ### `uri`
@@ -51,7 +51,7 @@ URI, according to
 https:​//tools.ietf.org/html/rfc3986
 
 ``` swift
-case uri
+case uri = "uri"
 ```
 
 ### `uriReference`
@@ -61,5 +61,5 @@ URI, according to
 https:​//tools.ietf.org/html/rfc3986
 
 ``` swift
-case uriReference
+case uriReference = "uriref"
 ```

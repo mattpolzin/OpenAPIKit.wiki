@@ -3,7 +3,7 @@
 OpenAPI Spec "Disciminator Object"
 
 ``` swift
-public struct Discriminator: Equatable
+public struct Discriminator: Equatable 
 ```
 
 See [OpenAPI Discriminator Object](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.3.md#discriminator-object).
@@ -17,13 +17,14 @@ See [OpenAPI Discriminator Object](https://github.com/OAI/OpenAPI-Specification/
 ### `init(propertyName:mapping:)`
 
 ``` swift
-public init(propertyName: String, mapping: [String: String]? = nil)
+public init(propertyName: String,
+                    mapping: [String: String]? = nil) 
 ```
 
 ### `init(from:)`
 
 ``` swift
-public init(from decoder: Decoder) throws
+public init(from decoder: Decoder) throws 
 ```
 
 ## Properties
@@ -31,13 +32,13 @@ public init(from decoder: Decoder) throws
 ### `propertyName`
 
 ``` swift
-let propertyName: String
+public let propertyName: String
 ```
 
 ### `mapping`
 
 ``` swift
-let mapping: [String: String]?
+public let mapping: [String: String]?
 ```
 
 ## Methods
@@ -45,5 +46,5 @@ let mapping: [String: String]?
 ### `encode(to:)`
 
 ``` swift
-public func encode(to encoder: Encoder) throws
+public func encode(to encoder: Encoder) throws 
 ```

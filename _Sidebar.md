@@ -149,26 +149,49 @@
 <details>
 <summary>Global Functions</summary>
 
-  - [all(\_:)](./all\(_:\))
-  - [lift(\_:into:)](./lift\(_:into:\))
-  - [lookup(\_:thenApply:)](./lookup\(_:thenApply:\))
-  - [take(\_:check:)](./take\(_:check:\))
-  - [unwrap(\_:into:description:)](./unwrap\(_:into:description:\))
-  - [unwrapAndLookup(\_:thenApply:)](./unwrapAndLookup\(_:thenApply:\))
+  - [all(\_:)](./all\(__\))
+  - [lift(\_:into:)](./lift\(__into_\))
+  - [lookup(\_:thenApply:)](./lookup\(__thenApply_\))
+  - [take(\_:check:)](./take\(__check_\))
+  - [unwrap(\_:into:description:)](./unwrap\(__into_description_\))
+  - [unwrapAndLookup(\_:thenApply:)](./unwrapAndLookup\(__thenApply_\))
 
 </details>
 
 <details>
-<summary>Operators</summary>
+<summary>Extensions</summary>
 
-  - [\!=(lhs:rhs:)](./!=\(lhs:rhs:\))
-  - [&&(lhs:rhs:)](./&&\(lhs:rhs:\))
-  - [\<(lhs:rhs:)](./%3C\(lhs:rhs:\))
-  - [\<=(lhs:rhs:)](./%3C=\(lhs:rhs:\))
-  - [==(lhs:rhs:)](./==\(lhs:rhs:\))
-  - [\>(lhs:rhs:)](./%3E\(lhs:rhs:\))
-  - [\>=(lhs:rhs:)](./%3E=\(lhs:rhs:\))
-  - [||(lhs:rhs:)](./%7C%7C\(lhs:rhs:\))
-  - [~=(lhs:rhs:)](./~=\(lhs:rhs:\))
+  - [Array](./Array)
+  - [Bool](./Bool)
+  - [Dictionary](./Dictionary)
+  - [Double](./Double)
+  - [Float](./Float)
+  - [Int](./Int)
+  - [Int32](./Int32)
+  - [Int64](./Int64)
+  - [OpenAPI.Callbacks](./OpenAPI.Callbacks)
+  - [OpenAPI.Content.Encoding](./OpenAPI.Content.Encoding)
+  - [OpenAPI.Document.Info](./OpenAPI.Document.Info)
+  - [OpenAPI.Document.Info.Contact](./OpenAPI.Document.Info.Contact)
+  - [OpenAPI.Document.Info.License](./OpenAPI.Document.Info.License)
+  - [OpenAPI.Error.Decoding](./OpenAPI.Error.Decoding)
+  - [OpenAPI.Error.Decoding.Document](./OpenAPI.Error.Decoding.Document)
+  - [OpenAPI.Error.Decoding.Operation](./OpenAPI.Error.Decoding.Operation)
+  - [OpenAPI.Error.Decoding.Path](./OpenAPI.Error.Decoding.Path)
+  - [OpenAPI.Error.Decoding.Request](./OpenAPI.Error.Decoding.Request)
+  - [OpenAPI.Error.Decoding.Response](./OpenAPI.Error.Decoding.Response)
+  - [OpenAPI.OAuthFlows.AuthorizationCode](./OpenAPI.OAuthFlows.AuthorizationCode)
+  - [OpenAPI.OAuthFlows.ClientCredentials](./OpenAPI.OAuthFlows.ClientCredentials)
+  - [OpenAPI.OAuthFlows.CommonFields](./OpenAPI.OAuthFlows.CommonFields)
+  - [OpenAPI.OAuthFlows.Implicit](./OpenAPI.OAuthFlows.Implicit)
+  - [OpenAPI.OAuthFlows.Password](./OpenAPI.OAuthFlows.Password)
+  - [OpenAPI.Parameter.Context](./OpenAPI.Parameter.Context)
+  - [OpenAPI.Parameter.SchemaContext](./OpenAPI.Parameter.SchemaContext)
+  - [OpenAPI.Response.StatusCode](./OpenAPI.Response.StatusCode)
+  - [OpenAPI.Server.Variable](./OpenAPI.Server.Variable)
+  - [Optional](./Optional)
+  - [String](./String)
+  - [URL](./URL)
+  - [UUID](./UUID)
 
 </details>

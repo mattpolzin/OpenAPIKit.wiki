@@ -1,7 +1,7 @@
 # OpenAPI.Parameter.Context.Location
 
 ``` swift
-public enum Location
+public enum Location: String, CaseIterable, Codable 
 ```
 
 ## Inheritance

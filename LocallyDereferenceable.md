@@ -5,10 +5,24 @@ the `OpenAPI.Components` until there are no `JSONReferences`
 left in it or any of its properties.
 
 ``` swift
-public protocol LocallyDereferenceable
+public protocol LocallyDereferenceable 
+```
+
+## Default Implementations
+
+### `dereferenced(in:)`
+
+``` swift
+public func dereferenced(in components: OpenAPI.Components) throws -> DereferencedSelf 
 ```
 
 ## Requirements
+
+### DereferencedSelf
+
+``` swift
+associatedtype DereferencedSelf
+```
 
 ### dereferenced(in:​)
 

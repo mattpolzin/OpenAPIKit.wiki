@@ -4,7 +4,7 @@ A URL template where the placeholders are OpenAPI **Runtime Expressions** instea
 of named variables.
 
 ``` swift
-public struct CallbackURL: Hashable, RawRepresentable
+public struct CallbackURL: Hashable, RawRepresentable 
 ```
 
 See [OpenAPI Callback Object](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.3.md#callback-object) and [OpenAPI Runtime Expression](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.3.md#runtime-expressions) for more.
@@ -20,19 +20,19 @@ See [OpenAPI Callback Object](https://github.com/OAI/OpenAPI-Specification/blob/
 Create a CallbackURL from the string if possible.
 
 ``` swift
-public init?(rawValue: String)
+public init?(rawValue: String) 
 ```
 
 ### `init(url:)`
 
 ``` swift
-public init(url: URL)
+public init(url: URL) 
 ```
 
 ### `init(from:)`
 
 ``` swift
-public init(from decoder: Decoder) throws
+public init(from decoder: Decoder) throws 
 ```
 
 ## Properties
@@ -40,7 +40,7 @@ public init(from decoder: Decoder) throws
 ### `template`
 
 ``` swift
-let template: URLTemplate
+public let template: URLTemplate
 ```
 
 ### `rawValue`
@@ -48,7 +48,7 @@ let template: URLTemplate
 The string value of the URL without variable replacement.
 
 ``` swift
-var rawValue: String
+public var rawValue: String 
 ```
 
 Variables cannot be replaced based on other information in the
@@ -62,7 +62,7 @@ Get a URL from the runtime expression if it is a valid URL without
 variable replacement.
 
 ``` swift
-var url: URL?
+public var url: URL? 
 ```
 
 Callback URLs with variables in them will not be valid URLs
@@ -73,5 +73,5 @@ and are therefore guaranteed to return `nil`.
 ### `encode(to:)`
 
 ``` swift
-public func encode(to encoder: Encoder) throws
+public func encode(to encoder: Encoder) throws 
 ```

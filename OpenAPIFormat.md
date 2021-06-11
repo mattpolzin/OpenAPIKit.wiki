@@ -5,7 +5,7 @@ raw type can take on to better specify its allowed
 values and intended semantics.
 
 ``` swift
-public protocol OpenAPIFormat: SwiftTyped, Codable, Equatable, RawRepresentable, Validatable
+public protocol OpenAPIFormat: SwiftTyped, Codable, Equatable, RawRepresentable, Validatable where RawValue == String 
 ```
 
 For example, a `string` might have the `date-time` format, indicating
@@ -25,11 +25,11 @@ documentation.
 ### unspecified
 
 ``` swift
-var unspecified: Self
+static var unspecified: Self 
 ```
 
 ### jsonType
 
 ``` swift
-var jsonType: JSONType
+var jsonType: JSONType 
 ```

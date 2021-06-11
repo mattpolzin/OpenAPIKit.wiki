@@ -3,7 +3,7 @@
 A key for one of the component dictionaries.
 
 ``` swift
-public struct ComponentKey: RawRepresentable, ExpressibleByStringLiteral, Codable, Equatable, Hashable, StringConvertibleHintProvider
+public struct ComponentKey: RawRepresentable, ExpressibleByStringLiteral, Codable, Equatable, Hashable, StringConvertibleHintProvider 
 ```
 
 These keys must match the regex
@@ -11,26 +11,26 @@ These keys must match the regex
 
 ## Inheritance
 
-`Codable`, `Equatable`, `ExpressibleByStringLiteral`, `Hashable`, `RawRepresentable`, `StringConvertibleHintProvider`
+`Codable`, `Equatable`, `ExpressibleByStringLiteral`, `Hashable`, `RawRepresentable`, [`StringConvertibleHintProvider`](./StringConvertibleHintProvider)
 
 ## Initializers
 
 ### `init(stringLiteral:)`
 
 ``` swift
-public init(stringLiteral value: StringLiteralType)
+public init(stringLiteral value: StringLiteralType) 
 ```
 
 ### `init?(rawValue:)`
 
 ``` swift
-public init?(rawValue: String)
+public init?(rawValue: String) 
 ```
 
 ### `init(from:)`
 
 ``` swift
-public init(from decoder: Decoder) throws
+public init(from decoder: Decoder) throws 
 ```
 
 ## Properties
@@ -38,7 +38,7 @@ public init(from decoder: Decoder) throws
 ### `rawValue`
 
 ``` swift
-let rawValue: String
+public let rawValue: String
 ```
 
 ## Methods
@@ -46,11 +46,11 @@ let rawValue: String
 ### `problem(with:)`
 
 ``` swift
-public static func problem(with proposedString: String) -> String?
+public static func problem(with proposedString: String) -> String? 
 ```
 
 ### `encode(to:)`
 
 ``` swift
-public func encode(to encoder: Encoder) throws
+public func encode(to encoder: Encoder) throws 
 ```

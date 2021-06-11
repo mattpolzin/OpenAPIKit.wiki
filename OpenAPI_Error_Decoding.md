@@ -1,5 +1,1 @@
-# OpenAPI.Error.Decoding
-
-``` swift
-public enum Decoding
-```
+# Extensions on OpenAPI.Error.Decoding

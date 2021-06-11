@@ -3,7 +3,7 @@
 The allowed "format" properties for `.boolean` schemas.
 
 ``` swift
-public enum BooleanFormat
+public enum BooleanFormat: RawRepresentable, Equatable, OpenAPIFormat 
 ```
 
 ## Inheritance
@@ -23,7 +23,7 @@ public typealias SwiftType = Bool
 ### `init(rawValue:)`
 
 ``` swift
-public init(rawValue: String)
+public init(rawValue: String) 
 ```
 
 ## Enumeration Cases
@@ -37,7 +37,7 @@ case generic
 ### `other`
 
 ``` swift
-case other(: String)
+case other(String)
 ```
 
 ## Properties
@@ -45,17 +45,17 @@ case other(: String)
 ### `rawValue`
 
 ``` swift
-var rawValue: String
+public var rawValue: String 
 ```
 
 ### `unspecified`
 
 ``` swift
-var unspecified: BooleanFormat
+public static var unspecified: BooleanFormat 
 ```
 
 ### `jsonType`
 
 ``` swift
-var jsonType: JSONType
+public var jsonType: JSONType 
 ```

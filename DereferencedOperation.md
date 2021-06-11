@@ -5,7 +5,8 @@ its `parameters`, `requestBody`, `responses`,
 and `security` are inlined instead of referenced.
 
 ``` swift
-@dynamicMemberLookup public struct DereferencedOperation: Equatable
+@dynamicMemberLookup
+public struct DereferencedOperation: Equatable 
 ```
 
 ## Inheritance
@@ -19,7 +20,7 @@ and `security` are inlined instead of referenced.
 The original `OpenAPI.Operation` prior to being dereferenced.
 
 ``` swift
-let underlyingOperation: OpenAPI.Operation
+public let underlyingOperation: OpenAPI.Operation
 ```
 
 ### `parameters`
@@ -27,7 +28,7 @@ let underlyingOperation: OpenAPI.Operation
 A dereferenced array of parameters.
 
 ``` swift
-let parameters: [DereferencedParameter]
+public let parameters: [DereferencedParameter]
 ```
 
 ### `requestBody`
@@ -35,7 +36,7 @@ let parameters: [DereferencedParameter]
 A dereferenced request body.
 
 ``` swift
-let requestBody: DereferencedRequest?
+public let requestBody: DereferencedRequest?
 ```
 
 ### `responses`
@@ -43,7 +44,7 @@ let requestBody: DereferencedRequest?
 A dereferenced map of responses.
 
 ``` swift
-let responses: DereferencedResponse.Map
+public let responses: DereferencedResponse.Map
 ```
 
 ### `security`
@@ -51,7 +52,7 @@ let responses: DereferencedResponse.Map
 An array of dereferenced security requirements.
 
 ``` swift
-let security: [DereferencedSecurityRequirement]?
+public let security: [DereferencedSecurityRequirement]?
 ```
 
 If defined, overrides the security requirements in the
@@ -71,7 +72,7 @@ defined at the root of the document.
 Get all response outcomes for this operation.
 
 ``` swift
-var responseOutcomes: [ResponseOutcome]
+public var responseOutcomes: [ResponseOutcome] 
 ```
 
 #### Returns

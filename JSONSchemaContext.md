@@ -5,7 +5,7 @@ All schemas can have the contextual information in
 this protocol.
 
 ``` swift
-public protocol JSONSchemaContext
+public protocol JSONSchemaContext 
 ```
 
 ## Requirements
@@ -15,7 +15,7 @@ public protocol JSONSchemaContext
 The format of the schema as a string value.
 
 ``` swift
-var formatString: String?
+var formatString: String? 
 ```
 
 This can be set even when a schema type has
@@ -29,7 +29,7 @@ via the `jsonTypeFormat` property.
 are optional (and can therefore be omitted from request/response data).
 
 ``` swift
-var required: Bool
+var required: Bool 
 ```
 
 > 
@@ -39,7 +39,7 @@ var required: Bool
 `true` if values for this schema can be `null`.
 
 ``` swift
-var nullable: Bool
+var nullable: Bool 
 ```
 
 > 
@@ -49,7 +49,7 @@ var nullable: Bool
 Get the title, if specified. If unspecified, returns `nil`.
 
 ``` swift
-var title: String?
+var title: String? 
 ```
 
 ### description
@@ -57,7 +57,7 @@ var title: String?
 Get the description, if specified. If unspecified, returns `nil`.
 
 ``` swift
-var description: String?
+var description: String? 
 ```
 
 ### discriminator
@@ -66,7 +66,7 @@ An object used to discriminate upon the options for a child object's
 schema in a polymorphic context.
 
 ``` swift
-var discriminator: OpenAPI.Discriminator?
+var discriminator: OpenAPI.Discriminator? 
 ```
 
 Discriminators are only applicable when used in conjunction with
@@ -85,7 +85,7 @@ See [OpenAPI Discriminator Object](https://github.com/OAI/OpenAPI-Specification/
 Get the external docs, if specified. If unspecified, returns `nil`.
 
 ``` swift
-var externalDocs: OpenAPI.ExternalDocumentation?
+var externalDocs: OpenAPI.ExternalDocumentation? 
 ```
 
 ### allowedValues
@@ -93,7 +93,7 @@ var externalDocs: OpenAPI.ExternalDocumentation?
 The OpenAPI spec calls this "enum"
 
 ``` swift
-var allowedValues: [AnyCodable]?
+var allowedValues: [AnyCodable]? 
 ```
 
 If not specified, it is assumed that any
@@ -111,7 +111,7 @@ into an allowed value.
 The OpenAPI spec calls this "default"
 
 ``` swift
-var defaultValue: AnyCodable?
+var defaultValue: AnyCodable? 
 ```
 
 If specified, this value indicates the value the
@@ -129,7 +129,7 @@ automatically turn any Swift type that will get
 Get an example, if specified. If unspecified, returns `nil`.
 
 ``` swift
-var example: AnyCodable?
+var example: AnyCodable? 
 ```
 
 ### readOnly
@@ -138,7 +138,7 @@ var example: AnyCodable?
 unsupported for request data.
 
 ``` swift
-var readOnly: Bool
+var readOnly: Bool 
 ```
 
 ### writeOnly
@@ -147,7 +147,7 @@ var readOnly: Bool
 unavailable in response data.
 
 ``` swift
-var writeOnly: Bool
+var writeOnly: Bool 
 ```
 
 ### deprecated
@@ -155,5 +155,5 @@ var writeOnly: Bool
 `true` if this schema is deprecated, `false` otherwise.
 
 ``` swift
-var deprecated: Bool
+var deprecated: Bool 
 ```

@@ -7,7 +7,8 @@ create a `ResolvedDocument` by calling the `resolved()`
 method on a `DereferencedDocument`.
 
 ``` swift
-@dynamicMemberLookup public struct ResolvedDocument: Equatable
+@dynamicMemberLookup
+public struct ResolvedDocument: Equatable 
 ```
 
 OpenAPI documents have two distinct forms of
@@ -76,7 +77,7 @@ let parameters = endpoint.parameters
 Access the underlying dereferenced document.
 
 ``` swift
-let underlyingDocument: DereferencedDocument
+public let underlyingDocument: DereferencedDocument
 ```
 
 The original `OpenAPI.Document` is the underlying
@@ -99,7 +100,7 @@ The fully resolved routes of this API keyed by the
 paths under which the routes found.
 
 ``` swift
-let routesByPath: OrderedDictionary<OpenAPI.Path, ResolvedRoute>
+public let routesByPath: OrderedDictionary<OpenAPI.Path, ResolvedRoute>
 ```
 
 You can get an array of routes (which know what path they
@@ -110,7 +111,7 @@ are at as well) with the `routes` property.
 Get an array containing all routes in the document.
 
 ``` swift
-var routes: [ResolvedRoute]
+public var routes: [ResolvedRoute] 
 ```
 
 ### `endpoints`
@@ -118,7 +119,7 @@ var routes: [ResolvedRoute]
 Get an array containing all endpoints in the document.
 
 ``` swift
-var endpoints: [ResolvedEndpoint]
+public var endpoints: [ResolvedEndpoint] 
 ```
 
 ### `paths`
@@ -127,7 +128,7 @@ This property maps the path of each route (`OpenAPI.Path`) to the
 documentation for that route (`DereferencedPathItem`).
 
 ``` swift
-var paths: DereferencedPathItem.Map
+public var paths: DereferencedPathItem.Map 
 ```
 
 ### `security`
@@ -135,7 +136,7 @@ var paths: DereferencedPathItem.Map
 A declaration of which security mechanisms can be used across the API.
 
 ``` swift
-var security: [DereferencedSecurityRequirement]
+public var security: [DereferencedSecurityRequirement] 
 ```
 
 The list of values includes alternative security requirement objects that can

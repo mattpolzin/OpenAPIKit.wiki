@@ -4,7 +4,7 @@ Anything conforming to ComponentDictionaryLocatable knows
 where to find resources of its type in the Components Dictionary.
 
 ``` swift
-public protocol ComponentDictionaryLocatable
+public protocol ComponentDictionaryLocatable 
 ```
 
 ## Requirements
@@ -14,7 +14,7 @@ public protocol ComponentDictionaryLocatable
 The JSON Reference path of this type.
 
 ``` swift
-var openAPIComponentsKey: String
+static var openAPIComponentsKey: String 
 ```
 
 This can be used to create a JSON path
@@ -23,5 +23,5 @@ like `#/name1/name2/name3`
 ### openAPIComponentsKeyPath
 
 ``` swift
-var openAPIComponentsKeyPath: KeyPath<OpenAPI.Components, OpenAPI.ComponentDictionary<Self>>
+static var openAPIComponentsKeyPath: KeyPath<OpenAPI.Components, OpenAPI.ComponentDictionary<Self>> 
 ```

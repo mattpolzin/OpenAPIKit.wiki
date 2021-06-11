@@ -3,14 +3,14 @@
 OpenAPI Spec "Header Object"
 
 ``` swift
-public struct Header: Equatable, CodableVendorExtendable
+public struct Header: Equatable, CodableVendorExtendable 
 ```
 
 See [OpenAPI Header Object](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.3.md#header-object).
 
 ## Inheritance
 
-`CodableVendorExtendable`, [`ComponentDictionaryLocatable`](./ComponentDictionaryLocatable), `Decodable`, `Encodable`, `Equatable`, [`LocallyDereferenceable`](./LocallyDereferenceable)
+[`CodableVendorExtendable`](./CodableVendorExtendable), [`ComponentDictionaryLocatable`](./ComponentDictionaryLocatable), `Decodable`, `Encodable`, `Equatable`, [`LocallyDereferenceable`](./LocallyDereferenceable)
 
 ## Nested Type Aliases
 
@@ -31,37 +31,67 @@ public typealias Map = OrderedDictionary<String, Either<JSONReference<OpenAPI.He
 ### `init(schemaOrContent:description:required:deprecated:vendorExtensions:)`
 
 ``` swift
-public init(schemaOrContent: Either<SchemaContext, OpenAPI.Content.Map>, description: String? = nil, required: Bool = false, deprecated: Bool = false, vendorExtensions: [String: AnyCodable] = [:])
+public init(
+            schemaOrContent: Either<SchemaContext, OpenAPI.Content.Map>,
+            description: String? = nil,
+            required: Bool = false,
+            deprecated: Bool = false,
+            vendorExtensions: [String: AnyCodable] = [:]
+        ) 
 ```
 
 ### `init(schema:description:required:deprecated:vendorExtensions:)`
 
 ``` swift
-public init(schema: SchemaContext, description: String? = nil, required: Bool = false, deprecated: Bool = false, vendorExtensions: [String: AnyCodable] = [:])
+public init(
+            schema: SchemaContext,
+            description: String? = nil,
+            required: Bool = false,
+            deprecated: Bool = false,
+            vendorExtensions: [String: AnyCodable] = [:]
+        ) 
 ```
 
 ### `init(schema:description:required:deprecated:vendorExtensions:)`
 
 ``` swift
-public init(schema: JSONSchema, description: String? = nil, required: Bool = false, deprecated: Bool = false, vendorExtensions: [String: AnyCodable] = [:])
+public init(
+            schema: JSONSchema,
+            description: String? = nil,
+            required: Bool = false,
+            deprecated: Bool = false,
+            vendorExtensions: [String: AnyCodable] = [:]
+        ) 
 ```
 
 ### `init(schemaReference:description:required:deprecated:vendorExtensions:)`
 
 ``` swift
-public init(schemaReference: JSONReference<JSONSchema>, description: String? = nil, required: Bool = false, deprecated: Bool = false, vendorExtensions: [String: AnyCodable] = [:])
+public init(
+            schemaReference: JSONReference<JSONSchema>,
+            description: String? = nil,
+            required: Bool = false,
+            deprecated: Bool = false,
+            vendorExtensions: [String: AnyCodable] = [:]
+        ) 
 ```
 
 ### `init(content:description:required:deprecated:vendorExtensions:)`
 
 ``` swift
-public init(content: OpenAPI.Content.Map, description: String? = nil, required: Bool = false, deprecated: Bool = false, vendorExtensions: [String: AnyCodable] = [:])
+public init(
+            content: OpenAPI.Content.Map,
+            description: String? = nil,
+            required: Bool = false,
+            deprecated: Bool = false,
+            vendorExtensions: [String: AnyCodable] = [:]
+        ) 
 ```
 
 ### `init(from:)`
 
 ``` swift
-public init(from decoder: Decoder) throws
+public init(from decoder: Decoder) throws 
 ```
 
 ## Properties
@@ -69,31 +99,31 @@ public init(from decoder: Decoder) throws
 ### `openAPIComponentsKey`
 
 ``` swift
-var openAPIComponentsKey: String
+public static var openAPIComponentsKey: String 
 ```
 
 ### `openAPIComponentsKeyPath`
 
 ``` swift
-var openAPIComponentsKeyPath: KeyPath<OpenAPI.Components, OpenAPI.ComponentDictionary<Self>>
+public static var openAPIComponentsKeyPath: KeyPath<OpenAPI.Components, OpenAPI.ComponentDictionary<Self>> 
 ```
 
 ### `description`
 
 ``` swift
-let description: String?
+public let description: String?
 ```
 
 ### `required`
 
 ``` swift
-let required: Bool
+public let required: Bool
 ```
 
 ### `deprecated`
 
 ``` swift
-let deprecated: Bool
+public let deprecated: Bool 
 ```
 
 ### `schemaOrContent`
@@ -101,7 +131,7 @@ let deprecated: Bool
 OpenAPI Spec "schema" or "content", which are mutually exclusive.
 
 ``` swift
-let schemaOrContent: Either<SchemaContext, OpenAPI.Content.Map>
+public let schemaOrContent: Either<SchemaContext, OpenAPI.Content.Map>
 ```
 
 ### `vendorExtensions`
@@ -109,7 +139,7 @@ let schemaOrContent: Either<SchemaContext, OpenAPI.Content.Map>
 Dictionary of vendor extensions.
 
 ``` swift
-var vendorExtensions: [String: AnyCodable]
+public var vendorExtensions: [String: AnyCodable]
 ```
 
 These should be of the form:
@@ -124,7 +154,7 @@ An internal-use method that facilitates reference cycle detection by tracking pa
 in the course of dereferencing.
 
 ``` swift
-public func _dereferenced(in components: OpenAPI.Components, following references: Set<AnyHashable>) throws -> DereferencedHeader
+public func _dereferenced(in components: OpenAPI.Components, following references: Set<AnyHashable>) throws -> DereferencedHeader 
 ```
 
 For all external-use, see `dereferenced(in:)` (provided by the `LocallyDereferenceable` protocol).
@@ -134,5 +164,5 @@ implementation for free.
 ### `encode(to:)`
 
 ``` swift
-public func encode(to encoder: Encoder) throws
+public func encode(to encoder: Encoder) throws 
 ```

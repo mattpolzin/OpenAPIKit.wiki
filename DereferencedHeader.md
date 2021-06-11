@@ -5,7 +5,8 @@ its `schemaOrContent` is inlined instead of
 referenced.
 
 ``` swift
-@dynamicMemberLookup public struct DereferencedHeader: Equatable
+@dynamicMemberLookup
+public struct DereferencedHeader: Equatable 
 ```
 
 ## Inheritance
@@ -27,7 +28,7 @@ public typealias Map = OrderedDictionary<String, DereferencedHeader>
 The original `OpenAPI.Header` prior to being dereferenced.
 
 ``` swift
-let underlyingHeader: OpenAPI.Header
+public let underlyingHeader: OpenAPI.Header
 ```
 
 ### `schemaOrContent`
@@ -36,5 +37,5 @@ The dereferenced schema or content for the header, only one
 of which can apply to a given Header.
 
 ``` swift
-let schemaOrContent: Either<DereferencedSchemaContext, DereferencedContent.Map>
+public let schemaOrContent: Either<DereferencedSchemaContext, DereferencedContent.Map>
 ```

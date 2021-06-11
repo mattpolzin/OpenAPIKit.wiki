@@ -3,14 +3,14 @@
 OpenAPI Spec "Parameter Object"
 
 ``` swift
-public struct Parameter: Equatable, CodableVendorExtendable
+public struct Parameter: Equatable, CodableVendorExtendable 
 ```
 
 See [OpenAPI Parameter Object](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.3.md#parameter-object).
 
 ## Inheritance
 
-`CodableVendorExtendable`, [`ComponentDictionaryLocatable`](./ComponentDictionaryLocatable), `Decodable`, `Encodable`, `Equatable`, [`LocallyDereferenceable`](./LocallyDereferenceable)
+[`CodableVendorExtendable`](./CodableVendorExtendable), [`ComponentDictionaryLocatable`](./ComponentDictionaryLocatable), `Decodable`, `Encodable`, `Equatable`, [`LocallyDereferenceable`](./LocallyDereferenceable)
 
 ## Nested Type Aliases
 
@@ -34,7 +34,14 @@ an `OpenAPI.Parameter`.
 Create a parameter with an `Either<SchemaContext, OpenAPI.Content.Map>`.
 
 ``` swift
-public init(name: String, context: Context, schemaOrContent: Either<SchemaContext, OpenAPI.Content.Map>, description: String? = nil, deprecated: Bool = false, vendorExtensions: [String: AnyCodable] = [:])
+public init(
+            name: String,
+            context: Context,
+            schemaOrContent: Either<SchemaContext, OpenAPI.Content.Map>,
+            description: String? = nil,
+            deprecated: Bool = false,
+            vendorExtensions: [String: AnyCodable] = [:]
+        ) 
 ```
 
 ### `init(name:context:schema:description:deprecated:vendorExtensions:)`
@@ -42,7 +49,14 @@ public init(name: String, context: Context, schemaOrContent: Either<SchemaContex
 Create a parameter with a `SchemaContext`.
 
 ``` swift
-public init(name: String, context: Context, schema: SchemaContext, description: String? = nil, deprecated: Bool = false, vendorExtensions: [String: AnyCodable] = [:])
+public init(
+            name: String,
+            context: Context,
+            schema: SchemaContext,
+            description: String? = nil,
+            deprecated: Bool = false,
+            vendorExtensions: [String: AnyCodable] = [:]
+        ) 
 ```
 
 ### `init(name:context:schema:description:deprecated:vendorExtensions:)`
@@ -51,7 +65,14 @@ Create a parameter with a `JSONSchema` and the default
 `style` for the given `Context`.
 
 ``` swift
-public init(name: String, context: Context, schema: JSONSchema, description: String? = nil, deprecated: Bool = false, vendorExtensions: [String: AnyCodable] = [:])
+public init(
+            name: String,
+            context: Context,
+            schema: JSONSchema,
+            description: String? = nil,
+            deprecated: Bool = false,
+            vendorExtensions: [String: AnyCodable] = [:]
+        ) 
 ```
 
 ### `init(name:context:schemaReference:description:deprecated:vendorExtensions:)`
@@ -60,7 +81,14 @@ Create a parameter with a reference to a `JSONSchema`
 and the default `style` for the given `Context`.
 
 ``` swift
-public init(name: String, context: Context, schemaReference: JSONReference<JSONSchema>, description: String? = nil, deprecated: Bool = false, vendorExtensions: [String: AnyCodable] = [:])
+public init(
+            name: String,
+            context: Context,
+            schemaReference: JSONReference<JSONSchema>,
+            description: String? = nil,
+            deprecated: Bool = false,
+            vendorExtensions: [String: AnyCodable] = [:]
+        ) 
 ```
 
 ### `init(name:context:content:description:deprecated:vendorExtensions:)`
@@ -68,13 +96,20 @@ public init(name: String, context: Context, schemaReference: JSONReference<JSONS
 Create a parameter with a `Content.Map`.
 
 ``` swift
-public init(name: String, context: Context, content: OpenAPI.Content.Map, description: String? = nil, deprecated: Bool = false, vendorExtensions: [String: AnyCodable] = [:])
+public init(
+            name: String,
+            context: Context,
+            content: OpenAPI.Content.Map,
+            description: String? = nil,
+            deprecated: Bool = false,
+            vendorExtensions: [String: AnyCodable] = [:]
+        ) 
 ```
 
 ### `init(from:)`
 
 ``` swift
-public init(from decoder: Decoder) throws
+public init(from decoder: Decoder) throws 
 ```
 
 ## Properties
@@ -82,19 +117,19 @@ public init(from decoder: Decoder) throws
 ### `openAPIComponentsKey`
 
 ``` swift
-var openAPIComponentsKey: String
+public static var openAPIComponentsKey: String 
 ```
 
 ### `openAPIComponentsKeyPath`
 
 ``` swift
-var openAPIComponentsKeyPath: KeyPath<OpenAPI.Components, OpenAPI.ComponentDictionary<Self>>
+public static var openAPIComponentsKeyPath: KeyPath<OpenAPI.Components, OpenAPI.ComponentDictionary<Self>> 
 ```
 
 ### `name`
 
 ``` swift
-var name: String
+public var name: String
 ```
 
 ### `context`
@@ -102,7 +137,7 @@ var name: String
 OpenAPI Spec "in" property determines the `Context`.
 
 ``` swift
-var context: Context
+public var context: Context
 ```
 
 This context stores the location (e.g. "query" or "header") of
@@ -112,13 +147,13 @@ parameters in the given location.
 ### `description`
 
 ``` swift
-var description: String?
+public var description: String?
 ```
 
 ### `deprecated`
 
 ``` swift
-var deprecated: Bool
+public var deprecated: Bool 
 ```
 
 ### `schemaOrContent`
@@ -126,7 +161,7 @@ var deprecated: Bool
 OpenAPI Spec "content" or "schema" properties.
 
 ``` swift
-var schemaOrContent: Either<SchemaContext, OpenAPI.Content.Map>
+public var schemaOrContent: Either<SchemaContext, OpenAPI.Content.Map>
 ```
 
 You can access the schema context (if it is in use for
@@ -147,7 +182,7 @@ this parameter) with `schemaOrContent.contentValue`.
 Dictionary of vendor extensions.
 
 ``` swift
-var vendorExtensions: [String: AnyCodable]
+public var vendorExtensions: [String: AnyCodable]
 ```
 
 These should be of the form:
@@ -157,7 +192,7 @@ where the values are anything codable.
 ### `required`
 
 ``` swift
-var required: Bool
+public var required: Bool 
 ```
 
 ### `location`
@@ -165,7 +200,7 @@ var required: Bool
 The location (e.g. "query") of the parameter.
 
 ``` swift
-var location: Context.Location
+public var location: Context.Location 
 ```
 
 See the `context` property for more details on the
@@ -179,7 +214,7 @@ An internal-use method that facilitates reference cycle detection by tracking pa
 in the course of dereferencing.
 
 ``` swift
-public func _dereferenced(in components: OpenAPI.Components, following references: Set<AnyHashable>) throws -> DereferencedParameter
+public func _dereferenced(in components: OpenAPI.Components, following references: Set<AnyHashable>) throws -> DereferencedParameter 
 ```
 
 For all external-use, see `dereferenced(in:)` (provided by the `LocallyDereferenceable` protocol).
@@ -189,5 +224,5 @@ implementation for free.
 ### `encode(to:)`
 
 ``` swift
-public func encode(to encoder: Encoder) throws
+public func encode(to encoder: Encoder) throws 
 ```

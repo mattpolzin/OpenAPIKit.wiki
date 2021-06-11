@@ -1,7 +1,7 @@
 # OpenAPI.SecurityScheme.SecurityType
 
 ``` swift
-public enum SecurityType
+public enum SecurityType: Equatable 
 ```
 
 ## Inheritance
@@ -39,5 +39,5 @@ case openIdConnect(openIdConnectUrl: URL)
 ### `name`
 
 ``` swift
-var name: Name
+public var name: Name 
 ```

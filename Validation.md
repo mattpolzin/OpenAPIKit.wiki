@@ -5,7 +5,7 @@ applies (`predicate`) and a function that applies
 a validation (`validate`).
 
 ``` swift
-public struct Validation<Subject: Validatable>
+public struct Validation<Subject: Validatable> 
 ```
 
 ## Initializers
@@ -15,7 +15,10 @@ public struct Validation<Subject: Validatable>
 Create a Validation that appllies to values of type `Subject`.
 
 ``` swift
-public init(check validate: @escaping (ValidationContext<Subject>) -> [ValidationError], when predicate: @escaping (ValidationContext<Subject>) -> Bool = { _ in true })
+public init(
+        check validate: @escaping (ValidationContext<Subject>) -> [ValidationError],
+        when predicate: @escaping (ValidationContext<Subject>) -> Bool = { _ in true }
+    ) 
 ```
 
 You can return any number of errors from your `validate`
@@ -33,7 +36,11 @@ all values of the type your `validate` method operates on.
 Create a Validation with a single error that applies to values of type `Subject`.
 
 ``` swift
-public init(description: String, check validate: @escaping (ValidationContext<Subject>) -> Bool, when predicate: @escaping (ValidationContext<Subject>) -> Bool = { _ in true })
+public init(
+        description: String,
+        check validate: @escaping (ValidationContext<Subject>) -> Bool,
+        when predicate: @escaping (ValidationContext<Subject>) -> Bool = { _ in true }
+    ) 
 ```
 
 This version of the initializer assumes only one error can occur for this
@@ -55,7 +62,7 @@ Validate the OpenAPI Document has at least one path in its
 `PathItem.Map`.
 
 ``` swift
-var documentContainsPaths: Validation<OpenAPI.PathItem.Map>
+public static var documentContainsPaths: Validation<OpenAPI.PathItem.Map> 
 ```
 
 The OpenAPI Specifcation does not require that the document
@@ -71,7 +78,7 @@ Validate the OpenAPI Document's `PathItems` all have at least
 one operation.
 
 ``` swift
-var pathsContainOperations: Validation<OpenAPI.PathItem>
+public static var pathsContainOperations: Validation<OpenAPI.PathItem> 
 ```
 
 The OpenAPI Specifcation does not require that path items
@@ -87,7 +94,7 @@ Validate the OpenAPI Document's `JSONSchemas` all have at least
 one defining characteristic.
 
 ``` swift
-var schemaComponentsAreDefined: Validation<JSONSchema>
+public static var schemaComponentsAreDefined: Validation<JSONSchema> 
 ```
 
 The JSON Schema Specifcation does not require that components
@@ -115,7 +122,7 @@ corresponding `parameters` entries in the `PathItem` or `Operation` for
 each endpoint.
 
 ``` swift
-var pathParametersAreDefined: Validation<OpenAPI.PathItem.Map>
+public static var pathParametersAreDefined: Validation<OpenAPI.PathItem.Map> 
 ```
 
 In order to gain easy access to both the path (where the variable placeholders live)
@@ -129,7 +136,7 @@ loop over each endpoint in the document.
 Validate that all Server Objects define all of the variables found in their URL Templates.
 
 ``` swift
-var serverVariablesAreDefined: Validation<OpenAPI.Server>
+public static var serverVariablesAreDefined: Validation<OpenAPI.Server> 
 ```
 
 For example, a server URL Template of `{scheme}://website.com/{path}` would
@@ -144,7 +151,7 @@ Validate the OpenAPI Document's `Operations` all have at least
 one response.
 
 ``` swift
-var operationsContainResponses: Validation<OpenAPI.Response.Map>
+public static var operationsContainResponses: Validation<OpenAPI.Response.Map> 
 ```
 
 The OpenAPI Specifcation requires that Responses Objects
@@ -159,7 +166,7 @@ it be a successful response.
 Validate that the OpenAPI Document's `Tags` all have unique names.
 
 ``` swift
-var documentTagNamesAreUnique: Validation<OpenAPI.Document>
+public static var documentTagNamesAreUnique: Validation<OpenAPI.Document> 
 ```
 
 The OpenAPI Specifcation requires that tag names on the Document
@@ -173,7 +180,7 @@ Validate that all OpenAPI Path Items have no duplicate parameters defined
 within them.
 
 ``` swift
-var pathItemParametersAreUnique: Validation<OpenAPI.PathItem>
+public static var pathItemParametersAreUnique: Validation<OpenAPI.PathItem> 
 ```
 
 A Path Item Parameter's identity is defined as the pairing of its `name` and
@@ -189,7 +196,7 @@ Validate that all OpenAPI Operations have no duplicate parameters defined
 within them.
 
 ``` swift
-var operationParametersAreUnique: Validation<OpenAPI.Operation>
+public static var operationParametersAreUnique: Validation<OpenAPI.Operation> 
 ```
 
 An Operation's Parameter's identity is defined as the pairing of its `name` and
@@ -204,7 +211,7 @@ The OpenAPI Specification requires that these parameters [are unique](https://gi
 Validate that all OpenAPI Operation Ids are unique across the whole Document.
 
 ``` swift
-var operationIdsAreUnique: Validation<OpenAPI.Document>
+public static var operationIdsAreUnique: Validation<OpenAPI.Document> 
 ```
 
 The OpenAPI Specification requires that Operation Ids [are unique](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.3.md#operation-object).
@@ -217,7 +224,7 @@ Validate that all JSONSchema references are found in the document's
 components dictionary.
 
 ``` swift
-var schemaReferencesAreValid: Validation<JSONReference<JSONSchema>>
+public static var schemaReferencesAreValid: Validation<JSONReference<JSONSchema>> 
 ```
 
 > 
@@ -228,7 +235,7 @@ Validate that all Response references are found in the document's
 components dictionary.
 
 ``` swift
-var responseReferencesAreValid: Validation<JSONReference<OpenAPI.Response>>
+public static var responseReferencesAreValid: Validation<JSONReference<OpenAPI.Response>> 
 ```
 
 > 
@@ -239,7 +246,7 @@ Validate that all Parameter references are found in the document's
 components dictionary.
 
 ``` swift
-var parameterReferencesAreValid: Validation<JSONReference<OpenAPI.Parameter>>
+public static var parameterReferencesAreValid: Validation<JSONReference<OpenAPI.Parameter>> 
 ```
 
 > 
@@ -250,7 +257,7 @@ Validate that all Example references are found in the document's
 components dictionary.
 
 ``` swift
-var exampleReferencesAreValid: Validation<JSONReference<OpenAPI.Example>>
+public static var exampleReferencesAreValid: Validation<JSONReference<OpenAPI.Example>> 
 ```
 
 > 
@@ -261,7 +268,7 @@ Validate that all Request references are found in the document's
 components dictionary.
 
 ``` swift
-var requestReferencesAreValid: Validation<JSONReference<OpenAPI.Request>>
+public static var requestReferencesAreValid: Validation<JSONReference<OpenAPI.Request>> 
 ```
 
 > 
@@ -272,7 +279,7 @@ Validate that all Header references are found in the document's
 components dictionary.
 
 ``` swift
-var headerReferencesAreValid: Validation<JSONReference<OpenAPI.Header>>
+public static var headerReferencesAreValid: Validation<JSONReference<OpenAPI.Header>> 
 ```
 
 > 
@@ -282,7 +289,7 @@ var headerReferencesAreValid: Validation<JSONReference<OpenAPI.Header>>
 Applies validation on type `Subject`. Throws if validation fails.
 
 ``` swift
-let validate: (ValidationContext<Subject>) -> [ValidationError]
+public let validate: (ValidationContext<Subject>) -> [ValidationError]
 ```
 
 The context includes
@@ -299,7 +306,7 @@ Returns `true` if this validator should apply to
 the given value of type `Subject`.
 
 ``` swift
-let predicate: (ValidationContext<Subject>) -> Bool
+public let predicate: (ValidationContext<Subject>) -> Bool
 ```
 
 The context includes
@@ -318,5 +325,5 @@ Apply the validation to the given value if the predicate
 returns `true`.
 
 ``` swift
-public func apply(to subject: Subject, at codingPath: [CodingKey], in document: OpenAPI.Document) -> [ValidationError]
+public func apply(to subject: Subject, at codingPath: [CodingKey], in document: OpenAPI.Document) -> [ValidationError] 
 ```

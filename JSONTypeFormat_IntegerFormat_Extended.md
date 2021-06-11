@@ -3,7 +3,7 @@
 Popular non-standard "format" properties for `.integer` schemas.
 
 ``` swift
-public enum Extended
+public enum Extended: String, Equatable 
 ```
 
 Specify with e.g. `.integer(format: .extended(.uint32))`
@@ -17,11 +17,11 @@ Specify with e.g. `.integer(format: .extended(.uint32))`
 ### `uint32`
 
 ``` swift
-case uint32
+case uint32 = "uint32"
 ```
 
 ### `uint64`
 
 ``` swift
-case uint64
+case uint64 = "uint64"
 ```

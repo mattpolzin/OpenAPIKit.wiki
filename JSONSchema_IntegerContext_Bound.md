@@ -1,7 +1,7 @@
 # JSONSchema.IntegerContext.Bound
 
 ``` swift
-public struct Bound: Equatable
+public struct Bound: Equatable 
 ```
 
 ## Inheritance
@@ -13,11 +13,11 @@ public struct Bound: Equatable
 ### `value`
 
 ``` swift
-let value: Int
+public let value: Int
 ```
 
 ### `exclusive`
 
 ``` swift
-let exclusive: Bool
+public let exclusive: Bool
 ```

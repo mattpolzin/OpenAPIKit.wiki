@@ -5,7 +5,7 @@ different values depending on the context or they are constant
 unchanging parts of the URL.
 
 ``` swift
-public enum Component
+public enum Component: Hashable, RawRepresentable 
 ```
 
 ## Inheritance
@@ -19,7 +19,7 @@ public enum Component
 Create a component from its raw value.
 
 ``` swift
-public init?(rawValue: String)
+public init?(rawValue: String) 
 ```
 
 A constant's raw value is just the constant part of the URL.
@@ -38,7 +38,7 @@ case variable(name: String)
 ### `constant`
 
 ``` swift
-case constant(: String)
+case constant(String)
 ```
 
 ## Properties
@@ -48,7 +48,7 @@ case constant(: String)
 Get a component's raw value.
 
 ``` swift
-var rawValue: String
+public var rawValue: String 
 ```
 
 A constant's raw value is just the constant part of the URL.
@@ -64,5 +64,5 @@ braces that are just OpenAPI syntax. By contrast, the
 `rawValue` of a variable *will* contain the curly braces.
 
 ``` swift
-var variableName: String?
+public var variableName: String? 
 ```

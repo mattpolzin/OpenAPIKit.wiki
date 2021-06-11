@@ -4,7 +4,7 @@ A `ResponseOutcome` is the combination of a
 status code and a response.
 
 ``` swift
-public struct ResponseOutcome: Equatable
+public struct ResponseOutcome: Equatable 
 ```
 
 ## Inheritance
@@ -16,7 +16,10 @@ public struct ResponseOutcome: Equatable
 ### `init(status:response:)`
 
 ``` swift
-public init(status: OpenAPI.Response.StatusCode, response: Either<JSONReference<OpenAPI.Response>, OpenAPI.Response>)
+public init(
+            status: OpenAPI.Response.StatusCode,
+            response: Either<JSONReference<OpenAPI.Response>, OpenAPI.Response>
+        ) 
 ```
 
 ## Properties
@@ -24,11 +27,11 @@ public init(status: OpenAPI.Response.StatusCode, response: Either<JSONReference<
 ### `status`
 
 ``` swift
-let status: OpenAPI.Response.StatusCode
+public let status: OpenAPI.Response.StatusCode
 ```
 
 ### `response`
 
 ``` swift
-let response: Either<JSONReference<OpenAPI.Response>, OpenAPI.Response>
+public let response: Either<JSONReference<OpenAPI.Response>, OpenAPI.Response>
 ```

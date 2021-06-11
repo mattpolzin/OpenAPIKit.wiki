@@ -1,7 +1,7 @@
 # JSONSchema.CoreContext.Permissions
 
 ``` swift
-public enum Permissions
+public enum Permissions: String, Codable 
 ```
 
 ## Inheritance
@@ -13,7 +13,9 @@ public enum Permissions
 ### `init(_:)`
 
 ``` swift
-public init<Format: OpenAPIFormat>(_ permissions: CoreContext<Format>.Permissions)
+public init<Format: OpenAPIFormat>(
+                _ permissions: CoreContext<Format>.Permissions
+            ) 
 ```
 
 ## Enumeration Cases

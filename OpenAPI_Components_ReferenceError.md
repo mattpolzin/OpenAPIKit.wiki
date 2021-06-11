@@ -1,7 +1,7 @@
 # OpenAPI.Components.ReferenceError
 
 ``` swift
-public enum ReferenceError
+public enum ReferenceError: Swift.Error, Equatable, CustomStringConvertible 
 ```
 
 ## Inheritance
@@ -33,5 +33,5 @@ case missingOnLookup(name: String, key: String)
 ### `description`
 
 ``` swift
-var description: String
+public var description: String 
 ```

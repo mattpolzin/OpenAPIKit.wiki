@@ -3,7 +3,7 @@
 The allowed "format" properties for `.number` schemas.
 
 ``` swift
-public enum NumberFormat
+public enum NumberFormat: RawRepresentable, Equatable, OpenAPIFormat 
 ```
 
 ## Inheritance
@@ -23,7 +23,7 @@ public typealias SwiftType = Double
 ### `init(rawValue:)`
 
 ``` swift
-public init(rawValue: String)
+public init(rawValue: String) 
 ```
 
 ## Enumeration Cases
@@ -49,7 +49,7 @@ case double
 ### `other`
 
 ``` swift
-case other(: String)
+case other(String)
 ```
 
 ## Properties
@@ -57,17 +57,17 @@ case other(: String)
 ### `rawValue`
 
 ``` swift
-var rawValue: String
+public var rawValue: String 
 ```
 
 ### `unspecified`
 
 ``` swift
-var unspecified: NumberFormat
+public static var unspecified: NumberFormat 
 ```
 
 ### `jsonType`
 
 ``` swift
-var jsonType: JSONType
+public var jsonType: JSONType 
 ```

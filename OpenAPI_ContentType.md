@@ -1,7 +1,7 @@
 # OpenAPI.ContentType
 
 ``` swift
-public enum ContentType
+public enum ContentType: Codable, Equatable, Hashable 
 ```
 
 ## Inheritance
@@ -13,7 +13,7 @@ public enum ContentType
 ### `init?(rawValue:)`
 
 ``` swift
-public init?(rawValue: String)
+public init?(rawValue: String) 
 ```
 
 ## Enumeration Cases
@@ -187,7 +187,7 @@ case zip
 ### `other`
 
 ``` swift
-case other(: String)
+case other(String)
 ```
 
 ### `anyApplication`
@@ -231,5 +231,5 @@ case any
 ### `rawValue`
 
 ``` swift
-var rawValue: String
+public var rawValue: String 
 ```

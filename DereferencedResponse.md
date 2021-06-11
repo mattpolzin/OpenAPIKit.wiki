@@ -5,7 +5,8 @@ its `headers` and `content` are inlined instead of
 referenced.
 
 ``` swift
-@dynamicMemberLookup public struct DereferencedResponse: Equatable
+@dynamicMemberLookup
+public struct DereferencedResponse: Equatable 
 ```
 
 ## Inheritance
@@ -27,7 +28,7 @@ public typealias Map = OrderedDictionary<OpenAPI.Response.StatusCode, Dereferenc
 The original `OpenAPI.Response` prior to being dereferenced.
 
 ``` swift
-let underlyingResponse: OpenAPI.Response
+public let underlyingResponse: OpenAPI.Response
 ```
 
 ### `headers`
@@ -35,7 +36,7 @@ let underlyingResponse: OpenAPI.Response
 The map of dereferenced headers for this response.
 
 ``` swift
-let headers: DereferencedHeader.Map?
+public let headers: DereferencedHeader.Map?
 ```
 
 ### `content`
@@ -43,5 +44,5 @@ let headers: DereferencedHeader.Map?
 The map of dereferenced content for this response.
 
 ``` swift
-let content: DereferencedContent.Map
+public let content: DereferencedContent.Map
 ```

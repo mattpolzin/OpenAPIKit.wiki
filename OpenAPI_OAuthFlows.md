@@ -3,7 +3,7 @@
 OpenAPI Spec "Oauth Flows Object"
 
 ``` swift
-public struct OAuthFlows: Equatable
+public struct OAuthFlows: Equatable 
 ```
 
 See [OpenAPI Oauth Flows Object](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.3.md#oauth-flows-object).
@@ -31,13 +31,18 @@ public typealias ScopeDescription = String
 ### `init(implicit:password:clientCredentials:authorizationCode:)`
 
 ``` swift
-public init(implicit: Implicit? = nil, password: Password? = nil, clientCredentials: ClientCredentials? = nil, authorizationCode: AuthorizationCode? = nil)
+public init(
+            implicit: Implicit? = nil,
+            password: Password? = nil,
+            clientCredentials: ClientCredentials? = nil,
+            authorizationCode: AuthorizationCode? = nil
+        ) 
 ```
 
 ### `init(from:)`
 
 ``` swift
-public init(from decoder: Decoder) throws
+public init(from decoder: Decoder) throws 
 ```
 
 ## Properties
@@ -45,25 +50,25 @@ public init(from decoder: Decoder) throws
 ### `implicit`
 
 ``` swift
-let implicit: Implicit?
+public let implicit: Implicit?
 ```
 
 ### `password`
 
 ``` swift
-let password: Password?
+public let password: Password?
 ```
 
 ### `clientCredentials`
 
 ``` swift
-let clientCredentials: ClientCredentials?
+public let clientCredentials: ClientCredentials?
 ```
 
 ### `authorizationCode`
 
 ``` swift
-let authorizationCode: AuthorizationCode?
+public let authorizationCode: AuthorizationCode?
 ```
 
 ## Methods
@@ -71,5 +76,5 @@ let authorizationCode: AuthorizationCode?
 ### `encode(to:)`
 
 ``` swift
-public func encode(to encoder: Encoder) throws
+public func encode(to encoder: Encoder) throws 
 ```

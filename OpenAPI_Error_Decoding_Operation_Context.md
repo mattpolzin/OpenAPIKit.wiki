@@ -1,7 +1,7 @@
 # OpenAPI.Error.Decoding.Operation.Context
 
 ``` swift
-public enum Context
+public enum Context 
 ```
 
 ## Enumeration Cases
@@ -9,29 +9,29 @@ public enum Context
 ### `request`
 
 ``` swift
-case request(: Request)
+case request(Request)
 ```
 
 ### `response`
 
 ``` swift
-case response(: Response)
+case response(Response)
 ```
 
 ### `inconsistency`
 
 ``` swift
-case inconsistency(: InconsistencyError)
+case inconsistency(InconsistencyError)
 ```
 
 ### `other`
 
 ``` swift
-case other(: Swift.DecodingError)
+case other(Swift.DecodingError)
 ```
 
 ### `neither`
 
 ``` swift
-case neither(: EitherDecodeNoTypesMatchedError)
+case neither(EitherDecodeNoTypesMatchedError)
 ```

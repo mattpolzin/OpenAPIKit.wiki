@@ -3,7 +3,7 @@
 A format used when no type is known or any type is allowed.
 
 ``` swift
-public enum AnyFormat
+public enum AnyFormat: RawRepresentable, Equatable, OpenAPIFormat 
 ```
 
 There are no built-in formats that do not have an associated
@@ -28,7 +28,7 @@ public typealias SwiftType = AnyCodable
 ### `init(rawValue:)`
 
 ``` swift
-public init(rawValue: String)
+public init(rawValue: String) 
 ```
 
 ## Enumeration Cases
@@ -42,7 +42,7 @@ case generic
 ### `other`
 
 ``` swift
-case other(: String)
+case other(String)
 ```
 
 ## Properties
@@ -50,17 +50,17 @@ case other(: String)
 ### `rawValue`
 
 ``` swift
-var rawValue: String
+public var rawValue: String 
 ```
 
 ### `unspecified`
 
 ``` swift
-var unspecified: AnyFormat
+public static var unspecified: AnyFormat 
 ```
 
 ### `jsonType`
 
 ``` swift
-var jsonType: JSONType
+public var jsonType: JSONType 
 ```

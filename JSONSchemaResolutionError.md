@@ -1,7 +1,7 @@
 # JSONSchemaResolutionError
 
 ``` swift
-public struct JSONSchemaResolutionError: Swift.Error, CustomStringConvertible
+public struct JSONSchemaResolutionError: Swift.Error, CustomStringConvertible 
 ```
 
 ## Inheritance
@@ -13,35 +13,35 @@ public struct JSONSchemaResolutionError: Swift.Error, CustomStringConvertible
 ### `description`
 
 ``` swift
-var description: String
+public var description: String 
 ```
 
 ### `unsupported`
 
 ``` swift
-let unsupported: JSONSchemaResolutionError
+public static let unsupported: JSONSchemaResolutionError 
 ```
 
 ### `typeConflict`
 
 ``` swift
-let typeConflict: JSONSchemaResolutionError
+public static let typeConflict: JSONSchemaResolutionError 
 ```
 
 ### `formatConflict`
 
 ``` swift
-let formatConflict: JSONSchemaResolutionError
+public static let formatConflict: JSONSchemaResolutionError 
 ```
 
 ### `attributeConflict`
 
 ``` swift
-let attributeConflict: JSONSchemaResolutionError
+public static let attributeConflict: JSONSchemaResolutionError 
 ```
 
 ### `inconsistency`
 
 ``` swift
-let inconsistency: JSONSchemaResolutionError
+public static let inconsistency: JSONSchemaResolutionError 
 ```

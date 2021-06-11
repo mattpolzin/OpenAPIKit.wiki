@@ -1,7 +1,7 @@
 # OpenAPI.RuntimeExpression.Source
 
 ``` swift
-public enum Source
+public enum Source: RawRepresentable, Equatable 
 ```
 
 ## Inheritance
@@ -13,7 +13,7 @@ public enum Source
 ### `init?(rawValue:)`
 
 ``` swift
-public init?(rawValue: String)
+public init?(rawValue: String) 
 ```
 
 ## Enumeration Cases
@@ -47,7 +47,7 @@ case path(name: String)
 A JSON Pointer to part of the requset or response body.
 
 ``` swift
-case body(: JSONReference<JSONSchema>.InternalReference?)
+case body(JSONReference<JSONSchema>.InternalReference?)
 ```
 
 You can leave the reference as `nil` to just refer to the body
@@ -58,5 +58,5 @@ as a whole.
 ### `rawValue`
 
 ``` swift
-var rawValue: String
+public var rawValue: String 
 ```

@@ -1,7 +1,7 @@
 # OpenAPI.SecurityScheme.Location
 
 ``` swift
-public enum Location
+public enum Location: String, Codable, Equatable 
 ```
 
 ## Inheritance

@@ -3,7 +3,7 @@
 The context that only applies to `.object` schemas.
 
 ``` swift
-public struct ObjectContext: Equatable
+public struct ObjectContext: Equatable 
 ```
 
 ## Inheritance
@@ -15,7 +15,7 @@ public struct ObjectContext: Equatable
 ### `init?(_:)`
 
 ``` swift
-public init?(_ objectContext: JSONSchema.ObjectContext)
+public init?(_ objectContext: JSONSchema.ObjectContext) 
 ```
 
 ## Properties
@@ -23,31 +23,31 @@ public init?(_ objectContext: JSONSchema.ObjectContext)
 ### `maxProperties`
 
 ``` swift
-let maxProperties: Int?
+public let maxProperties: Int?
 ```
 
 ### `properties`
 
 ``` swift
-let properties: [String: DereferencedJSONSchema]
+public let properties: [String: DereferencedJSONSchema]
 ```
 
 ### `additionalProperties`
 
 ``` swift
-let additionalProperties: Either<Bool, DereferencedJSONSchema>?
+public let additionalProperties: Either<Bool, DereferencedJSONSchema>?
 ```
 
 ### `requiredProperties`
 
 ``` swift
-var requiredProperties: [String]
+public var requiredProperties: [String] 
 ```
 
 ### `optionalProperties`
 
 ``` swift
-var optionalProperties: [String]
+public var optionalProperties: [String] 
 ```
 
 ### `minProperties`
@@ -55,7 +55,7 @@ var optionalProperties: [String]
 The minimum number of properties allowed.
 
 ``` swift
-var minProperties: Int
+public var minProperties: Int 
 ```
 
 This might constradict a value explicitly specified on initialization

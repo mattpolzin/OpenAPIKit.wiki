@@ -1,53 +1,17 @@
-# OpenAPI.Document.Info.Contact
-
-OpenAPI Spec "Contact Object"
-
-``` swift
-public struct Contact: Equatable, CodableVendorExtendable
-```
-
-See [OpenAPI Contact Object](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.3.md#contact-object).
-
-## Inheritance
-
-`CodableVendorExtendable`, `Decodable`, `Encodable`, `Equatable`
+# Extensions on OpenAPI.Document.Info.Contact
 
 ## Initializers
 
-### `init(name:url:email:vendorExtensions:)`
+### `init(from:)`
 
 ``` swift
-public init(name: String? = nil, url: URL? = nil, email: String? = nil, vendorExtensions: [String: AnyCodable] = [:])
+public init(from decoder: Decoder) throws 
 ```
 
-## Properties
+## Methods
 
-### `name`
+### `encode(to:)`
 
 ``` swift
-let name: String?
+public func encode(to encoder: Encoder) throws 
 ```
-
-### `url`
-
-``` swift
-let url: URL?
-```
-
-### `email`
-
-``` swift
-let email: String?
-```
-
-### `vendorExtensions`
-
-Dictionary of vendor extensions.
-
-``` swift
-var vendorExtensions: [String: AnyCodable]
-```
-
-These should be of the form:
-`[ "x-extensionKey": <anything>]`
-where the values are anything codable.

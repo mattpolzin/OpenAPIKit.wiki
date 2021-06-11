@@ -1,7 +1,7 @@
 # EitherDecodeNoTypesMatchedError.IndividualFailure
 
 ``` swift
-public struct IndividualFailure: Swift.Error
+public struct IndividualFailure: Swift.Error 
 ```
 
 ## Inheritance
@@ -13,11 +13,11 @@ public struct IndividualFailure: Swift.Error
 ### `type`
 
 ``` swift
-let type: Any.Type
+public let type: Any.Type
 ```
 
 ### `error`
 
 ``` swift
-let error: DecodingError
+public let error: DecodingError
 ```

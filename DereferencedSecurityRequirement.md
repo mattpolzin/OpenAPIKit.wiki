@@ -6,7 +6,7 @@ just be referencing with the keys of the Security Requirement
 dictionary.
 
 ``` swift
-public struct DereferencedSecurityRequirement: Equatable
+public struct DereferencedSecurityRequirement: Equatable 
 ```
 
 ## Inheritance
@@ -21,7 +21,7 @@ The `OpenAPI.SecurityRequirement` representation of this
 `DereferencedSecurityRequirement`.
 
 ``` swift
-let underlyingSecurityRequirement: OpenAPI.SecurityRequirement
+public let underlyingSecurityRequirement: OpenAPI.SecurityRequirement
 ```
 
 ### `schemes`
@@ -30,5 +30,5 @@ A dictionary mapping security scheme names to the schemes themselves
 and (when relevant) the security scopes required on the given schemes.
 
 ``` swift
-let schemes: [String: ScopedScheme]
+public let schemes: [String: ScopedScheme]
 ```

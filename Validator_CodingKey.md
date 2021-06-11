@@ -1,7 +1,7 @@
 # Validator.CodingKey
 
 ``` swift
-public struct CodingKey: Swift.CodingKey
+public struct CodingKey: Swift.CodingKey 
 ```
 
 ## Inheritance
@@ -13,13 +13,13 @@ public struct CodingKey: Swift.CodingKey
 ### `init(stringValue:)`
 
 ``` swift
-public init(stringValue: String)
+public init(stringValue: String) 
 ```
 
 ### `init(intValue:)`
 
 ``` swift
-public init(intValue: Int)
+public init(intValue: Int) 
 ```
 
 ## Properties
@@ -27,11 +27,11 @@ public init(intValue: Int)
 ### `stringValue`
 
 ``` swift
-var stringValue: String
+public var stringValue: String
 ```
 
 ### `intValue`
 
 ``` swift
-var intValue: Int?
+public var intValue: Int?
 ```

@@ -3,7 +3,7 @@
 OpenAPI Spec "XML Object"
 
 ``` swift
-public struct XML: Equatable
+public struct XML: Equatable 
 ```
 
 See [OpenAPI XML Object](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.3.md#xml-object).
@@ -17,13 +17,19 @@ See [OpenAPI XML Object](https://github.com/OAI/OpenAPI-Specification/blob/maste
 ### `init(name:namespace:prefix:attribute:wrapped:)`
 
 ``` swift
-public init(name: String? = nil, namespace: URL? = nil, prefix: String? = nil, attribute: Bool = false, wrapped: Bool = false)
+public init(
+            name: String? = nil,
+            namespace: URL? = nil,
+            prefix: String? = nil,
+            attribute: Bool = false,
+            wrapped: Bool = false
+        ) 
 ```
 
 ### `init(from:)`
 
 ``` swift
-public init(from decoder: Decoder) throws
+public init(from decoder: Decoder) throws 
 ```
 
 ## Properties
@@ -31,31 +37,31 @@ public init(from decoder: Decoder) throws
 ### `name`
 
 ``` swift
-let name: String?
+public let name: String?
 ```
 
 ### `namespace`
 
 ``` swift
-let namespace: URL?
+public let namespace: URL?
 ```
 
 ### `prefix`
 
 ``` swift
-let prefix: String?
+public let prefix: String?
 ```
 
 ### `attribute`
 
 ``` swift
-let attribute: Bool
+public let attribute: Bool 
 ```
 
 ### `wrapped`
 
 ``` swift
-let wrapped: Bool
+public let wrapped: Bool 
 ```
 
 ## Methods
@@ -63,5 +69,5 @@ let wrapped: Bool
 ### `encode(to:)`
 
 ``` swift
-public func encode(to encoder: Encoder) throws
+public func encode(to encoder: Encoder) throws 
 ```

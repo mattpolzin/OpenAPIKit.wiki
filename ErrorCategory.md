@@ -1,7 +1,7 @@
 # ErrorCategory
 
 ``` swift
-public enum ErrorCategory
+public enum ErrorCategory 
 ```
 
 ## Enumeration Cases
@@ -27,7 +27,7 @@ case typeMismatch2(possibleTypeName1: String, possibleTypeName2: String, details
 Either a key or value was missing.
 
 ``` swift
-case missing(: KeyValue)
+case missing(KeyValue)
 ```
 
 ### `dataCorrupted`

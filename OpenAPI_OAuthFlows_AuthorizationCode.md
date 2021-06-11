@@ -1,31 +1,17 @@
-# OpenAPI.OAuthFlows.AuthorizationCode
-
-``` swift
-@dynamicMemberLookup public struct AuthorizationCode: Equatable
-```
-
-## Inheritance
-
-`Decodable`, `Encodable`, `Equatable`
+# Extensions on OpenAPI.OAuthFlows.AuthorizationCode
 
 ## Initializers
 
-### `init(authorizationUrl:tokenUrl:refreshUrl:scopes:)`
+### `init(from:)`
 
 ``` swift
-public init(authorizationUrl: URL, tokenUrl: URL, refreshUrl: URL? = nil, scopes: OrderedDictionary<Scope, ScopeDescription>)
+public init(from decoder: Decoder) throws 
 ```
 
-## Properties
+## Methods
 
-### `authorizationUrl`
-
-``` swift
-let authorizationUrl: URL
-```
-
-### `tokenUrl`
+### `encode(to:)`
 
 ``` swift
-let tokenUrl: URL
+public func encode(to encoder: Encoder) throws 
 ```

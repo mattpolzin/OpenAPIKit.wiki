@@ -1,7 +1,7 @@
 # ErrorCategory.KeyValue
 
 ``` swift
-public enum KeyValue
+public enum KeyValue 
 ```
 
 ## Enumeration Cases

@@ -3,7 +3,7 @@
 The combination of a JSON Schema type and format.
 
 ``` swift
-public enum JSONTypeFormat
+public enum JSONTypeFormat: Equatable 
 ```
 
 See the `JSONType` and `OpenAPIFormat`
@@ -22,37 +22,37 @@ section on [data types](https://github.com/OAI/OpenAPI-Specification/blob/master
 ### `boolean`
 
 ``` swift
-case boolean(: BooleanFormat)
+case boolean(BooleanFormat)
 ```
 
 ### `object`
 
 ``` swift
-case object(: ObjectFormat)
+case object(ObjectFormat)
 ```
 
 ### `array`
 
 ``` swift
-case array(: ArrayFormat)
+case array(ArrayFormat)
 ```
 
 ### `number`
 
 ``` swift
-case number(: NumberFormat)
+case number(NumberFormat)
 ```
 
 ### `integer`
 
 ``` swift
-case integer(: IntegerFormat)
+case integer(IntegerFormat)
 ```
 
 ### `string`
 
 ``` swift
-case string(: StringFormat)
+case string(StringFormat)
 ```
 
 ## Properties
@@ -60,11 +60,11 @@ case string(: StringFormat)
 ### `jsonType`
 
 ``` swift
-var jsonType: JSONType
+public var jsonType: JSONType 
 ```
 
 ### `swiftType`
 
 ``` swift
-var swiftType: Any.Type
+public var swiftType: Any.Type 
 ```

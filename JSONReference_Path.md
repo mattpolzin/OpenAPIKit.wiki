@@ -3,7 +3,7 @@
 A JSON Reference path.
 
 ``` swift
-public struct Path: ExpressibleByArrayLiteral, ExpressibleByStringLiteral, LosslessStringConvertible, RawRepresentable, Equatable, Hashable
+public struct Path: ExpressibleByArrayLiteral, ExpressibleByStringLiteral, LosslessStringConvertible, RawRepresentable, Equatable, Hashable 
 ```
 
 As described by the [JSON pointer specification](https://tools.ietf.org/html/draft-ietf-appsawg-json-pointer-04)
@@ -22,25 +22,25 @@ This path does *not* start with "\#". It starts with a forward slash. By contras
 ### `init(arrayLiteral:)`
 
 ``` swift
-public init(arrayLiteral elements: PathComponent)
+public init(arrayLiteral elements: PathComponent...) 
 ```
 
 ### `init(stringLiteral:)`
 
 ``` swift
-public init(stringLiteral value: String)
+public init(stringLiteral value: String) 
 ```
 
 ### `init(_:)`
 
 ``` swift
-public init(_ description: String)
+public init(_ description: String) 
 ```
 
 ### `init(rawValue:)`
 
 ``` swift
-public init(rawValue: String)
+public init(rawValue: String) 
 ```
 
 ## Properties
@@ -51,17 +51,17 @@ The Path's components. In the `rawValue`, these components are joined
 with forward slashes '/' per the JSON Reference specification.
 
 ``` swift
-var components: [PathComponent]
+public var components: [PathComponent]
 ```
 
 ### `description`
 
 ``` swift
-var description: String
+public var description: String 
 ```
 
 ### `rawValue`
 
 ``` swift
-var rawValue: String
+public var rawValue: String 
 ```

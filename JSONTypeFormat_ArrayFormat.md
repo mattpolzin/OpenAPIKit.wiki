@@ -3,7 +3,7 @@
 The allowed "format" properties for `.array` schemas.
 
 ``` swift
-public enum ArrayFormat
+public enum ArrayFormat: RawRepresentable, Equatable, OpenAPIFormat 
 ```
 
 ## Inheritance
@@ -23,7 +23,7 @@ public typealias SwiftType = [AnyCodable]
 ### `init(rawValue:)`
 
 ``` swift
-public init(rawValue: String)
+public init(rawValue: String) 
 ```
 
 ## Enumeration Cases
@@ -37,7 +37,7 @@ case generic
 ### `other`
 
 ``` swift
-case other(: String)
+case other(String)
 ```
 
 ## Properties
@@ -45,17 +45,17 @@ case other(: String)
 ### `rawValue`
 
 ``` swift
-var rawValue: String
+public var rawValue: String 
 ```
 
 ### `unspecified`
 
 ``` swift
-var unspecified: ArrayFormat
+public static var unspecified: ArrayFormat 
 ```
 
 ### `jsonType`
 
 ``` swift
-var jsonType: JSONType
+public var jsonType: JSONType 
 ```

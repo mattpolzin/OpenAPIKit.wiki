@@ -5,7 +5,7 @@ problem is not inherent to the types or structures but rather specific
 to the OpenAPI specification rules.
 
 ``` swift
-public struct InconsistencyError: Swift.Error, CustomStringConvertible, OpenAPIError
+public struct InconsistencyError: Swift.Error, CustomStringConvertible, OpenAPIError 
 ```
 
 ## Inheritance
@@ -17,41 +17,41 @@ public struct InconsistencyError: Swift.Error, CustomStringConvertible, OpenAPIE
 ### `subjectName`
 
 ``` swift
-let subjectName: String
+public let subjectName: String
 ```
 
 ### `details`
 
 ``` swift
-let details: String
+public let details: String
 ```
 
 ### `codingPath`
 
 ``` swift
-let codingPath: [CodingKey]
+public let codingPath: [CodingKey]
 ```
 
 ### `contextString`
 
 ``` swift
-var contextString: String
+public var contextString: String 
 ```
 
 ### `errorCategory`
 
 ``` swift
-var errorCategory: ErrorCategory
+public var errorCategory: ErrorCategory 
 ```
 
 ### `localizedDescription`
 
 ``` swift
-var localizedDescription: String
+public var localizedDescription: String 
 ```
 
 ### `description`
 
 ``` swift
-var description: String
+public var description: String 
 ```

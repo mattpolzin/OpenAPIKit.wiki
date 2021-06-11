@@ -1,7 +1,7 @@
 # OpenAPI.Error.Decoding.Path.Context
 
 ``` swift
-public enum Context
+public enum Context 
 ```
 
 ## Enumeration Cases
@@ -9,23 +9,23 @@ public enum Context
 ### `endpoint`
 
 ``` swift
-case endpoint(: Operation)
+case endpoint(Operation)
 ```
 
 ### `inconsistency`
 
 ``` swift
-case inconsistency(: InconsistencyError)
+case inconsistency(InconsistencyError)
 ```
 
 ### `other`
 
 ``` swift
-case other(: Swift.DecodingError)
+case other(Swift.DecodingError)
 ```
 
 ### `neither`
 
 ``` swift
-case neither(: EitherDecodeNoTypesMatchedError)
+case neither(EitherDecodeNoTypesMatchedError)
 ```

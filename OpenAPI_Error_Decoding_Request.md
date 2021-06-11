@@ -1,17 +1,27 @@
-# OpenAPI.Error.Decoding.Request
-
-``` swift
-public struct Request: OpenAPIError
-```
-
-## Inheritance
-
-[`OpenAPIError`](./OpenAPIError)
+# Extensions on OpenAPI.Error.Decoding.Request
 
 ## Properties
 
-### `context`
+### `subjectName`
 
 ``` swift
-let context: Context
+public var subjectName: String 
+```
+
+### `contextString`
+
+``` swift
+public var contextString: String 
+```
+
+### `errorCategory`
+
+``` swift
+public var errorCategory: ErrorCategory 
+```
+
+### `codingPath`
+
+``` swift
+public var codingPath: [CodingKey] 
 ```

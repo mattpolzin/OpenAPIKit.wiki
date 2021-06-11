@@ -1,25 +1,17 @@
-# OpenAPI.OAuthFlows.ClientCredentials
-
-``` swift
-@dynamicMemberLookup public struct ClientCredentials: Equatable
-```
-
-## Inheritance
-
-`Decodable`, `Encodable`, `Equatable`
+# Extensions on OpenAPI.OAuthFlows.ClientCredentials
 
 ## Initializers
 
-### `init(tokenUrl:refreshUrl:scopes:)`
+### `init(from:)`
 
 ``` swift
-public init(tokenUrl: URL, refreshUrl: URL? = nil, scopes: OrderedDictionary<Scope, ScopeDescription>)
+public init(from decoder: Decoder) throws 
 ```
 
-## Properties
+## Methods
 
-### `tokenUrl`
+### `encode(to:)`
 
 ``` swift
-let tokenUrl: URL
+public func encode(to encoder: Encoder) throws 
 ```

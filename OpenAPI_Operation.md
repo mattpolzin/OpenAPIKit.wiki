@@ -3,14 +3,14 @@
 OpenAPI Spec "Operation Object"
 
 ``` swift
-public struct Operation: Equatable, CodableVendorExtendable
+public struct Operation: Equatable, CodableVendorExtendable 
 ```
 
 See [OpenAPI Operation Object](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.3.md#operation-object).
 
 ## Inheritance
 
-`CodableVendorExtendable`, `Decodable`, `Encodable`, `Equatable`, [`LocallyDereferenceable`](./LocallyDereferenceable)
+[`CodableVendorExtendable`](./CodableVendorExtendable), `Decodable`, `Encodable`, `Equatable`, [`LocallyDereferenceable`](./LocallyDereferenceable)
 
 ## Initializers
 
@@ -20,7 +20,21 @@ Create an Operation with a request body specified by an
 `Either<JSONReference<OpenAPI.Request>, OpenAPI.Request>`.
 
 ``` swift
-public init(tags: [String]? = nil, summary: String? = nil, description: String? = nil, externalDocs: OpenAPI.ExternalDocumentation? = nil, operationId: String? = nil, parameters: Parameter.Array = [], requestBody: Either<JSONReference<OpenAPI.Request>, OpenAPI.Request>, responses: OpenAPI.Response.Map, callbacks: OpenAPI.CallbacksMap = [:], deprecated: Bool = false, security: [OpenAPI.SecurityRequirement]? = nil, servers: [OpenAPI.Server]? = nil, vendorExtensions: [String: AnyCodable] = [:])
+public init(
+            tags: [String]? = nil,
+            summary: String? = nil,
+            description: String? = nil,
+            externalDocs: OpenAPI.ExternalDocumentation? = nil,
+            operationId: String? = nil,
+            parameters: Parameter.Array = [],
+            requestBody: Either<JSONReference<OpenAPI.Request>, OpenAPI.Request>,
+            responses: OpenAPI.Response.Map,
+            callbacks: OpenAPI.CallbacksMap = [:],
+            deprecated: Bool = false,
+            security: [OpenAPI.SecurityRequirement]? = nil,
+            servers: [OpenAPI.Server]? = nil,
+            vendorExtensions: [String: AnyCodable] = [:]
+        ) 
 ```
 
 ### `init(tags:summary:description:externalDocs:operationId:parameters:requestBody:responses:callbacks:deprecated:security:servers:vendorExtensions:)`
@@ -28,7 +42,21 @@ public init(tags: [String]? = nil, summary: String? = nil, description: String? 
 Create an Operation that optionally specifies a request body.
 
 ``` swift
-public init(tags: [String]? = nil, summary: String? = nil, description: String? = nil, externalDocs: OpenAPI.ExternalDocumentation? = nil, operationId: String? = nil, parameters: Parameter.Array = [], requestBody: OpenAPI.Request? = nil, responses: OpenAPI.Response.Map, callbacks: OpenAPI.CallbacksMap = [:], deprecated: Bool = false, security: [OpenAPI.SecurityRequirement]? = nil, servers: [OpenAPI.Server]? = nil, vendorExtensions: [String: AnyCodable] = [:])
+public init(
+            tags: [String]? = nil,
+            summary: String? = nil,
+            description: String? = nil,
+            externalDocs: OpenAPI.ExternalDocumentation? = nil,
+            operationId: String? = nil,
+            parameters: Parameter.Array = [],
+            requestBody: OpenAPI.Request? = nil,
+            responses: OpenAPI.Response.Map,
+            callbacks: OpenAPI.CallbacksMap = [:],
+            deprecated: Bool = false,
+            security: [OpenAPI.SecurityRequirement]? = nil,
+            servers: [OpenAPI.Server]? = nil,
+            vendorExtensions: [String: AnyCodable] = [:]
+        ) 
 ```
 
 ### `init(tags:summary:description:externalDocs:operationId:parameters:requestBody:responses:callbacks:deprecated:security:servers:vendorExtensions:)`
@@ -37,13 +65,27 @@ Create an Operation with a variadic list of tags as the first
 argument.
 
 ``` swift
-public init(tags: String, summary: String? = nil, description: String? = nil, externalDocs: OpenAPI.ExternalDocumentation? = nil, operationId: String? = nil, parameters: Parameter.Array = [], requestBody: OpenAPI.Request? = nil, responses: OpenAPI.Response.Map, callbacks: OpenAPI.CallbacksMap = [:], deprecated: Bool = false, security: [OpenAPI.SecurityRequirement]? = nil, servers: [OpenAPI.Server]? = nil, vendorExtensions: [String: AnyCodable] = [:])
+public init(
+            tags: String...,
+            summary: String? = nil,
+            description: String? = nil,
+            externalDocs: OpenAPI.ExternalDocumentation? = nil,
+            operationId: String? = nil,
+            parameters: Parameter.Array = [],
+            requestBody: OpenAPI.Request? = nil,
+            responses: OpenAPI.Response.Map,
+            callbacks: OpenAPI.CallbacksMap = [:],
+            deprecated: Bool = false,
+            security: [OpenAPI.SecurityRequirement]? = nil,
+            servers: [OpenAPI.Server]? = nil,
+            vendorExtensions: [String: AnyCodable] = [:]
+        ) 
 ```
 
 ### `init(from:)`
 
 ``` swift
-public init(from decoder: Decoder) throws
+public init(from decoder: Decoder) throws 
 ```
 
 ## Properties
@@ -51,31 +93,31 @@ public init(from decoder: Decoder) throws
 ### `tags`
 
 ``` swift
-var tags: [String]?
+public var tags: [String]?
 ```
 
 ### `summary`
 
 ``` swift
-var summary: String?
+public var summary: String?
 ```
 
 ### `description`
 
 ``` swift
-var description: String?
+public var description: String?
 ```
 
 ### `externalDocs`
 
 ``` swift
-var externalDocs: OpenAPI.ExternalDocumentation?
+public var externalDocs: OpenAPI.ExternalDocumentation?
 ```
 
 ### `operationId`
 
 ``` swift
-var operationId: String?
+public var operationId: String?
 ```
 
 ### `parameters`
@@ -85,7 +127,7 @@ on the `PathItem` containing this endpoint as well for a
 complete picture of the parameters this endpoint supports.
 
 ``` swift
-var parameters: Parameter.Array
+public var parameters: Parameter.Array
 ```
 
 A `Parameter.Array` is an array of "either parameter or
@@ -97,7 +139,7 @@ an `OpenAPI.Parameter`.
 ### `requestBody`
 
 ``` swift
-var requestBody: Either<JSONReference<OpenAPI.Request>, OpenAPI.Request>?
+public var requestBody: Either<JSONReference<OpenAPI.Request>, OpenAPI.Request>?
 ```
 
 ### `responses`
@@ -105,7 +147,7 @@ var requestBody: Either<JSONReference<OpenAPI.Request>, OpenAPI.Request>?
 The possible responses for this operation, keyed by status code.
 
 ``` swift
-var responses: OpenAPI.Response.Map
+public var responses: OpenAPI.Response.Map
 ```
 
 The status code keys can be integer values, ranges, or even the
@@ -157,7 +199,7 @@ foundResponse = document.components.lookup(successResponse)!
 A map of possible out-of band callbacks related to the parent operation.
 
 ``` swift
-let callbacks: OpenAPI.CallbacksMap
+public let callbacks: OpenAPI.CallbacksMap
 ```
 
 The key is a unique identifier for the Callback Object. Each value in the
@@ -169,7 +211,7 @@ by the API provider and the expected responses.
 Indicates that the operation is deprecated or not.
 
 ``` swift
-var deprecated: Bool
+public var deprecated: Bool
 ```
 
 By default, `deprecated` is `false`.
@@ -180,7 +222,7 @@ If defined, overrides the security requirements in the
 root `OpenAPI.Document` `security` array.
 
 ``` swift
-var security: [OpenAPI.SecurityRequirement]?
+public var security: [OpenAPI.SecurityRequirement]?
 ```
 
 Each secutity requirement in this array is an alternative, only
@@ -198,7 +240,7 @@ If defined, overrides the servers in the root of the
 `OpenAPI.Document`.
 
 ``` swift
-var servers: [OpenAPI.Server]?
+public var servers: [OpenAPI.Server]?
 ```
 
 `nil` indicates the operation uses the servers defined at the
@@ -209,7 +251,7 @@ root of the `OpenAPI.Document`.
 Dictionary of vendor extensions.
 
 ``` swift
-var vendorExtensions: [String: AnyCodable]
+public var vendorExtensions: [String: AnyCodable]
 ```
 
 These should be of the form:
@@ -221,7 +263,7 @@ where the values are anything codable.
 Get all response outcomes for this operation.
 
 ``` swift
-var responseOutcomes: [ResponseOutcome]
+public var responseOutcomes: [ResponseOutcome] 
 ```
 
 #### Returns
@@ -236,7 +278,7 @@ An internal-use method that facilitates reference cycle detection by tracking pa
 in the course of dereferencing.
 
 ``` swift
-public func _dereferenced(in components: OpenAPI.Components, following references: Set<AnyHashable>) throws -> DereferencedOperation
+public func _dereferenced(in components: OpenAPI.Components, following references: Set<AnyHashable>) throws -> DereferencedOperation 
 ```
 
 For all external-use, see `dereferenced(in:)` (provided by the `LocallyDereferenceable` protocol).
@@ -246,5 +288,5 @@ implementation for free.
 ### `encode(to:)`
 
 ``` swift
-public func encode(to encoder: Encoder) throws
+public func encode(to encoder: Encoder) throws 
 ```

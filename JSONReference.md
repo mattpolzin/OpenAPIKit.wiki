@@ -3,7 +3,7 @@
 A reference following the JSON Reference specification.
 
 ``` swift
-public enum JSONReference<ReferenceType: ComponentDictionaryLocatable>
+public enum JSONReference<ReferenceType: ComponentDictionaryLocatable>: Equatable, Hashable, _OpenAPIReference 
 ```
 
 These references are formatted like
@@ -48,7 +48,7 @@ Components Object will be validated when you call `validate()` on an
 ### `init(from:)`
 
 ``` swift
-public init(from decoder: Decoder) throws
+public init(from decoder: Decoder) throws 
 ```
 
 ## Enumeration Cases
@@ -58,7 +58,7 @@ public init(from decoder: Decoder) throws
 The reference is internal to the file.
 
 ``` swift
-case `internal`(: InternalReference)
+case `internal`(InternalReference)
 ```
 
 ### `external`
@@ -66,7 +66,7 @@ case `internal`(: InternalReference)
 The reference refers to another file.
 
 ``` swift
-case external(: URL)
+case external(URL)
 ```
 
 ## Properties
@@ -77,7 +77,7 @@ case external(: URL)
 external references (i.e. to another file).
 
 ``` swift
-var isInternal: Bool
+public var isInternal: Bool 
 ```
 
 ### `isExternal`
@@ -86,7 +86,7 @@ var isInternal: Bool
 internal references.
 
 ``` swift
-var isExternal: Bool
+public var isExternal: Bool 
 ```
 
 ### `name`
@@ -96,7 +96,7 @@ because a reference to an external file might not have any path if the
 file itself is the referenced component.
 
 ``` swift
-var name: String?
+public var name: String? 
 ```
 
 ### `absoluteString`
@@ -106,7 +106,7 @@ URL or the path fragment string for a local
 reference as defined in [RFC 3986](https:​//tools.ietf.org/html/rfc3986).
 
 ``` swift
-var absoluteString: String
+public var absoluteString: String 
 ```
 
 ## Methods
@@ -117,7 +117,7 @@ Reference a component of type `ReferenceType` in the
 Components Object.
 
 ``` swift
-public static func component(named name: String) -> Self
+public static func component(named name: String) -> Self 
 ```
 
 Example:
@@ -135,7 +135,7 @@ This is likely not what you are looking for. It is advisable to store reusable c
 in the Components Object.
 
 ``` swift
-public static func `internal`(path: Path) -> Self
+public static func `internal`(path: Path) -> Self 
 ```
 
 > 
@@ -143,5 +143,5 @@ public static func `internal`(path: Path) -> Self
 ### `encode(to:)`
 
 ``` swift
-public func encode(to encoder: Encoder) throws
+public func encode(to encoder: Encoder) throws 
 ```

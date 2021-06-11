@@ -6,7 +6,7 @@ Undoubtedly not the fastest performer, but should be sufficient
 for the purposes of this library.
 
 ``` swift
-public struct OrderedDictionary<Key, Value> where Key: Hashable
+public struct OrderedDictionary<Key, Value> where Key: Hashable 
 ```
 
 The Encoding/Decoding behavior of this type differs from that
@@ -19,32 +19,38 @@ keys and values.
 
 ## Inheritance
 
-`Collection`, `Decodable`, `Encodable`, `ExpressibleByDictionaryLiteral`
+`Collection`, `Decodable`, `Encodable`, `ExpressibleByDictionaryLiteral`, [`StringRawKeyEncodable`](./StringRawKeyEncodable), [`LosslessStringKeyDecodable`](./LosslessStringKeyDecodable), [`StringRawKeyDecodable`](./StringRawKeyDecodable)
 
 ## Initializers
 
 ### `init()`
 
 ``` swift
-public init()
+public init() 
 ```
 
 ### `init(grouping:by:)`
 
 ``` swift
-public init<S>(grouping values: S, by keyForValue: (S.Element) throws -> Key) rethrows where Value == [S.Element], S: Sequence
+public init<S>(
+        grouping values: S,
+        by keyForValue: (S.Element) throws -> Key
+    ) rethrows where Value == [S.Element], S : Sequence 
 ```
 
 ### `init(_:uniquingKeysWith:)`
 
 ``` swift
-public init<S>(_ keysAndValues: S, uniquingKeysWith combine: (Value, Value) throws -> Value) rethrows where S: Sequence, S.Element == (Key, Value)
+public init<S>(
+        _ keysAndValues: S,
+        uniquingKeysWith combine: (Value, Value) throws -> Value
+    ) rethrows where S : Sequence, S.Element == (Key, Value) 
 ```
 
 ### `init(dictionaryLiteral:)`
 
 ``` swift
-public init(dictionaryLiteral elements: (Key, Value))
+public init(dictionaryLiteral elements: (Key, Value)...) 
 ```
 
 ## Properties
@@ -54,7 +60,7 @@ public init(dictionaryLiteral elements: (Key, Value))
 Get the keys in this dictionary in order.
 
 ``` swift
-var keys: [Key]
+public var keys: [Key] 
 ```
 
 ### `values`
@@ -62,19 +68,19 @@ var keys: [Key]
 Get the values in this dictionary in order.
 
 ``` swift
-var values: [Value]
+public var values: [Value] 
 ```
 
 ### `startIndex`
 
 ``` swift
-var startIndex: Int
+public var startIndex: Int 
 ```
 
 ### `endIndex`
 
 ``` swift
-var endIndex: Int
+public var endIndex: Int 
 ```
 
 ## Methods
@@ -84,7 +90,7 @@ var endIndex: Int
 Returns whether this dictionary contains a key fulfilling the given predicate.
 
 ``` swift
-public func contains(where predicate: (Key) throws -> Bool) rethrows -> Bool
+public func contains(where predicate: (Key) throws -> Bool) rethrows -> Bool 
 ```
 
 ### `contains(key:)`
@@ -92,7 +98,7 @@ public func contains(where predicate: (Key) throws -> Bool) rethrows -> Bool
 Returns whether the dictionary contains the given key.
 
 ``` swift
-public func contains(key: Key) -> Bool
+public func contains(key: Key) -> Bool 
 ```
 
 ### `mapValues(_:)`
@@ -101,7 +107,7 @@ Returns a new dictionary containing the keys of this dictionary with the
 values transformed by the given closure.
 
 ``` swift
-public func mapValues<T>(_ transform: (Value) throws -> T) rethrows -> OrderedDictionary<Key, T>
+public func mapValues<T>(_ transform: (Value) throws -> T) rethrows -> OrderedDictionary<Key, T> 
 ```
 
 #### Parameters
@@ -118,7 +124,7 @@ Returns a new dictionary containing only the key-value pairs that have
 non-`nil` values as the result of transformation by the given closure.
 
 ``` swift
-public func compactMapValues<T>(_ transform: (Value) throws -> T?) rethrows -> OrderedDictionary<Key, T>
+public func compactMapValues<T>(_ transform: (Value) throws -> T?) rethrows -> OrderedDictionary<Key, T> 
 ```
 
 Use this method to receive a dictionary with non-optional values when
@@ -149,11 +155,11 @@ A dictionary containing the keys and non-`nil` transformed values of this dictio
 ### `index(after:)`
 
 ``` swift
-public func index(after i: Int) -> Int
+public func index(after i: Int) -> Int 
 ```
 
 ### `makeIterator()`
 
 ``` swift
-public func makeIterator() -> Iterator
+public func makeIterator() -> Iterator 
 ```

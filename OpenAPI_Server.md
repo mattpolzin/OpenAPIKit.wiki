@@ -3,14 +3,14 @@
 OpenAPI Spec "Server Object"
 
 ``` swift
-public struct Server: Equatable, CodableVendorExtendable
+public struct Server: Equatable, CodableVendorExtendable 
 ```
 
 See [OpenAPI Server Object](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.3.md#server-object).
 
 ## Inheritance
 
-`CodableVendorExtendable`, `Decodable`, `Encodable`, `Equatable`
+[`CodableVendorExtendable`](./CodableVendorExtendable), `Decodable`, `Encodable`, `Equatable`
 
 ## Initializers
 
@@ -19,7 +19,12 @@ See [OpenAPI Server Object](https://github.com/OAI/OpenAPI-Specification/blob/ma
 Create an OpenAPI Server Object.
 
 ``` swift
-public init(url: URL, description: String? = nil, variables: OrderedDictionary<String, Variable> = [:], vendorExtensions: [String: AnyCodable] = [:])
+public init(
+            url: URL,
+            description: String? = nil,
+            variables: OrderedDictionary<String, Variable> = [:],
+            vendorExtensions: [String: AnyCodable] = [:]
+        ) 
 ```
 
 ### `init(urlTemplate:description:variables:vendorExtensions:)`
@@ -29,13 +34,18 @@ variables that can change depending on the context in
 which the API is invoked,
 
 ``` swift
-public init(urlTemplate: URLTemplate, description: String? = nil, variables: OrderedDictionary<String, Variable> = [:], vendorExtensions: [String: AnyCodable] = [:])
+public init(
+            urlTemplate: URLTemplate,
+            description: String? = nil,
+            variables: OrderedDictionary<String, Variable> = [:],
+            vendorExtensions: [String: AnyCodable] = [:]
+        ) 
 ```
 
 ### `init(from:)`
 
 ``` swift
-public init(from decoder: Decoder) throws
+public init(from decoder: Decoder) throws 
 ```
 
 ## Properties
@@ -47,13 +57,13 @@ The `urlTemplate` can be asked for a well-formed Foundation
 `URL` if all variables in it have been replaced by constant values.
 
 ``` swift
-let urlTemplate: URLTemplate
+public let urlTemplate: URLTemplate
 ```
 
 ### `description`
 
 ``` swift
-let description: String?
+public let description: String?
 ```
 
 ### `variables`
@@ -62,7 +72,7 @@ A map from the names of variables found in the `urlTemplate` to
 descriptions, allowed values, and defaults.
 
 ``` swift
-let variables: OrderedDictionary<String, Variable>
+public let variables: OrderedDictionary<String, Variable>
 ```
 
 ### `vendorExtensions`
@@ -70,7 +80,7 @@ let variables: OrderedDictionary<String, Variable>
 Dictionary of vendor extensions.
 
 ``` swift
-var vendorExtensions: [String: AnyCodable]
+public var vendorExtensions: [String: AnyCodable]
 ```
 
 These should be of the form:
@@ -82,5 +92,5 @@ where the values are anything codable.
 ### `encode(to:)`
 
 ``` swift
-public func encode(to encoder: Encoder) throws
+public func encode(to encoder: Encoder) throws 
 ```
