@@ -152,6 +152,8 @@
     A JSON Reference path.
   - [JSONReference.PathComponent](./JSONReference_PathComponent):
     A JSON Reference path component, as described by the [JSON pointer specification](https://tools.ietf.org/html/draft-ietf-appsawg-json-pointer-04).
+  - [OpenAPI.Link](./OpenAPI_Link):
+    OpenAPI Spec "Link Object"
   - [DereferencedOperation](./DereferencedOperation):
     An `OpenAPI.Operation` type that guarantees
     its `parameters`, `requestBody`, `responses`,

@@ -22,13 +22,14 @@ public typealias Map = OrderedDictionary<StatusCode, Either<JSONReference<OpenAP
 
 ## Initializers
 
-### `init(description:headers:content:vendorExtensions:)`
+### `init(description:headers:content:links:vendorExtensions:)`
 
 ``` swift
 public init(
             description: String,
             headers: Header.Map? = nil,
             content: Content.Map = [:],
+            links: Link.Map = [:],
             vendorExtensions: [String: AnyCodable] = [:]
         ) 
 ```
@@ -69,6 +70,12 @@ public var headers: Header.Map?
 
 ``` swift
 public var content: Content.Map
+```
+
+### `links`
+
+``` swift
+public var links: Link.Map
 ```
 
 ### `vendorExtensions`

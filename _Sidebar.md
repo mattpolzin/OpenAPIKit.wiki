@@ -84,6 +84,7 @@
   - [OpenAPI.ExternalDocumentation](./OpenAPI.ExternalDocumentation)
   - [OpenAPI.Header](./OpenAPI.Header)
   - [OpenAPI.HttpMethod](./OpenAPI.HttpMethod)
+  - [OpenAPI.Link](./OpenAPI.Link)
   - [OpenAPI.OAuthFlows](./OpenAPI.OAuthFlows)
   - [OpenAPI.OAuthFlows.AuthorizationCode](./OpenAPI.OAuthFlows.AuthorizationCode)
   - [OpenAPI.OAuthFlows.ClientCredentials](./OpenAPI.OAuthFlows.ClientCredentials)

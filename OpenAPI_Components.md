@@ -17,7 +17,7 @@ be referenced from other parts of the spec.
 
 ## Initializers
 
-### `init(schemas:responses:parameters:examples:requestBodies:headers:securitySchemes:callbacks:vendorExtensions:)`
+### `init(schemas:responses:parameters:examples:requestBodies:headers:securitySchemes:links:callbacks:vendorExtensions:)`
 
 ``` swift
 public init(
@@ -28,6 +28,7 @@ public init(
             requestBodies: ComponentDictionary<Request> = [:],
             headers: ComponentDictionary<Header> = [:],
             securitySchemes: ComponentDictionary<SecurityScheme> = [:],
+            links: ComponentDictionary<Link> = [:],
             callbacks: ComponentDictionary<Callbacks> = [:],
             vendorExtensions: [String: AnyCodable] = [:]
         ) 
@@ -87,6 +88,12 @@ public var securitySchemes: ComponentDictionary<SecurityScheme>
 
 ``` swift
 public var callbacks: ComponentDictionary<Callbacks>
+```
+
+### `links`
+
+``` swift
+public var links: ComponentDictionary<Link>
 ```
 
 ### `vendorExtensions`
