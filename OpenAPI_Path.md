@@ -15,10 +15,10 @@ and [OpenAPI Patterned Fields](https://github.com/OAI/OpenAPI-Specification/blob
 
 ## Initializers
 
-### `init(_:)`
+### `init(_:trailingSlash:)`
 
 ``` swift
-public init(_ components: [String]) 
+public init(_ components: [String], trailingSlash: Bool = false) 
 ```
 
 ### `init(rawValue:)`
@@ -45,6 +45,12 @@ public init(from decoder: Decoder) throws
 
 ``` swift
 public let components: [String]
+```
+
+### `trailingSlash`
+
+``` swift
+public let trailingSlash: Bool
 ```
 
 ### `rawValue`
