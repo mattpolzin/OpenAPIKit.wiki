@@ -122,6 +122,17 @@ public static let noComponents: Components
 public var isEmpty: Bool 
 ```
 
+### `componentNameExtension`
+
+The extension name used to store a Components Object name (the key something is stored under
+within the Components Object). This is used by OpenAPIKit to store the previous Component name
+of an OpenAPI Object that has been dereferenced (pulled out of the Components and stored inline
+in the OpenAPI Document).
+
+``` swift
+public static let componentNameExtension: String = "x-component-name"
+```
+
 ## Methods
 
 ### `contains(_:)`

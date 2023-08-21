@@ -94,11 +94,15 @@ where the values are anything codable.
 public func encode(to encoder: Encoder) throws 
 ```
 
-### `_dereferenced(in:following:)`
+### `_dereferenced(in:following:dereferencedFromComponentNamed:)`
 
 Examples do not contain any references but for convenience
 they can be "dereferenced" to themselves.
 
 ``` swift
-public func _dereferenced(in components: OpenAPI.Components, following references: Set<AnyHashable>) throws -> OpenAPI.Example 
+public func _dereferenced(
+        in components: OpenAPI.Components,
+        following references: Set<AnyHashable>,
+        dereferencedFromComponentNamed name: String?
+    ) throws -> OpenAPI.Example
 ```

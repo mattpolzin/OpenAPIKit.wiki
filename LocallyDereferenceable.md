@@ -38,13 +38,17 @@ func dereferenced(in components: OpenAPI.Components) throws -> DereferencedSelf
 Can also throw `ReferenceCycleError` if a reference
 cycle is encountered while dereferencing this component.
 
-### \_dereferenced(in:​following:​)
+### \_dereferenced(in:​following:​dereferencedFromComponentNamed:​)
 
 An internal-use method that facilitates reference cycle detection by tracking past references followed
 in the course of dereferencing.
 
 ``` swift
-func _dereferenced(in components: OpenAPI.Components, following references: Set<AnyHashable>) throws -> DereferencedSelf
+func _dereferenced(
+        in components: OpenAPI.Components,
+        following references: Set<AnyHashable>,
+        dereferencedFromComponentNamed name: String?
+    ) throws -> DereferencedSelf
 ```
 
 For all external-use, see `dereferenced(in:)` (provided by the `LocallyDereferenceable` protocol).

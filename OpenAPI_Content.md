@@ -158,13 +158,17 @@ where the values are anything codable.
 public func encode(to encoder: Encoder) throws 
 ```
 
-### `_dereferenced(in:following:)`
+### `_dereferenced(in:following:dereferencedFromComponentNamed:)`
 
 An internal-use method that facilitates reference cycle detection by tracking past references followed
 in the course of dereferencing.
 
 ``` swift
-public func _dereferenced(in components: OpenAPI.Components, following references: Set<AnyHashable>) throws -> DereferencedContent 
+public func _dereferenced(
+        in components: OpenAPI.Components,
+        following references: Set<AnyHashable>,
+        dereferencedFromComponentNamed name: String?
+    ) throws -> DereferencedContent 
 ```
 
 For all external-use, see `dereferenced(in:)` (provided by the `LocallyDereferenceable` protocol).

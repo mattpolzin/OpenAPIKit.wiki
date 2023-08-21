@@ -100,11 +100,15 @@ public static func openIdConnect(url: URL, description: String? = nil) -> Securi
 public func encode(to encoder: Encoder) throws 
 ```
 
-### `_dereferenced(in:following:)`
+### `_dereferenced(in:following:dereferencedFromComponentNamed:)`
 
 Security Schemes do not contain any references but for convenience
 they can be "dereferenced" to themselves.
 
 ``` swift
-public func _dereferenced(in components: OpenAPI.Components, following references: Set<AnyHashable>) throws -> OpenAPI.SecurityScheme 
+public func _dereferenced(
+        in components: OpenAPI.Components,
+        following references: Set<AnyHashable>,
+        dereferencedFromComponentNamed name: String?
+    ) throws -> OpenAPI.SecurityScheme 
 ```

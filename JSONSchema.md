@@ -426,13 +426,17 @@ public static var array: JSONSchema
 
 ## Methods
 
-### `_dereferenced(in:following:)`
+### `_dereferenced(in:following:dereferencedFromComponentNamed:)`
 
 Returns a dereferenced schema object if all references in
 this schema object can be found in the Components Object.
 
 ``` swift
-public func _dereferenced(in components: OpenAPI.Components, following references: Set<AnyHashable>) throws -> DereferencedJSONSchema 
+public func _dereferenced(
+        in components: OpenAPI.Components,
+        following references: Set<AnyHashable>,
+        dereferencedFromComponentNamed name: String?
+    ) throws -> DereferencedJSONSchema 
 ```
 
 `_dereferenced(in:following:)` is meant for internal use

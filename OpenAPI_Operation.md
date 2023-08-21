@@ -272,13 +272,17 @@ An array of `ResponseOutcomes` with the status and the response for the status.
 
 ## Methods
 
-### `_dereferenced(in:following:)`
+### `_dereferenced(in:following:dereferencedFromComponentNamed:)`
 
 An internal-use method that facilitates reference cycle detection by tracking past references followed
 in the course of dereferencing.
 
 ``` swift
-public func _dereferenced(in components: OpenAPI.Components, following references: Set<AnyHashable>) throws -> DereferencedOperation 
+public func _dereferenced(
+        in components: OpenAPI.Components,
+        following references: Set<AnyHashable>,
+        dereferencedFromComponentNamed name: String?
+    ) throws -> DereferencedOperation 
 ```
 
 For all external-use, see `dereferenced(in:)` (provided by the `LocallyDereferenceable` protocol).
