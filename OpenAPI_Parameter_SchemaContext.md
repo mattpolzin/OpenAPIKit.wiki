@@ -50,6 +50,12 @@ public static func header(
     ) -> Self 
 ```
 
+### `encode(to:for:)`
+
+``` swift
+public func encode(to encoder: Encoder, for location: OpenAPI.Parameter.Context) throws 
+```
+
 ### `_dereferenced(in:following:dereferencedFromComponentNamed:)`
 
 An internal-use method that facilitates reference cycle detection by tracking past references followed
@@ -66,9 +72,3 @@ public func _dereferenced(
 For all external-use, see `dereferenced(in:)` (provided by the `LocallyDereferenceable` protocol).
 All types that provide a `_dereferenced(in:following:)` implementation have a `dereferenced(in:)`
 implementation for free.
-
-### `encode(to:for:)`
-
-``` swift
-public func encode(to encoder: Encoder, for location: OpenAPI.Parameter.Context) throws 
-```
